@@ -86,8 +86,8 @@ La idea general es hacer una tutoría colectiva cada dos semanas, normalmente lo
 | 09/11 | Online | UT2 práctica 2: explicación de la práctica (login, sesion, panel privado y aislamiento por usuario) | Haber leído la parte de cookies, sesiones y autenticación básica. |
 | 16/11 | Online | Posible tutoría resolución dudas | Dudas concretas antes del examen. |
 | 10/12 | Online | Arranque de UT3: PDO, DSN, SQLite, MariaDB y explicación de la práctica 1 | Haber mirado las primeras secciones de apuntes de la UT3. |
-| 07/01 | Online | UT3 práctica 2: paso de SQLite a MariaDB/MySQL, usuario de aplicación y consultas preparadas | Haber terminado la práctica 1 de UT3. |
-| 18/01 | Online  | Presentación del proyecto común de UT4, UT5 y UT6 y formación de parejas | Haber revisado la UT4 cuando se publique. |
+| 11/01 | Online y presencial | UT3 práctica 2: paso de SQLite a MariaDB/MySQL, usuario de aplicación y consultas preparadas | Tener la práctica 1 de UT3 terminada. |
+| 18/01 | Online y presencial  | Presentación del proyecto común de UT4, UT5 y UT6 y formación de parejas | Haber revisado la UT4 cuando se publique. |
 | 01/02 | Online | Punto de control 1 del proyecto CMS | Haber avanzado el despliegue e implantación inicial del CMS en pareja. |
 | 15/02 | Online | Punto de control 2 del proyecto CMS y preparación de la entrega final | Haber avanzado administración, seguridad básica y modificaciones del CMS. |
 
@@ -123,7 +123,7 @@ La idea general es hacer una tutoría colectiva cada dos semanas, normalmente lo
 | 13/12 | Ejercicios iniciales de UT3 | `ut3-ejercicios` | `unidades/UT3/ejercicios.md` | Ejercicios de teoria y aplicación sobre SGBD, PDO, DSN, SQLite frente a MariaDB/MySQL, CRUD y seguridad básica. Debes dejar una base suficiente para que se note que has trabajado la teoría minima antes de meterte de lleno con la práctica. |
 | 20/12 | Práctica 1 iniciada | `ut3-practica-agenda` | `unidades/UT3/practica-ut3-agenda/` | Agenda con SQLite y PDO iniciada: conexión, tabla creada desde PHP, alta, listado, edición, borrado, validación en servidor, consultas preparadas y salida escapada. |
 | 10/01 | Práctica 1 terminada | `ut3-practica-agenda` | `unidades/UT3/practica-ut3-agenda/` | Agenda con SQLite y PDO terminada: conexión, tabla creada desde PHP, alta, listado, edición, borrado, validación en servidor, consultas preparadas y salida escapada. |
-| 17/01 | Práctica 2 final | `ut3-practica-incidencias` | `unidades/UT3/practica-ut3-incidencias/` | Proyecto con MariaDB/MySQL y PDO terminado: reutilización razonada de la lógica de UT3, usuario de aplicación, cambio de DSN, CRUD completo, filtro funcional, validación y seguridad básica. |
+| 17/01 | Práctica 2 final | `ut3-practica-incidencias` | `unidades/UT3/practica-ut3-incidencias/` | Agenda con MariaDB/MySQL y PDO terminado: reutilización razonada de la lógica de la práctica anterior, cambio de DSN, CRUD completo, validación y seguridad básica. |
 
 ## 6. Proyecto común de UT4, UT5 y UT6
 
