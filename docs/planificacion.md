@@ -121,9 +121,9 @@ La idea general es hacer una tutoría colectiva cada dos semanas, normalmente lo
 | Fecha | Tipo | Rama orientativa | Ruta principal | Qué debes entregar exactamente |
 |---|---|---|---|---|
 | 13/12 | Ejercicios iniciales de UT3 | `ut3-ejercicios` | `unidades/UT3/ejercicios.md` | Ejercicios de teoria y aplicación sobre SGBD, PDO, DSN, SQLite frente a MariaDB/MySQL, CRUD y seguridad básica. Debes tener hechos algunos ejercicios. Cuando los termines todos, haz una PR. Tienes de tiempo hasta el 17/01. |
-| 20/12 | Práctica 1 iniciada | `ut3-agenda` | `unidades/UT3/ut3-agenda/` | Agenda con SQLite y PDO terminada: conexión, tabla creada desde PHP, insertar, listar. |
-| 10/01 | Práctica 1 terminada | `ut3-agenda` | `unidades/UT3/ut3-agenda/` | Agenda con SQLite y PDO iniciada: conexión, tabla creada desde PHP, insertar, listar, editar, borrar, validación en servidor, consultas preparadas y salida escapada.|
-| 17/01 | Práctica 2 final | `ut3-agenda-mysql` | `unidades/UT3/ut3-agenda-mysql/` | Agenda con MariaDB/MySQL y PDO terminado: reutilización razonada de la lógica de la práctica anterior, cambio de DSN, CRUD completo, validación y seguridad básica. |
+| 20/12 | Práctica 1 iniciada | `ut3-agenda` | `unidades/UT3/agenda/` | Agenda con SQLite y PDO terminada: conexión, tabla creada desde PHP, insertar, listar. |
+| 10/01 | Práctica 1 terminada | `ut3-agenda` | `unidades/UT3/agenda/` | Agenda con SQLite y PDO iniciada: conexión, tabla creada desde PHP, insertar, listar, editar, borrar, validación en servidor, consultas preparadas y salida escapada.|
+| 17/01 | Práctica 2 final | `ut3-agenda-mysql` | `unidades/UT3/agenda-mysql/` | Agenda con MariaDB/MySQL y PDO terminado: reutilización razonada de la lógica de la práctica anterior, cambio de DSN, CRUD completo, validación y seguridad básica. |
 
 ## 6. Proyecto común de UT4, UT5 y UT6
 
