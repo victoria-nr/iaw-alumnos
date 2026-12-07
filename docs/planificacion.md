@@ -85,11 +85,11 @@ La idea general es hacer una tutoría colectiva cada dos semanas, normalmente lo
 | 26/10 | Online | 1) UT2 dudas y repaso teoría <br> 2) UT2 práctica 1: explicación de la práctica, validación en servidor | Haber leído la teoría y el enunciado de la práctica 1. |
 | 09/11 | Online | UT2 práctica 2: explicación de la práctica (login, sesion, panel privado y aislamiento por usuario) | Haber leído la parte de cookies, sesiones y autenticación básica. |
 | 16/11 | Online | Posible tutoría resolución dudas | Dudas concretas antes del examen. |
-| 10/12 | Online | Arranque de UT3: PDO, DSN, SQLite, MariaDB y explicación de la práctica 1 | Haber mirado las primeras secciones de apuntes de la UT3. |
-| 11/01 | Online y presencial | UT3 práctica 2: paso de SQLite a MariaDB/MySQL, usuario de aplicación y consultas preparadas | Tener la práctica 1 de UT3 terminada. |
-| 18/01 | Online y presencial  | Presentación del proyecto común de UT4, UT5 y UT6 y formación de parejas | Haber revisado la UT4 cuando se publique. |
-| 01/02 | Online | Punto de control 1 del proyecto CMS | Haber avanzado el despliegue e implantación inicial del CMS en pareja. |
-| 15/02 | Online | Punto de control 2 del proyecto CMS y preparación de la entrega final | Haber avanzado administración, seguridad básica y modificaciones del CMS. |
+| 10/12 | Video | Arranque de UT3: PDO, DSN, SQLite, MariaDB y explicación de la práctica 1 | Haber mirado las primeras secciones de apuntes de la UT3. |
+| 11/01 | Online | UT3 práctica 2: paso de SQLite a MariaDB/MySQL, usuario de aplicación y consultas preparadas | Tener la práctica 1 de UT3 terminada. |
+| 18/01 | Online | Presentación del proyecto común de UT4, UT5 y UT6 | Haber revisado la UT4 cuando se publique. |
+| 01/02 | Online | Punto de control 1 del proyecto CMS | Haber haber realizado prácticas UT4.  |
+| 15/02 | Online | Punto de control 2 del proyecto CMS | Haber haber realizado prácticas UT5.  |
 
 
 ## 5. Entregas de UT1 a UT3
@@ -127,30 +127,29 @@ La idea general es hacer una tutoría colectiva cada dos semanas, normalmente lo
 
 ## 6. Proyecto común de UT4, UT5 y UT6
 
-UT4, UT5 y UT6 se trabajarán como un único proyecto de CMS (Content Management System) por parejas.
+UT4, UT5 y UT6 se trabajarán como un único proyecto de CMS (Content Management Systems).
 
 La idea general será esta:
 
 - en UT4 se arranca el proyecto y se implanta el CMS;
 - en UT5 se continúa con configuración, administración y mantenimiento;
 - en UT6 se remata con adaptaciones y modificaciones del CMS;
-- no se evaluará cada practica por separado;
-- se hará seguimiento mediante puntos de control y una entrega final con una demo del CMS en vídeo.
+- se entregan evidencias al final de cada tema.
+
 
 ### Formato general del proyecto
 
-- Trabajo por parejas, salvo indicación expresa del profesor.
 - Un único producto viable que irá creciendo durante las tres unidades.
-- Una sola rama de trabajo recomendada para el proyecto: `ut4-6-proyecto-cms`.
+- Una sola rama de trabajo recomendada para el proyecto: `ut4-6-proyecto`.
 - La ruta exacta del proyecto y de las evidencias se confirmará al publicar los materiales de la UT4.
 
 ### Puntos de control y entrega final
 
 | Fecha | Tipo | Qué debe verse ya |
 |---|---|---|
-| 31/01 | Punto de control 1 | CMS desplegado y accesible, instalación inicial completada, estructura básica del sitio, usuarios o roles iniciales, y explicación corta de qué parte del proyecto cubre la implantación de UT4. |
-| 14/02 | Punto de control 2 | Proyecto avanzado con tareas de administración ya visibles: roles, actualizaciones, copia de seguridad o estrategia de backup, exportación/importación si procede, y plan de las modificaciones finales a realizar en UT6. |
-| 22/02 | Entrega final | Producto final viable, documentado y funcional, junto con un vídeo donde la pareja muestre el CMS, explique las configuraciones realizadas, las tareas de administración, las modificaciones introducidas y la forma de comprobar que todo funciona. |
+| 31/01 | Punto de control 1 | Prácticas de UT4 terminadas. |
+| 14/02 | Punto de control 2 | Prácticas de UT5 terminadas. |
+| 22/02 | Entrega final | Prácticas de UT6 terminadas. |
 
 
 ## 7. Recomendación final

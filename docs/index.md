@@ -30,11 +30,11 @@ El módulo consta de 133h, de las cuales, 81 horas se imparten en el centro. Par
 |---|---|---:|---|
 | UT1 | Entorno de implantación web | 20 | Del 9 sept. al 11 oct. |
 | UT2 | Programación web en servidor | 24 | Del 12 oct. al 22 nov. |
-| UT3 | Programación web con acceso a BD | 12 | Del 23 nov. al 20 dic. |
-| UT4 | Implantación de CMS | 8 | Del 11 ene. al 24 ene. |
-| UT5 | Administración de CMS | 8 | Del 25 ene. al 7 feb. |
-| UT6 | Modificación de CMS | 4 | Del 8 feb. al 14 feb. |
-| UT7 | App ofimática web | 4 | Del 15 feb. al 21 feb. |
+| UT3 | Programación web con acceso a BD | 12 | Del 7 dic. al 17 ene. |
+| UT4 | Implantación de CMS | 8 | Del 18 ene. al 31 ene. |
+| UT5 | Administración de CMS | 8 | Del 1 feb. al 14 feb. |
+| UT6 | Modificación de CMS | 4 | Del 15 feb. al 21 feb. |
+| UT7 | App ofimática web | 4 | Del 22 feb. al 26 feb. |
 | Ajuste | cierre, evaluación, incidencias o repaso | 1 |
 | **Total** |  | **81** |
 
