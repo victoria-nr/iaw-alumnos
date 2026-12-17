@@ -33,8 +33,8 @@ El módulo consta de 133h, de las cuales, 81 horas se imparten en el centro. Par
 | UT3 | Programación web con acceso a BD | 12 | Del 7 dic. al 17 ene. |
 | UT4 | Implantación de CMS | 8 | Del 18 ene. al 31 ene. |
 | UT5 | Administración de CMS | 8 | Del 1 feb. al 14 feb. |
-| UT6 | Modificación de CMS | 4 | Del 15 feb. al 21 feb. |
-| UT7 | App ofimática web | 4 | Del 22 feb. al 26 feb. |
+| UT6 | Modificación de CMS | 8 | Del 15 feb. al 26 feb. |
+| UT7 | App ofimática web | 0 | Empresa |
 | Ajuste | cierre, evaluación, incidencias o repaso | 1 |
 | **Total** |  | **81** |
 
@@ -45,10 +45,10 @@ El módulo consta de 133h, de las cuales, 81 horas se imparten en el centro. Par
 | RA1 | 20% | UT1 |
 | RA2 | 10% | UT4 |
 | RA3 | 10% | UT5 |
-| RA4 | 10% | UT7 / FE |
+| RA4 | 10% |  FE |
 | RA5 | 25% | UT2 |
 | RA6 | 15% | UT3 |
-| RA7 | 10% | UT6 / FE |
+| RA7 | 10% | UT6 |
 | **Total** | **100%** |  |
 
 

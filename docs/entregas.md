@@ -1,8 +1,8 @@
 # Entregas del curso: repositorio privado del módulo
 
-Durante el curso usarás un único repositorio privado de GitHub para entregar **todo tu trabajo del módulo de Implantación de Aplicaciones Web**.
+Durante el curso usarás un único repositorio privado de GitHub para registrar tu trabajo del módulo de Implantación de Aplicaciones Web.
 
-Ese repositorio será tu cuaderno técnico del módulo: ahí irás documentando los ejercicios de cada unidad y subiendo las prácticas completas con su código, sus README y sus evidencias.
+Ese repositorio será tu cuaderno técnico del módulo: ahí irás documentando los ejercicios de cada unidad y el progreso de las prácticas. Las prácticas de UT4 a UT6 comparten laboratorio y sus ZIP finales se entregan en AULES, como se indica en el [apartado 5](#5-estructura-esperada-del-repositorio).
 
 !!! info "Si es tu primera vez con Git"
     Antes de seguir, lee [Tutorial previo: Git y GitHub para tu repositorio de entregas](git-github-entregas.md). Ahí tienes el vocabulario básico y el flujo de trabajo paso a paso.
@@ -15,11 +15,11 @@ Durante el curso crearás e irás manteniendo y ampliando tu **repositorio de en
 * El profesor tendrá acceso a tu repositorio privado como colaborador.
 * Cada unidad tendrá su propia carpeta.
 * Los mini ejercicios y ejercicios finales de una misma unidad se documentarán en un único archivo `ejercicios.md`.
-* Cada práctica se entregará como un proyecto independiente dentro de la carpeta de su unidad.
+* Las prácticas se organizan por unidad. UT4, UT5 y UT6 comparten un solo proyecto dentro de UT4.
 * Deberás hacer commits frecuentes, no subir todo el trabajo de golpe al final.
 * El profesor podrá revisar tu progreso, tus cambios, tus Pull Requests y tu historial de commits.
 
-No debes entregar ejercicios modificando el repositorio público de apuntes. Las entregas se realizarán únicamente en tu repositorio privado personal.
+Realiza tu trabajo en el repositorio privado personal. Para los ZIP finales de UT4, UT5 y UT6, usa la tarea correspondiente de AULES.
 
 ---
 
@@ -102,23 +102,23 @@ iaw-entregas-ana-garcia/
     ├── UT4/
     │   ├── ejercicios.md
     │   └── practicas/
-    │       └── README.md
+    │       └── departamento-web/
+    │           ├── compose.yml
+    │           ├── evidencias-UT4.md
+    │           ├── evidencias-UT5.md
+    │           └── evidencias-UT6.md
     ├── UT5/
-    │   ├── ejercicios.md
-    │   └── practicas/
-    │       └── README.md
+    │   └── ejercicios.md
     └── UT6/
-        ├── ejercicios.md
-        └── practicas/
-            └── README.md
+        └── ejercicios.md
 ```
 
 Puntos importantes:
 
 * Cada unidad tendrá su propia carpeta.
 * Dentro de cada unidad habrá un único `ejercicios.md` para recoger los mini ejercicios y ejercicios finales que aparezcan en `apuntes.md`.
-* Cada práctica tendrá su propia carpeta de proyecto.
 * La práctica 1 y la práctica 2 de la UT1 comparten el mismo proyecto: `ut1-entorno-web`.
+* Las seis prácticas de UT4, UT5 y UT6 se realizan en `unidades/UT4/practicas/departamento-web/`. Usa la rama `ut4-ut6-departamento-web` de GitHub y haz commit y push de la plantilla `evidencias-UTX.md` al terminar cada práctica. Después de la práctica 2, entrega el ZIP de esa unidad en AULES. Sigue los pasos de la [metodología de UT4, UT5 y UT6](UT4/practica-1.md#como-trabajar-en-ut4-ut5-y-ut6).
 * Cuando una práctica necesite reproducibilidad técnica, deberá incluir dentro de su carpeta los archivos necesarios para ejecutarse de forma autónoma, por ejemplo `compose.yaml`, `.env.example`, scripts de inicialización o una estructura equivalente bien documentada.
 
 Por ejemplo, en la UT2 trabajarás normalmente en una de estas rutas:
@@ -203,7 +203,9 @@ Un historial de commits razonable forma parte del trabajo. No se valorará igual
 
 ## 8. Abrir una Pull Request
 
-Cuando termines un bloque de trabajo, por ejemplo el `ejercicios.md` de una unidad o una práctica concreta:
+Para las seis prácticas de UT4, UT5 y UT6, abre una sola pull request en borrador al subir el primer avance y márcala como lista para revisión al acabar UT6.
+
+Para el resto del trabajo, cuando termines un bloque, por ejemplo el `ejercicios.md` de una unidad o una práctica concreta:
 
 1. Entra en GitHub.
 2. Abre una **Pull Request** desde tu rama hacia `main`.
@@ -275,7 +277,9 @@ No hace falta escribir texto de relleno. Lo importante es que el documento permi
 
 ## 10. Qué debe incluir una práctica
 
-Cada práctica debe entregarse dentro de su carpeta de proyecto y debe permitir al profesor entender rápidamente:
+Para UT4, UT5 y UT6, sigue la lista de archivos del ZIP final que aparece al cierre de la práctica 2 de cada unidad.
+
+En el resto de las unidades, la entrega dentro de la carpeta de proyecto debe permitir al profesor entender rápidamente:
 
 * qué archivos forman el proyecto;
 * cómo se ejecuta;
