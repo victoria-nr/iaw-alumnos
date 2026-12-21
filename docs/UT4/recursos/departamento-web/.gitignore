@@ -1,0 +1,7 @@
+.env
+images.lock.env
+copias/
+salidas/
+__pycache__/
+*.log
+.DS_Store
