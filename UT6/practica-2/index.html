@@ -1,0 +1,2413 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Apuntes y practicas del modulo Implantacion de Aplicaciones Web">
+      
+      
+      
+        <link rel="canonical" href="https://TU_USUARIO.github.io/iaw-alumnos/UT6/practica-2/">
+      
+      
+        <link rel="prev" href="../practica-1/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Practica 2 - IAW - ASIR</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#practica-2-revisar-integrar-y-revertir-el-cambio" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="IAW - ASIR" class="md-header__button md-logo" aria-label="IAW - ASIR" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IAW - ASIR
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Practica 2
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/TU_USUARIO/iaw-alumnos" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TU_USUARIO/iaw-alumnos
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="IAW - ASIR" class="md-nav__button md-logo" aria-label="IAW - ASIR" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    IAW - ASIR
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/TU_USUARIO/iaw-alumnos" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TU_USUARIO/iaw-alumnos
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../git-github-entregas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git y GitHub para entregas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entregas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entregas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../planificacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planificacion del curso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT1. Entorno de implantacion web
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT1. Entorno de implantacion web
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia rapida de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/solucion-ejercicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solucion ejercicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/practica-2-sol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solucion practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT2. Programacion web en servidor
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT2. Programacion web en servidor
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia rapida de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/solucion-ejercicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solucion ejercicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT3. Programacion web con acceso a bases de datos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT3. Programacion web con acceso a bases de datos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT3/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT3/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT3/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT4. Implantacion de CMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT4. Implantacion de CMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT4/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT4/guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT4/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT4/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT5. Administracion de CMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT5. Administracion de CMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT5/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT5/guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT5/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT5/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT6. Modificacion de CMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT6. Modificacion de CMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#situacion-de-partida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Situación de partida
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#que-vas-a-aprender-y-cuanto-tiempo-tienes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué vas a aprender y cuánto tiempo tienes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#antes-de-empezar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Antes de empezar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-revisar-e-incorporar-la-propuesta-25-minutos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Revisar e incorporar la propuesta — 25 minutos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Revisar e incorporar la propuesta — 25 minutos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-abrir-la-pull-request-hacia-la-rama-correcta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. Abrir la pull request hacia la rama correcta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-revisar-las-diferencias-con-los-requisitos-delante" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Revisar las diferencias con los requisitos delante
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-fusionar-mediante-squash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. Fusionar mediante squash
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-actualizar-la-copia-local-e-identificar-la-incorporacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4. Actualizar la copia local e identificar la incorporación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-comprobar-la-reversion-35-minutos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Comprobar la reversión — 35 minutos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Comprobar la reversión — 35 minutos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-preparar-la-retirada-en-una-rama-nueva" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Preparar la retirada en una rama nueva
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-enviar-y-revisar-la-propuesta-de-retirada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Enviar y revisar la propuesta de retirada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-descargar-y-empaquetar-la-version-retirada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Descargar y empaquetar la versión retirada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-aplicar-y-verificar-la-retirada-en-wordpress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. Aplicar y verificar la retirada en WordPress
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-recuperar-la-mejora-y-cerrar-30-minutos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Recuperar la mejora y cerrar — 30 minutos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Recuperar la mejora y cerrar — 30 minutos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-preparar-la-recuperacion-a-partir-de-la-retirada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Preparar la recuperación a partir de la retirada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-incorporar-la-recuperacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Incorporar la recuperación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-instalar-la-version-final-y-completar-la-documentacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Instalar la versión final y completar la documentación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-preparar-una-unica-entrega" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. Preparar una única entrega
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resultado-esperado-y-problemas-habituales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultado esperado y problemas habituales
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#situacion-de-partida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Situación de partida
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#que-vas-a-aprender-y-cuanto-tiempo-tienes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué vas a aprender y cuánto tiempo tienes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#antes-de-empezar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Antes de empezar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-revisar-e-incorporar-la-propuesta-25-minutos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Revisar e incorporar la propuesta — 25 minutos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Revisar e incorporar la propuesta — 25 minutos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-abrir-la-pull-request-hacia-la-rama-correcta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. Abrir la pull request hacia la rama correcta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-revisar-las-diferencias-con-los-requisitos-delante" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Revisar las diferencias con los requisitos delante
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-fusionar-mediante-squash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. Fusionar mediante squash
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-actualizar-la-copia-local-e-identificar-la-incorporacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4. Actualizar la copia local e identificar la incorporación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-comprobar-la-reversion-35-minutos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Comprobar la reversión — 35 minutos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Comprobar la reversión — 35 minutos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-preparar-la-retirada-en-una-rama-nueva" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Preparar la retirada en una rama nueva
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-enviar-y-revisar-la-propuesta-de-retirada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Enviar y revisar la propuesta de retirada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-descargar-y-empaquetar-la-version-retirada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Descargar y empaquetar la versión retirada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-aplicar-y-verificar-la-retirada-en-wordpress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. Aplicar y verificar la retirada en WordPress
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-recuperar-la-mejora-y-cerrar-30-minutos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Recuperar la mejora y cerrar — 30 minutos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Recuperar la mejora y cerrar — 30 minutos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-preparar-la-recuperacion-a-partir-de-la-retirada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Preparar la recuperación a partir de la retirada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-incorporar-la-recuperacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Incorporar la recuperación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-instalar-la-version-final-y-completar-la-documentacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Instalar la versión final y completar la documentación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-preparar-una-unica-entrega" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. Preparar una única entrega
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resultado-esperado-y-problemas-habituales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultado esperado y problemas habituales
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="practica-2-revisar-integrar-y-revertir-el-cambio">Práctica 2. Revisar, integrar y revertir el cambio<a class="headerlink" href="#practica-2-revisar-integrar-y-revertir-el-cambio" title="Permanent link">&para;</a></h1>
+<h2 id="situacion-de-partida">Situación de partida<a class="headerlink" href="#situacion-de-partida" title="Permanent link">&para;</a></h2>
+<p>En la práctica 1 preparaste la versión 1.2.0 y comprobaste el estado de incidencia en WordPress. El código está en la rama <code>mejora/estado-incidencia</code>, enviada a Forgejo. Ahora debemos incorporarlo a la referencia estable del proyecto y demostrar que podemos retirarlo y recuperarlo de forma controlada.</p>
+<p>La retirada es una simulación de mantenimiento: no hace falta provocar un fallo nuevo. Queremos comprobar que el historial explica lo sucedido y que somos capaces de hacer efectiva la versión elegida en el portal.</p>
+<h2 id="que-vas-a-aprender-y-cuanto-tiempo-tienes">Qué vas a aprender y cuánto tiempo tienes<a class="headerlink" href="#que-vas-a-aprender-y-cuanto-tiempo-tienes" title="Permanent link">&para;</a></h2>
+<p><strong>Duración: 1 hora y 30 minutos</strong>, incluidas la revisión y las evidencias.</p>
+<table>
+<thead>
+<tr>
+<th>Apartado</th>
+<th style="text-align: right;">Tiempo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revisar e incorporar la propuesta</td>
+<td style="text-align: right;">25 minutos</td>
+</tr>
+<tr>
+<td>Comprobar la reversión</td>
+<td style="text-align: right;">35 minutos</td>
+</tr>
+<tr>
+<td>Recuperar la mejora y cerrar</td>
+<td style="text-align: right;">30 minutos</td>
+</tr>
+</tbody>
+</table>
+<p>Trabajarás con una pull request, identificarás el commit incorporado mediante squash y distinguirás la reversión del código de su instalación en WordPress. La revisión individual es suficiente: no necesitas coordinarte con otra persona ni configurar aprobaciones obligatorias.</p>
+<h2 id="antes-de-empezar">Antes de empezar<a class="headerlink" href="#antes-de-empezar" title="Permanent link">&para;</a></h2>
+<p>Comprueba que tienes:</p>
+<ul>
+<li>la rama <code>mejora/estado-incidencia</code> enviada a <code>departamento/portal</code>;</li>
+<li>las seis pruebas de la práctica 1 terminadas y anotadas;</li>
+<li>el WordPress original de <code>8080</code> con el plugin 1.2.0 activo;</li>
+<li><code>CAMBIOS.md</code> actualizado y sin modificaciones pendientes en los fuentes;</li>
+<li>la plantilla de evidencias que continuarás completando aquí.</li>
+</ul>
+<p>Ejecuta los comandos de Git de Forgejo y los de empaquetado desde <strong><code>departamento-web/proyecto</code></strong>. Las propuestas se gestionan en <strong>Forgejo, <code>http://localhost:3000</code></strong>, con <code>tecnico</code>. Los ZIP se instalan en <strong>WordPress, <code>http://localhost:8080</code></strong>, con su cuenta administradora.</p>
+<p>Mantén la página con los seis casos durante toda la práctica. Su contenido no se cambiará al revertir el plugin; así podremos comparar cómo responde cada versión a las mismas entradas.</p>
+<h2 id="1-revisar-e-incorporar-la-propuesta-25-minutos">1. Revisar e incorporar la propuesta — 25 minutos<a class="headerlink" href="#1-revisar-e-incorporar-la-propuesta-25-minutos" title="Permanent link">&para;</a></h2>
+<h3 id="11-abrir-la-pull-request-hacia-la-rama-correcta">1.1. Abrir la pull request hacia la rama correcta<a class="headerlink" href="#11-abrir-la-pull-request-hacia-la-rama-correcta" title="Permanent link">&para;</a></h3>
+<p>En Forgejo:</p>
+<ol>
+<li>Entra en la organización <code>departamento</code> y abre el repositorio <strong><code>portal</code></strong>.</li>
+<li>Ve a <strong>Pull requests</strong> o <strong>Solicitudes de incorporación</strong> y crea una nueva propuesta. También puedes utilizar el aviso que aparece al enviar una rama reciente.</li>
+<li>Selecciona <strong><code>main</code> como rama de destino o base</strong> y <strong><code>mejora/estado-incidencia</code> como rama de origen o comparación</strong>.</li>
+<li>Comprueba esa dirección antes de continuar: queremos incorporar la mejora a la versión estable.</li>
+<li>Escribe el título <strong>Añade estado de incidencia al portal</strong>.</li>
+</ol>
+<p>La descripción debe explicar brevemente la necesidad, los archivos y funciones afectados y los resultados de las pruebas. Puedes resumir la tabla que ya has completado; no hace falta redactar una segunda memoria. Si utilizas un enlace a <code>CAMBIOS.md</code>, comprueba que muestra la versión de la rama de mejora.</p>
+<h3 id="12-revisar-las-diferencias-con-los-requisitos-delante">1.2. Revisar las diferencias con los requisitos delante<a class="headerlink" href="#12-revisar-las-diferencias-con-los-requisitos-delante" title="Permanent link">&para;</a></h3>
+<p>Abre la pestaña de archivos modificados o <strong>diff</strong>. Las líneas añadidas y retiradas permiten observar exactamente qué se incorporará.</p>
+<p>Comprueba lo siguiente:</p>
+<ul>
+<li>el PHP admite <code>incidencia</code> y conserva los dos estados anteriores;</li>
+<li>la respuesta desconocida y el valor por defecto siguen presentes;</li>
+<li>se mantienen <code>esc_html</code> y <code>esc_attr</code>;</li>
+<li>la clase de incidencia tiene su regla CSS y las versiones indican 1.2.0;</li>
+<li>la documentación corresponde al cambio probado;</li>
+<li>no aparecen ZIP, credenciales ni datos del CMS.</li>
+</ul>
+<p>Los fuentes iniciales ya se incorporaron a <code>main</code> al comienzo de la práctica 1. Por eso esta propuesta debe mostrar principalmente la <strong>adaptación de 1.1.0 a 1.2.0</strong>, no toda la instalación de WordPress.</p>
+<p>Si descubres un fallo, corrígelo en la rama local de mejora, vuelve a probar lo afectado, confirma y envía el cambio a esa misma rama. La propuesta se actualizará. No la fusiones mientras la comprobación siga pendiente.</p>
+<h3 id="13-fusionar-mediante-squash">1.3. Fusionar mediante squash<a class="headerlink" href="#13-fusionar-mediante-squash" title="Permanent link">&para;</a></h3>
+<p>Cuando la revisión y las pruebas sean correctas, utiliza el desplegable del botón de fusión y selecciona <strong>squash</strong>, que puede aparecer como «combinar commits» o una traducción equivalente. Confirma la operación y comprueba que la propuesta queda marcada como fusionada.</p>
+<p>Esta opción incorpora los cambios mediante <strong>un único commit nuevo en <code>main</code></strong>. No elijas una fusión con un commit de merge adicional: la secuencia de reversión de esta práctica utiliza el commit simple producido por squash.</p>
+<p>Si no aparece el botón de fusión, comprueba la cuenta y los permisos del equipo <code>mantenimiento</code> sobre <code>portal</code>: necesita escritura en código y solicitudes de incorporación. La cuenta <code>responsable</code> puede revisar esa configuración; no es necesario convertir <code>tecnico</code> en propietario de la organización ni darle administración general.</p>
+<h3 id="14-actualizar-la-copia-local-e-identificar-la-incorporacion">1.4. Actualizar la copia local e identificar la incorporación<a class="headerlink" href="#14-actualizar-la-copia-local-e-identificar-la-incorporacion" title="Permanent link">&para;</a></h3>
+<p><strong>Después de fusionar en Forgejo</strong>, vuelve a la terminal:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>status
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>git<span class="w"> </span>switch<span class="w"> </span>main
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>git<span class="w"> </span>-c<span class="w"> </span>credential.helper<span class="o">=</span><span class="w"> </span>pull<span class="w"> </span>--ff-only
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>-3
+</code></pre></div>
+<p>El árbol de trabajo debe estar limpio antes de cambiar de rama. Tras descargar, abre el PHP local y comprueba la versión 1.2.0 y el nuevo estado. Así verificas que <code>main</code> local ya contiene la incorporación.</p>
+<p>Anota en la plantilla el <strong>hash del commit de incorporación que aparece en <code>main</code></strong>. Un hash es el identificador que Git muestra al principio de la línea del historial. Si el título coincide con la propuesta, eso ayuda a localizarlo; confirma también sus cambios en Forgejo o con <code>git show</code>.</p>
+<p>En los comandos siguientes llamaremos a ese identificador <strong><code>HASH_MEJORA</code></strong>. Es una marca del enunciado: debes sustituirla por tu hash real, sin escribir las palabras <code>HASH_MEJORA</code> ni añadir signos <code>&lt; &gt;</code>. No utilices el hash del commit original de la rama de trabajo, porque squash ha creado otro commit.</p>
+<p><strong>Qué has conseguido:</strong> la mejora está incorporada en Forgejo y descargada en la rama principal local. El portal sigue ejecutando la copia 1.2.0 que instalaste en la práctica anterior; la fusión no realizó una instalación automática.</p>
+<h2 id="2-comprobar-la-reversion-35-minutos">2. Comprobar la reversión — 35 minutos<a class="headerlink" href="#2-comprobar-la-reversion-35-minutos" title="Permanent link">&para;</a></h2>
+<h3 id="21-preparar-la-retirada-en-una-rama-nueva">2.1. Preparar la retirada en una rama nueva<a class="headerlink" href="#21-preparar-la-retirada-en-una-rama-nueva" title="Permanent link">&para;</a></h3>
+<p>Desde <code>main</code> actualizado y sin cambios pendientes, crea una rama de reversión. Sustituye la marca por el identificador anotado:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>reversion/estado-incidencia
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>git<span class="w"> </span>revert<span class="w"> </span>--no-edit<span class="w"> </span>HASH_MEJORA
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>git<span class="w"> </span>show<span class="w"> </span>--stat<span class="w"> </span>HEAD
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>git<span class="w"> </span>status
+</code></pre></div>
+<p><code>git revert</code> crea un commit que aplica el cambio inverso al indicado. <code>--no-edit</code> conserva el mensaje propuesto por Git y evita abrir un editor de texto para confirmarlo. No borra el commit original.</p>
+<p>Abre el PHP y el CSS locales. En esta rama deben haber vuelto a la versión 1.1.0: el mapa ya no admite incidencia y desaparece su regla específica. <code>CAMBIOS.md</code> también vuelve a su contenido anterior porque formaba parte del cambio revertido.</p>
+<p>La plantilla de evidencias está fuera de esos fuentes y conserva tus resultados. Tampoco se elimina lo registrado en la pull request: el historial permite consultar la mejora aunque esté retirada.</p>
+<h3 id="22-enviar-y-revisar-la-propuesta-de-retirada">2.2. Enviar y revisar la propuesta de retirada<a class="headerlink" href="#22-enviar-y-revisar-la-propuesta-de-retirada" title="Permanent link">&para;</a></h3>
+<p>Envía la rama:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git<span class="w"> </span>-c<span class="w"> </span>credential.helper<span class="o">=</span><span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>reversion/estado-incidencia
+</code></pre></div>
+<p>Ahora ve a Forgejo. Crea una pull request de <strong><code>reversion/estado-incidencia</code> hacia <code>main</code></strong>, con un título como <strong>Retira temporalmente el estado de incidencia</strong>.</p>
+<p>Indica que se trata de la comprobación de recuperación prevista en la práctica. Revisa que el diff retira la mejora y deja el punto de partida. Fusiona también mediante <strong>squash</strong> y espera a que la propuesta figure como fusionada.</p>
+<h3 id="23-descargar-y-empaquetar-la-version-retirada">2.3. Descargar y empaquetar la versión retirada<a class="headerlink" href="#23-descargar-y-empaquetar-la-version-retirada" title="Permanent link">&para;</a></h3>
+<p><strong>Solo después de esa fusión</strong>, ejecuta:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>switch<span class="w"> </span>main
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>git<span class="w"> </span>-c<span class="w"> </span>credential.helper<span class="o">=</span><span class="w"> </span>pull<span class="w"> </span>--ff-only
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>-3
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>python3<span class="w"> </span>empaquetar.py
+</code></pre></div>
+<p>Anota el <strong>hash del commit de reversión incorporado en <code>main</code></strong>. Lo llamaremos <strong><code>HASH_REVERSION</code></strong> y se utilizará para recuperar la mejora. De nuevo, es el hash resultante de squash, no el del commit que se creó en tu rama local.</p>
+<p>El empaquetador ha sustituido <code>aviso-departamento.zip</code> por un paquete de los fuentes actuales, que deben indicar 1.1.0. El nombre del ZIP es el mismo que antes; su contenido es distinto.</p>
+<h3 id="24-aplicar-y-verificar-la-retirada-en-wordpress">2.4. Aplicar y verificar la retirada en WordPress<a class="headerlink" href="#24-aplicar-y-verificar-la-retirada-en-wordpress" title="Permanent link">&para;</a></h3>
+<p>En el WordPress de <code>8080</code>, entra en <strong>Plugins → Añadir nuevo plugin → Subir plugin</strong>. Sube el ZIP que acabas de generar y confirma el reemplazo de la versión instalada, aunque la versión subida sea anterior. Comprueba que queda activo y que el panel muestra <strong>1.1.0</strong>.</p>
+<p>Abre <strong>Estado del servicio</strong> mediante su enlace y recarga. El caso <code>incidencia</code> debe mostrar ahora <strong>Estado no reconocido</strong>, con el estilo neutro. Es el resultado correcto de la retirada: la versión inicial no conoce ese valor. Los bloques de la página siguen conteniendo las mismas entradas.</p>
+<p>Anota el resultado en la fila <strong>Revertir y reinstalar</strong> de la plantilla y conserva una captura de esa comprobación. Puedes incluir en ella el rótulo del caso para identificar que el mensaje neutro corresponde a <code>incidencia</code>.</p>
+<p>No hace falta crear otra tabla completa. Si el resultado no coincide, comprueba la rama empaquetada, el ZIP seleccionado, el puerto del portal y la versión instalada antes de concluir que ha fallado Git.</p>
+<p><strong>Comprueba que lo entiendes:</strong> ¿por qué la página podía seguir mostrando incidencia después de revertir en Git, pero antes de reemplazar el plugin? La explicación se incorporará a la plantilla, dentro del límite previsto.</p>
+<h2 id="3-recuperar-la-mejora-y-cerrar-30-minutos">3. Recuperar la mejora y cerrar — 30 minutos<a class="headerlink" href="#3-recuperar-la-mejora-y-cerrar-30-minutos" title="Permanent link">&para;</a></h2>
+<h3 id="31-preparar-la-recuperacion-a-partir-de-la-retirada">3.1. Preparar la recuperación a partir de la retirada<a class="headerlink" href="#31-preparar-la-recuperacion-a-partir-de-la-retirada" title="Permanent link">&para;</a></h3>
+<p>La entrega debe terminar con el estado de incidencia funcionando. Para recuperarlo revertiremos el commit que retiró la mejora. No hace falta escribir otra vez las modificaciones a mano.</p>
+<p>Desde <code>main</code>, con la reversión ya descargada y sin cambios pendientes, sustituye <strong><code>HASH_REVERSION</code></strong> por el identificador real anotado en el apartado anterior:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>recuperar/estado-incidencia
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>git<span class="w"> </span>revert<span class="w"> </span>--no-edit<span class="w"> </span>HASH_REVERSION
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>git<span class="w"> </span>show<span class="w"> </span>--stat<span class="w"> </span>HEAD
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>git<span class="w"> </span>-c<span class="w"> </span>credential.helper<span class="o">=</span><span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>recuperar/estado-incidencia
+</code></pre></div>
+<p>Los fuentes deben volver a 1.2.0, incluida la documentación que había acompañado a la mejora. Esto sucede porque estamos aplicando el cambio inverso de la retirada, no porque Git reconozca o interprete los números de versión del plugin.</p>
+<h3 id="32-incorporar-la-recuperacion">3.2. Incorporar la recuperación<a class="headerlink" href="#32-incorporar-la-recuperacion" title="Permanent link">&para;</a></h3>
+<p>En Forgejo, crea la propuesta de <strong><code>recuperar/estado-incidencia</code> hacia <code>main</code></strong>, con un título como <strong>Recupera el estado de incidencia</strong>. Explica que la retirada ya se ha comprobado en el portal y que se recupera la versión final de la práctica.</p>
+<p>Revisa el diff, fusiona mediante <strong>squash</strong> y comprueba que la propuesta queda fusionada. Después vuelve a la terminal:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>git<span class="w"> </span>switch<span class="w"> </span>main
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>git<span class="w"> </span>-c<span class="w"> </span>credential.helper<span class="o">=</span><span class="w"> </span>pull<span class="w"> </span>--ff-only
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>python3<span class="w"> </span>empaquetar.py
+</code></pre></div>
+<p>No ejecutes este último bloque antes de fusionar: empaquetarías la versión que siguiera en <code>main</code> en ese momento.</p>
+<h3 id="33-instalar-la-version-final-y-completar-la-documentacion">3.3. Instalar la versión final y completar la documentación<a class="headerlink" href="#33-instalar-la-version-final-y-completar-la-documentacion" title="Permanent link">&para;</a></h3>
+<p>En el Wordpress de  <code>8080</code> sustituye el plugin de aviso departamento por el ZIP recién generado, siguiendo el mismo procedimiento del apartado 2.4. Comprueba que figura activo como <strong>1.2.0</strong>, que incidencia vuelve a mostrar su mensaje y estilo y que los seis casos siguen dando los resultados de la tabla.</p>
+<p>Completa la fila <strong>Recuperar 1.2.0</strong>. Conserva una única tabla de la versión final y las filas específicas de retirada y recuperación; no se piden tres memorias de pruebas.</p>
+<p>Revisa <code>CAMBIOS.md</code>. Si falta explicar la reversión comprobada, añade unas líneas indicando el procedimiento y su resultado. Si lo has modificado, registra ese cierre desde <code>main</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>git<span class="w"> </span>add<span class="w"> </span>aviso-departamento/CAMBIOS.md
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Documenta la reversion comprobada y la recuperacion"</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>git<span class="w"> </span>-c<span class="w"> </span>credential.helper<span class="o">=</span><span class="w"> </span>push
+</code></pre></div>
+<p>Este bloque solo es necesario si hay cambios de documentación. No debes crear un commit vacío. La corrección documental no cambia el comportamiento del plugin ya probado.</p>
+<h3 id="34-preparar-una-unica-entrega">3.4. Preparar una única entrega<a class="headerlink" href="#34-preparar-una-unica-entrega" title="Permanent link">&para;</a></h3>
+<p>Obtén el historial final desde <code>proyecto</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>-8<span class="w"> </span>&gt;<span class="w"> </span>historial.txt
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>git<span class="w"> </span>rev-parse<span class="w"> </span>--short<span class="w"> </span>HEAD
+</code></pre></div>
+<p>La primera orden guarda las últimas ocho referencias de commits en un archivo. La segunda muestra el identificador del estado final; anótalo en el mismo <code>evidencias-UT6.md</code> de la práctica 1, junto con los hashes de incorporación y reversión. Si has añadido el cierre documental, ese será el último commit.</p>
+<p>Prepara <strong>un único ZIP de entrega</strong> con:</p>
+<ul>
+<li>la carpeta de fuentes <code>aviso-departamento</code>, incluido su <code>CAMBIOS.md</code> final;</li>
+<li><code>evidencias-UT6.md</code> completado;</li>
+<li><code>historial.txt</code>;</li>
+<li><strong>máximo tres capturas en total</strong>: resultados del plugin, propuesta de mejora fusionada y reversión comprobada.</li>
+</ul>
+<p><code>CAMBIOS.md</code> ya está dentro de la carpeta del plugin: no hace falta duplicarlo en la raíz de la entrega. El ZIP de entrega es distinto del ZIP instalable; el primero reúne evidencias y fuentes, mientras que el segundo sirve para instalar la extensión.</p>
+<p>No incluyas <code>.git</code>, credenciales, toda la instalación de WordPress ni una copia de la base de datos. No añadas <code>historial.txt</code> al repositorio: es un extracto para la entrega, no un archivo necesario para ejecutar el proyecto.</p>
+<p>Las dos explicaciones de la plantilla tienen un máximo de 80 palabras cada una. La incidencia principal y la ayuda utilizada se resumen en cuatro líneas. Si utilizaste IA, indica qué propuesta verificaste; no entregues conversaciones completas.</p>
+<p>Vuelve a la raíz del repositorio de entregas y haz commit y push del <code>evidencias-UT6.md</code> completado en la rama <code>ut4-ut6-departamento-web</code>. Marca la pull request de GitHub como lista para revisión. Incluye la versión final de la plantilla y el <code>historial.txt</code> de Forgejo en el ZIP y sube el ZIP a la <strong>tarea de UT6 en AULES</strong>.</p>
+<h2 id="resultado-esperado-y-problemas-habituales">Resultado esperado y problemas habituales<a class="headerlink" href="#resultado-esperado-y-problemas-habituales" title="Permanent link">&para;</a></h2>
+<p>Al terminar, <code>main</code> y los fuentes finales contienen la mejora, WordPress ejecuta 1.2.0 y las evidencias permiten seguir su incorporación, retirada y recuperación. El historial conserva esas operaciones.</p>
+<table>
+<thead>
+<tr>
+<th>Si observas…</th>
+<th>Cómo actuar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Git indica que hay cambios locales pendientes</td>
+<td>Lee <code>git status</code> y <code>git diff</code>; identifica y guarda el trabajo antes de cambiar de rama o revertir</td>
+</tr>
+<tr>
+<td><code>pull --ff-only</code> no puede avanzar</td>
+<td>Revisa la rama y el historial; no sustituyas automáticamente la orden por una fusión ni un push forzado</td>
+</tr>
+<tr>
+<td>El hash no existe</td>
+<td>Comprueba que descargaste <code>main</code> y copiaste un identificador real, no la marca del enunciado</td>
+</tr>
+<tr>
+<td>Git pide elegir un padre de merge</td>
+<td>Revisa si incorporaste con merge en lugar de squash; pide ayuda antes de elegir opciones al azar</td>
+</tr>
+<tr>
+<td>Aparece un conflicto durante <code>revert</code></td>
+<td>Identifica los archivos con <code>git status</code>; detén la secuencia y revisa el diff con ayuda</td>
+</tr>
+<tr>
+<td>WordPress mantiene la versión anterior</td>
+<td>Comprueba que generaste el ZIP después de actualizar <code>main</code> y que lo reemplazaste en <code>8080</code></td>
+</tr>
+</tbody>
+</table>
+<p>Si necesitas cancelar una reversión que está detenida por conflictos, <code>git revert --abort</code> cancela esa operación en curso; no se utiliza para retirar una reversión ya completada. En la secuencia prevista no debería haber conflictos si se parte de las ramas indicadas y no se intercalan otros cambios.</p>
+<p>No utilices <code>reset --hard</code> ni un push forzado para borrar el recorrido. La finalidad es demostrar qué ocurrió y qué versión ejecuta el portal, conservando una historia comprensible.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.sections", "navigation.expand", "navigation.top", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

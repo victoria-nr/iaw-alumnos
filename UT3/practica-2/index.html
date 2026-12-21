@@ -1,0 +1,2865 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Apuntes y practicas del modulo Implantacion de Aplicaciones Web">
+      
+      
+      
+        <link rel="canonical" href="https://TU_USUARIO.github.io/iaw-alumnos/UT3/practica-2/">
+      
+      
+        <link rel="prev" href="../practica-1/">
+      
+      
+        <link rel="next" href="../../UT4/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Practica 2 - IAW - ASIR</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#practica-2-adaptacion-de-la-agenda-a-mysqlmariadb-con-pdo" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="IAW - ASIR" class="md-header__button md-logo" aria-label="IAW - ASIR" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IAW - ASIR
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Practica 2
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/TU_USUARIO/iaw-alumnos" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TU_USUARIO/iaw-alumnos
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="IAW - ASIR" class="md-nav__button md-logo" aria-label="IAW - ASIR" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    IAW - ASIR
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/TU_USUARIO/iaw-alumnos" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TU_USUARIO/iaw-alumnos
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../git-github-entregas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git y GitHub para entregas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entregas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entregas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../planificacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planificacion del curso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT1. Entorno de implantacion web
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT1. Entorno de implantacion web
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia rapida de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/solucion-ejercicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solucion ejercicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/practica-2-sol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solucion practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT2. Programacion web en servidor
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT2. Programacion web en servidor
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia rapida de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/solucion-ejercicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solucion ejercicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT3. Programacion web con acceso a bases de datos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT3. Programacion web con acceso a bases de datos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-titulo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Título
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-sentido-de-la-practica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Sentido de la práctica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-objetivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Objetivos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-contexto-funcional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Contexto funcional
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-estructura-sugerida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Estructura sugerida
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-requisitos-obligatorios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Requisitos obligatorios
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Requisitos obligatorios">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-conexion-con-mysql-mediante-pdo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Conexión con MySQL mediante PDO
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-creacion-de-tabla-desde-php" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Creación de tabla desde PHP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-operaciones-crud-completas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. Operaciones CRUD completas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-validacion-en-servidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4. Validación en servidor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-consultas-preparadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5. Consultas preparadas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-salida-escapada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6. Salida escapada
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-modelo-de-datos-minimo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Modelo de datos mínimo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-fases-de-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Fases de trabajo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fase-1-preparar-el-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 1. Preparar el proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fase-2-crear-la-conexion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 2. Crear la conexión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fase-3-crear-la-tabla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 3. Crear la tabla
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fase-4-listado-principal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 4. Listado principal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fase-5-alta-de-contacto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 5. Alta de contacto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fase-6-edicion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 6. Edición
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fase-7-borrado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 7. Borrado
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-evidencias-a-entregar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Evidencias a entregar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-errores-tipicos-que-debes-evitar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Errores típicos que debes evitar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-pistas-utiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Pistas útiles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Pistas útiles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pista-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pista 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pista-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pista 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pista-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pista 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pista-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pista 4
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-ampliaciones-opcionales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Ampliaciones opcionales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-que-se-esta-evaluando-realmente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Qué se está evaluando realmente
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-checklist-del-alumno-antes-de-entregar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Checklist del alumno antes de entregar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-cierre-de-la-practica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Cierre de la práctica
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT4. Implantacion de CMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT4. Implantacion de CMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT4/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT4/guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT4/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT4/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT5. Administracion de CMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT5. Administracion de CMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT5/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT5/guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT5/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT5/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT6. Modificacion de CMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT6. Modificacion de CMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT6/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT6/guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT6/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT6/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-titulo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Título
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-sentido-de-la-practica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Sentido de la práctica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-objetivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Objetivos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-contexto-funcional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Contexto funcional
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-estructura-sugerida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Estructura sugerida
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-requisitos-obligatorios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Requisitos obligatorios
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Requisitos obligatorios">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-conexion-con-mysql-mediante-pdo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Conexión con MySQL mediante PDO
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-creacion-de-tabla-desde-php" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Creación de tabla desde PHP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-operaciones-crud-completas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. Operaciones CRUD completas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-validacion-en-servidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4. Validación en servidor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-consultas-preparadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5. Consultas preparadas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-salida-escapada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6. Salida escapada
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-modelo-de-datos-minimo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Modelo de datos mínimo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-fases-de-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Fases de trabajo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fase-1-preparar-el-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 1. Preparar el proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fase-2-crear-la-conexion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 2. Crear la conexión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fase-3-crear-la-tabla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 3. Crear la tabla
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fase-4-listado-principal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 4. Listado principal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fase-5-alta-de-contacto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 5. Alta de contacto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fase-6-edicion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 6. Edición
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fase-7-borrado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 7. Borrado
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-evidencias-a-entregar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Evidencias a entregar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-errores-tipicos-que-debes-evitar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Errores típicos que debes evitar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-pistas-utiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Pistas útiles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Pistas útiles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pista-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pista 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pista-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pista 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pista-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pista 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pista-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pista 4
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-ampliaciones-opcionales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Ampliaciones opcionales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-que-se-esta-evaluando-realmente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Qué se está evaluando realmente
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-checklist-del-alumno-antes-de-entregar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Checklist del alumno antes de entregar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-cierre-de-la-practica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Cierre de la práctica
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="practica-2-adaptacion-de-la-agenda-a-mysqlmariadb-con-pdo">Práctica 2. Adaptación de la agenda a MySQL/MariaDB con PDO<a class="headerlink" href="#practica-2-adaptacion-de-la-agenda-a-mysqlmariadb-con-pdo" title="Permanent link">&para;</a></h1>
+<h2 id="1-titulo">1. Título<a class="headerlink" href="#1-titulo" title="Permanent link">&para;</a></h2>
+<p><strong>Adaptación de la agenda de contactos de PHP y SQLite a MySQL/MariaDB mediante PDO</strong></p>
+<h2 id="2-sentido-de-la-practica">2. Sentido de la práctica<a class="headerlink" href="#2-sentido-de-la-practica" title="Permanent link">&para;</a></h2>
+<p>Esta práctica continúa la práctica 1. Vas a adaptar la agenda que ya funciona con SQLite para que utilice el servidor de base de datos del entorno web de la UT1.</p>
+<p><strong>Aunque hablamos de MySQL, ese entorno utiliza MariaDB 11, no una imagen de MySQL. No obstante, nos referiremos al servidor MySQL para simplificar.</strong> Para esta práctica se mantienen el controlador PDO MySQL (<code>mysql:</code>) y la sintaxis SQL de la adaptación, ya que son compatibles con este servidor MariaDB.</p>
+<p>La idea es modificar lo mínimo de la aplicación:</p>
+<ul>
+<li>sustituir la conexión al fichero SQLite por una conexión al servidor MySQL;</li>
+<li>adaptar la creación de la tabla a la sintaxis de MySQL;</li>
+<li>comprobar que las mismas operaciones CRUD siguen funcionando.</li>
+</ul>
+<p><strong>No debes crear otra aplicación agenda desde cero.</strong> Parte de los ficheros de la práctica 1 y conserva sus formularios, validaciones y organización.</p>
+<p>PDO mantiene una forma común de trabajar con la conexión y las consultas, pero no convierte automáticamente el SQL de un SGBD a otro.</p>
+<h2 id="3-objetivos">3. Objetivos<a class="headerlink" href="#3-objetivos" title="Permanent link">&para;</a></h2>
+<p>Al finalizar la práctica deberías ser capaz de:</p>
+<ul>
+<li>conectar PHP con MySQL usando PDO y el controlador PDO MySQL;</li>
+<li>identificar servidor, puerto, base de datos, usuario y contraseña de la conexión;</li>
+<li>configurar esos valores mediante variables de entorno, sin escribir sus valores de despliegue en <code>database.php</code>;</li>
+<li>crear la tabla principal desde PHP con sintaxis válida para MySQL;</li>
+<li>reutilizar las operaciones de alta, consulta, modificación y borrado de la práctica 1;</li>
+<li>mantener las validaciones, las consultas preparadas y el escape de la salida HTML;</li>
+<li>explicar qué cambia y qué se conserva al sustituir SQLite por MySQL.</li>
+</ul>
+<h2 id="4-contexto-funcional">4. Contexto funcional<a class="headerlink" href="#4-contexto-funcional" title="Permanent link">&para;</a></h2>
+<p>Vas a adaptar la misma agenda web de la práctica 1.</p>
+<p>Cada contacto conservará los mismos campos:</p>
+<ul>
+<li>nombre;</li>
+<li>email;</li>
+<li>teléfono.</li>
+</ul>
+<p>El funcionamiento para el usuario será el mismo. Cambiará dónde se almacenan los datos: pasarán de un fichero SQLite a una base de datos gestionada por un servidor MySQL.</p>
+<p><strong>No se exige trasladar los contactos que ya había en SQLite.</strong> Puedes empezar con la base de datos MySQL vacía y crear contactos de prueba.</p>
+<h2 id="5-estructura-sugerida">5. Estructura sugerida<a class="headerlink" href="#5-estructura-sugerida" title="Permanent link">&para;</a></h2>
+<p>Deberás crear una nueva rama para esta práctica.</p>
+<p>Copia tu carpeta de la práctica anterior <code>ut3-agenda/</code> y cambia su nombre a <code>ut3-agenda-mysql/</code>. Si hubiese alguna otra carpeta dentro de UT3 la puedes eliminar. Las dos prácticas de esta UT residirán en: <code>ut3-agenda/</code> y  <code>ut3-agenda-mysql/</code>.</p>
+<p>Estructura de trabajo (misma que en la anterior práctica):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ut3-agenda-mysql/
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── compose.yml
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── .env.example
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>├── .env                 # configuración local; no se entrega
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>├── .gitignore
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>├── php/
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   └── Dockerfile
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>├── nginx/
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│   └── default.conf
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>├── sql/
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│   └── init.sql
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>└── app/
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    ├── index.php        # comprobación de la UT1
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    └── agenda/
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>        ├── config/
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>        │   └── database.php
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>        ├── public/
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>        │   ├── index.php
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>        │   ├── crear.php
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>        │   ├── editar.php
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>        │   └── borrar.php
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>        └── README.md
+</code></pre></div>
+<p>Dentro del repositorio privado del módulo, entrega esta práctica en <code>unidades/UT3/</code>.</p>
+<p>**El único <code>.env</code> se sitúa junto a <code>compose.yml</code>. </p>
+<p>No necesitas cambiar <code>compose.yml</code>, <code>php/Dockerfile</code>, <code>nginx/default.conf</code> ni <code>sql/init.sql</code>: ya proporcionan los servicios, el controlador y la conexión necesarios.</p>
+<p>Los datos de la agenda se guardarán en el volumen <code>db_data</code> del servidor MariaDB. La agenda MySQL/MariaDB no utiliza <code>agenda.sqlite</code> ni una carpeta <code>data/</code> propia.</p>
+<h2 id="6-requisitos-obligatorios">6. Requisitos obligatorios<a class="headerlink" href="#6-requisitos-obligatorios" title="Permanent link">&para;</a></h2>
+<h3 id="61-conexion-con-mysql-mediante-pdo">6.1. Conexión con MySQL mediante PDO<a class="headerlink" href="#61-conexion-con-mysql-mediante-pdo" title="Permanent link">&para;</a></h3>
+<p>Mantén la función de conexión de <code>config/database.php</code> y adapta únicamente su configuración al entorno de la UT1.</p>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Valor en este entorno</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Controlador PDO</td>
+<td><code>mysql:</code></td>
+</tr>
+<tr>
+<td>Host visto desde PHP</td>
+<td><code>db</code></td>
+</tr>
+<tr>
+<td>Puerto interno</td>
+<td><code>3306</code></td>
+</tr>
+<tr>
+<td>Base de datos</td>
+<td>La indicada en <code>DB_NAME</code>; <code>ut1db</code> en el ejemplo de la UT1</td>
+</tr>
+<tr>
+<td>Usuario y contraseña</td>
+<td><code>DB_USER</code> y <code>DB_PASSWORD</code> del <code>.env</code> del entorno</td>
+</tr>
+<tr>
+<td>Juego de caracteres de conexión</td>
+<td><code>utf8mb4</code></td>
+</tr>
+</tbody>
+</table>
+<p>Lee <code>DB_HOST</code>, <code>DB_NAME</code>, <code>DB_USER</code> y <code>DB_PASSWORD</code> mediante <code>getenv()</code>. Conserva <code>DB_PORT</code> como lectura opcional y <code>3306</code> como puerto por defecto: el Compose original no define <code>DB_PORT</code> y no hace falta añadirla.</p>
+<p>No utilices <code>DB_DATABASE</code>: el nombre que ya emplea la UT1 es <code>DB_NAME</code>.</p>
+<p>El Compose obtiene los valores del <code>.env</code> de su carpeta y los pasa a PHP mediante el bloque <code>environment</code> existente. <strong>No añadas <code>env_file</code> ni otro <code>.env</code> a la aplicación.</strong></p>
+<p>En una inicialización nueva, el servicio <code>db</code> prepara la base de datos y el usuario con las variables <code>MARIADB_*</code> que ya están configuradas. Si reutilizas un volumen inicializado, conserva las credenciales de ese entorno: editar <code>.env</code> no cambia automáticamente los usuarios ni las bases de datos que ya existen en el volumen.</p>
+<p>No necesitas crear una base de datos <code>agenda</code> ni un usuario nuevo para esta práctica.</p>
+<h3 id="62-creacion-de-tabla-desde-php">6.2. Creación de tabla desde PHP<a class="headerlink" href="#62-creacion-de-tabla-desde-php" title="Permanent link">&para;</a></h3>
+<p>Mantén la creación de <code>contactos</code> desde <code>public/index.php</code> mediante <code>CREATE TABLE IF NOT EXISTS ...</code>.</p>
+<p>Adapta el autoincremento: SQLite utiliza <code>AUTOINCREMENT</code> y MySQL utiliza <code>AUTO_INCREMENT</code>.</p>
+<p>Crear previamente la base de datos no sustituye este requisito: <strong>la tabla debe seguir creándose desde PHP</strong>.</p>
+<h3 id="63-operaciones-crud-completas">6.3. Operaciones CRUD completas<a class="headerlink" href="#63-operaciones-crud-completas" title="Permanent link">&para;</a></h3>
+<p>Comprueba que la aplicación sigue permitiendo:</p>
+<ul>
+<li>crear un contacto (<code>crear.php</code>);</li>
+<li>listar contactos (<code>index.php</code>);</li>
+<li>editar un contacto (<code>editar.php</code>);</li>
+<li>borrar un contacto (<code>borrar.php</code>).</li>
+</ul>
+<p>El borrado debe realizarse con un formulario POST que envíe el <code>id</code> en un campo oculto. <code>borrar.php</code> debe rechazar los demás métodos con una respuesta HTTP 405, sin ejecutar el borrado.</p>
+<p>Reutiliza las consultas de la práctica 1. No cambies las que ya son compatibles con MySQL.</p>
+<h3 id="64-validacion-en-servidor">6.4. Validación en servidor<a class="headerlink" href="#64-validacion-en-servidor" title="Permanent link">&para;</a></h3>
+<p>Conserva las validaciones de la práctica 1 y comprueba que siguen funcionando:</p>
+<ul>
+<li>nombre obligatorio;</li>
+<li>email obligatorio y válido;</li>
+<li>teléfono opcional.</li>
+</ul>
+<p>Si ya habías limitado la longitud del teléfono, conserva también esa validación. No se pide añadir nuevas validaciones por el cambio de SGBD.</p>
+<h3 id="65-consultas-preparadas">6.5. Consultas preparadas<a class="headerlink" href="#65-consultas-preparadas" title="Permanent link">&para;</a></h3>
+<p>Mantén el uso de <code>prepare()</code> y <code>execute()</code> en las operaciones con datos variables.</p>
+<p>No sustituyas PDO por otra API ni concatentes los datos del formulario dentro del SQL.</p>
+<h3 id="66-salida-escapada">6.6. Salida escapada<a class="headerlink" href="#66-salida-escapada" title="Permanent link">&para;</a></h3>
+<p>Mantén <code>htmlspecialchars()</code> o equivalente al mostrar los datos en HTML.</p>
+<h2 id="7-modelo-de-datos-minimo">7. Modelo de datos mínimo<a class="headerlink" href="#7-modelo-de-datos-minimo" title="Permanent link">&para;</a></h2>
+<p>Tabla: <code>contactos</code></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo orientativo</th>
+<th>Restricciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>INTEGER</td>
+<td>Clave primaria, AUTO_INCREMENT</td>
+</tr>
+<tr>
+<td>nombre</td>
+<td>TEXT</td>
+<td>Obligatorio</td>
+</tr>
+<tr>
+<td>email</td>
+<td>TEXT</td>
+<td>Obligatorio</td>
+</tr>
+<tr>
+<td>telefono</td>
+<td>TEXT</td>
+<td>Opcional</td>
+</tr>
+</tbody>
+</table>
+<p>Para realizar la adaptación mínima puedes mantener los campos <code>TEXT</code> de la práctica 1. No es necesario sustituirlos por <code>VARCHAR</code>.</p>
+<h2 id="8-fases-de-trabajo">8. Fases de trabajo<a class="headerlink" href="#8-fases-de-trabajo" title="Permanent link">&para;</a></h2>
+<h2 id="fase-1-preparar-el-proyecto">Fase 1. Preparar el proyecto<a class="headerlink" href="#fase-1-preparar-el-proyecto" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Crea la rama y copia tu carpeta de la práctica anterior <code>ut3-agenda/</code> y cambia su nombre a <code>ut3-agenda-mysql/</code>.</li>
+<li>Entra con la terminal en tu carpeta <code>ut3-agenda-mysql/</code>, donde está <code>compose.yml</code>.</li>
+<li>Si ya tienes un <code>.env</code> de la UT1, consérvalo. Solo si no existe, créalo con <code>cp .env.example .env</code>.</li>
+<li>Comprueba sus valores. El ejemplo de la UT1 contiene:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>DB_NAME=ut1db
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>DB_USER=ut1user
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>DB_PASSWORD=ut1pass
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>DB_ROOT_PASSWORD=rootpass
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>DB_HOST=db
+</code></pre></div>
+<p>Son credenciales de laboratorio. Usa las de tu entorno si ya lo habías inicializado con otras.</p>
+<ol>
+<li>Añade <code>.env</code> al <code>.gitignore</code> de <code>ut3-agenda-mysql/</code>. Si ya estaba versionado, añadirlo a <code>.gitignore</code> no lo retira del seguimiento.</li>
+<li>Arranca el entorno desde esa carpeta:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--build
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>ps
+</code></pre></div>
+<ol>
+<li>Comprueba el controlador de PHP:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>php<span class="w"> </span>php<span class="w"> </span>-r<span class="w"> </span><span class="s1">'print_r(PDO::getAvailableDrivers());'</span>
+</code></pre></div>
+<p>Debe aparecer <code>mysql</code>, ya que <code>php/Dockerfile</code> ya lo instala con <code>docker-php-ext-install pdo_mysql</code>.</p>
+<ol>
+<li>Abre <code>http://localhost:8080/</code> y comprueba la página original de la UT1. Debe indicar que PHP y la conexión funcionan. En una inicialización nueva, la tabla <code>prueba</code> contiene el registro inicial; si reutilizas datos, no tiene por qué conservar exactamente un registro.</li>
+</ol>
+<p><strong>Reutiliza la carpeta y el proyecto Compose que ya utilizabas.</strong> Si arrancas una copia con otro nombre de proyecto, puedes estar creando otro volumen en lugar de recuperar los datos anteriores.</p>
+<p>Dentro de la red Docker se conecta a <code>db:3306</code>. Desde un cliente instalado en tu equipo se usa <code>127.0.0.1:3307</code>. No uses <code>3307</code> para la conexión desde el contenedor PHP.</p>
+<p>En el primer arranque, MariaDB puede tardar unos segundos en inicializarse. Si la página aún indica conexión KO, consulta <code>docker compose logs db</code>, espera a que el servidor esté preparado y vuelve a solicitar la página.</p>
+<h2 id="fase-2-crear-la-conexion">Fase 2. Crear la conexión<a class="headerlink" href="#fase-2-crear-la-conexion" title="Permanent link">&para;</a></h2>
+<p>Modifica <code>app/agenda-mysql/config/database.php</code>:</p>
+<ol>
+<li>sustituye la ruta del fichero SQLite por la lectura de <code>DB_HOST</code>, <code>DB_NAME</code>, <code>DB_USER</code> y <code>DB_PASSWORD</code> con <code>getenv()</code>;</li>
+<li>utiliza <code>getenv('DB_PORT') ?: '3306'</code> para el puerto opcional;</li>
+<li>comprueba que los parámetros obligatorios estén definidos, sin introducir una contraseña alternativa en el código;</li>
+<li>utiliza un DSN con el formato <code>mysql:host=...;port=...;dbname=...;charset=utf8mb4</code>;</li>
+<li>pasa el usuario y la contraseña obtenidos del entorno al constructor de PDO.</li>
+</ol>
+<p>El servicio <code>php</code> del Compose ya contiene este bloque, que <strong>no tienes que añadir ni duplicar</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">environment</span><span class="p">:</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="nt">DB_HOST</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${DB_HOST}</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="nt">DB_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${DB_NAME}</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="nt">DB_USER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${DB_USER}</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="nt">DB_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${DB_PASSWORD}</span>
+</code></pre></div>
+<p>PHP no lee directamente <code>.env</code>: Compose sustituye esas referencias con los valores de configuración y los introduce en el contenedor. Después PHP los obtiene con <code>getenv()</code>.</p>
+<p><code>DB_ROOT_PASSWORD</code> solo se utiliza para configurar el administrador de MariaDB; no debe usarse en la aplicación ni pasarse al servicio PHP.</p>
+<p>Si has cambiado las variables que recibe PHP, recrea ese servicio desde <code>ut3-agenda-mysql/</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--force-recreate<span class="w"> </span>php
+</code></pre></div>
+<p>Esto no cambia las credenciales ya guardadas en MariaDB. No borres el volumen para intentar resolver una discrepancia.</p>
+<p>Conserva estas opciones:</p>
+<ul>
+<li><code>PDO::ATTR_ERRMODE =&gt; PDO::ERRMODE_EXCEPTION</code></li>
+<li><code>PDO::ATTR_DEFAULT_FETCH_MODE =&gt; PDO::FETCH_ASSOC</code></li>
+</ul>
+<h2 id="fase-3-crear-la-tabla">Fase 3. Crear la tabla<a class="headerlink" href="#fase-3-crear-la-tabla" title="Permanent link">&para;</a></h2>
+<p>Modifica la sentencia <code>CREATE TABLE IF NOT EXISTS</code> de <code>index.php</code> para utilizar <code>AUTO_INCREMENT</code>.</p>
+<p>Abre primero <code>http://localhost:8080/agenda-mysql/public/index.php</code> para que PHP cree la tabla <code>contactos</code> en la base de datos configurada por <code>DB_NAME</code>.</p>
+<p>La URL incluye <code>public/</code> porque Nginx publica <code>app/</code> como <code>/var/www/html</code>. No es necesario modificar su configuración.</p>
+<p>La tabla <code>prueba</code> del entorno y la tabla <code>contactos</code> de la agenda son diferentes y conviven en la misma base de datos. No modifiques <code>sql/init.sql</code> para crear <code>contactos</code>: esa tabla debe seguir creándola PHP.</p>
+<p>No crees manualmente la tabla como sustituto de este paso.</p>
+<h2 id="fase-4-listado-principal">Fase 4. Listado principal<a class="headerlink" href="#fase-4-listado-principal" title="Permanent link">&para;</a></h2>
+<p>Comprueba en <code>index.php</code>:</p>
+<ul>
+<li>que puede mostrar el listado vacío sin errores;</li>
+<li>que se mantiene el enlace a “Nuevo contacto”;</li>
+<li>que aparecen los contactos creados en MySQL;</li>
+<li>que se mantienen las acciones de editar y borrar.</li>
+</ul>
+<h2 id="fase-5-alta-de-contacto">Fase 5. Alta de contacto<a class="headerlink" href="#fase-5-alta-de-contacto" title="Permanent link">&para;</a></h2>
+<p>En <code>crear.php</code> conserva el flujo de la práctica 1:</p>
+<ol>
+<li>muestra el formulario;</li>
+<li>recibe los datos mediante POST;</li>
+<li>valida;</li>
+<li>inserta en la base de datos con una consulta preparada;</li>
+<li>redirige al listado de contactos (<code>index.php</code>).</li>
+</ol>
+<p>Crea al menos dos contactos y comprueba que MySQL genera sus identificadores. Incluye un nombre con tilde o ñ para comprobar la codificación.</p>
+<h2 id="fase-6-edicion">Fase 6. Edición<a class="headerlink" href="#fase-6-edicion" title="Permanent link">&para;</a></h2>
+<p>En <code>editar.php</code> comprueba que:</p>
+<ol>
+<li>se recibe el <code>id</code> del contacto que se quiere modificar;</li>
+<li>se carga el registro de MySQL;</li>
+<li>se muestra el formulario con los datos actuales;</li>
+<li>se validan los cambios recibidos por POST;</li>
+<li>se ejecuta el mismo <code>UPDATE</code> y se conserva el cambio.</li>
+</ol>
+<p>Comprueba también que se mantiene el tratamiento de un contacto inexistente que ya tenía tu solución.</p>
+<h2 id="fase-7-borrado">Fase 7. Borrado<a class="headerlink" href="#fase-7-borrado" title="Permanent link">&para;</a></h2>
+<p>En <code>borrar.php</code> comprueba que:</p>
+<ol>
+<li>se comprueba que la petición es POST;</li>
+<li>se recibe el <code>id</code> por <code>$_POST</code> desde el campo oculto del formulario;</li>
+<li>el <code>DELETE</code> elimina el contacto en MySQL;</li>
+<li>se vuelve al listado (<code>index.php</code>).</li>
+</ol>
+<p>Comprueba también que abrir <code>borrar.php?id=...</code> mediante GET devuelve HTTP 405 y no elimina el contacto. Es decir, se conserva el mismo flujo de borrado por POST de la práctica 1.</p>
+<h2 id="9-evidencias-a-entregar">9. Evidencias a entregar<a class="headerlink" href="#9-evidencias-a-entregar" title="Permanent link">&para;</a></h2>
+<p>Entrega la práctica dentro de tu repositorio privado del módulo, en <code>unidades/UT3/ut3-agenda-mysql/</code>, y deja accesible:</p>
+<ul>
+<li>código fuente adaptado;</li>
+<li>captura del listado con varios registros;</li>
+<li>captura de un alta correcta;</li>
+<li>captura o breve explicación de una validación fallida;</li>
+<li><strong>evidencia de que la tabla y los registros están en MySQL</strong>;</li>
+<li><code>README.md</code> indicando:</li>
+<li>cómo ejecutar el proyecto y preparar la base de datos;</li>
+<li>dónde se configura la conexión y cómo se proporcionan las variables de entorno;</li>
+<li>cómo se crea la tabla y qué campos tiene;</li>
+<li>qué validaciones se conservan;</li>
+<li>qué archivos y líneas has cambiado respecto a la práctica 1;</li>
+<li>la configuración reutilizada de la UT1: <code>compose.yml</code>, <code>php/Dockerfile</code>, <code>nginx/default.conf</code>, <code>sql/init.sql</code> y el <code>.env.example</code> de su raíz, junto a las instrucciones de arranque.</li>
+</ul>
+<p>Entrega <code>.env.example</code>, pero no el <code>.env</code> con tu configuración local. Utiliza credenciales de práctica. No incluyas contraseñas de otros servicios.</p>
+<p>No es necesario entregar una interfaz sofisticada. Lo importante es la adaptación y la implantación.</p>
+<h2 id="10-errores-tipicos-que-debes-evitar">10. Errores típicos que debes evitar<a class="headerlink" href="#10-errores-tipicos-que-debes-evitar" title="Permanent link">&para;</a></h2>
+<ul>
+<li>mantener el DSN <code>sqlite:</code> en la versión MySQL;</li>
+<li>confundir la base de datos <code>ut1db</code> (o la indicada en <code>DB_NAME</code>) con la tabla <code>contactos</code>;</li>
+<li>intentar conectar antes de crear la base de datos;</li>
+<li>disponer de PDO pero no de <code>pdo_mysql</code>;</li>
+<li>utilizar un host, puerto, usuario o contraseña incorrectos;</li>
+<li>escribir las credenciales directamente en <code>database.php</code> o subir el <code>.env</code> local al repositorio;</li>
+<li>colocar <code>.env</code> dentro de <code>app/</code> o crear otro <code>.env</code> dentro de la agenda;</li>
+<li>añadir <code>env_file</code> innecesariamente o confundir <code>DB_NAME</code> con <code>DB_DATABASE</code>;</li>
+<li>usar el puerto publicado <code>3307</code> en la conexión entre PHP y <code>db</code>;</li>
+<li>cambiar las credenciales en <code>.env</code> esperando que se actualicen las cuentas ya creadas en MariaDB;</li>
+<li>ejecutar <code>docker compose down -v</code> y perder los datos del volumen;</li>
+<li>borrar mediante GET o comprobar el método después de ejecutar el <code>DELETE</code>;</li>
+<li>usar <code>localhost</code> para llegar a otro contenedor;</li>
+<li>mantener <code>AUTOINCREMENT</code> en el SQL de MySQL;</li>
+<li>crear la tabla únicamente desde Adminer o phpMyAdmin;</li>
+<li>rehacer los formularios y las consultas CRUD sin necesidad;</li>
+<li>perder las validaciones o el escape HTML al copiar el proyecto;</li>
+<li>pensar que los contactos de SQLite se trasladan automáticamente a MySQL.</li>
+</ul>
+<h2 id="11-pistas-utiles">11. Pistas útiles<a class="headerlink" href="#11-pistas-utiles" title="Permanent link">&para;</a></h2>
+<h3 id="pista-1">Pista 1<a class="headerlink" href="#pista-1" title="Permanent link">&para;</a></h3>
+<p>Empieza por comparar <code>database.php</code> e <code>index.php</code> con la práctica 1: son los puntos que dependen directamente del cambio de SGBD.</p>
+<h3 id="pista-2">Pista 2<a class="headerlink" href="#pista-2" title="Permanent link">&para;</a></h3>
+<p>Haz primero que funcione el listado vacío y que se cree la tabla.</p>
+<h3 id="pista-3">Pista 3<a class="headerlink" href="#pista-3" title="Permanent link">&para;</a></h3>
+<p>Después prueba alta, edición y borrado. Si sus consultas ya son compatibles, no necesitas reescribirlas.</p>
+<h3 id="pista-4">Pista 4<a class="headerlink" href="#pista-4" title="Permanent link">&para;</a></h3>
+<p>Distingue los errores de conexión de los errores SQL. Por ejemplo, “could not find driver” apunta al controlador de PHP; un error sobre <code>AUTOINCREMENT</code> apunta a la sintaxis de creación de la tabla.</p>
+<h2 id="12-ampliaciones-opcionales">12. Ampliaciones opcionales<a class="headerlink" href="#12-ampliaciones-opcionales" title="Permanent link">&para;</a></h2>
+<p>Si terminas pronto, realiza una o varias de estas comprobaciones o mejoras:</p>
+<ul>
+<li>añadir un buscador por nombre;</li>
+<li>ordenar por nombre;</li>
+<li>mostrar un mensaje de confirmación tras alta, edición o borrado;</li>
+<li>añadir el campo <code>notas</code>;</li>
+<li>evitar emails duplicados;</li>
+<li>comparar los tipos <code>TEXT</code> y <code>VARCHAR</code> y justificar una posible elección.</li>
+</ul>
+<p>Estas ampliaciones no forman parte de la migración mínima.</p>
+<h2 id="13-que-se-esta-evaluando-realmente">13. Qué se está evaluando realmente<a class="headerlink" href="#13-que-se-esta-evaluando-realmente" title="Permanent link">&para;</a></h2>
+<p>La práctica permite observar aspectos del RA6:</p>
+<ul>
+<li>identificación e integración de MySQL en el entorno;</li>
+<li>conexión desde PHP mediante PDO;</li>
+<li>adaptación de la creación de la tabla;</li>
+<li>consulta y actualización de información;</li>
+<li>mantenimiento de consultas preparadas y salida escapada;</li>
+<li>verificación y explicación de los cambios.</li>
+</ul>
+<p>Se valora reutilizar el trabajo anterior y comprender qué partes dependen del SGBD.</p>
+<h2 id="14-checklist-del-alumno-antes-de-entregar">14. Checklist del alumno antes de entregar<a class="headerlink" href="#14-checklist-del-alumno-antes-de-entregar" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> He partido de los archivos de la práctica 1.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> He reutilizado los servicios <code>nginx</code>, <code>php</code> y <code>db</code> de la UT1, con MariaDB y la base de datos existente.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> PHP tiene disponible el controlador PDO MySQL.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La conexión usa <code>mysql:</code> y <code>utf8mb4</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Los parámetros se leen del entorno con <code>getenv()</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> He usado el <code>.env</code> situado junto a <code>compose.yml</code> y las variables <code>DB_HOST</code>, <code>DB_NAME</code>, <code>DB_USER</code> y <code>DB_PASSWORD</code> que ya recibe PHP.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> He entregado el <code>.env.example</code> del entorno y he excluido <code>.env</code> de Git.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La tabla se crea desde PHP y utiliza <code>AUTO_INCREMENT</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Puedo insertar un contacto.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Puedo listar contactos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Puedo editar un contacto.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Puedo borrar un contacto mediante POST y se rechaza el borrado por GET.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Se conservan las validaciones y las consultas preparadas.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Se conserva el escape de la salida HTML.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> He documentado la ejecución y los cambios en <code>README.md</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> He subido la práctica a mi repositorio privado.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Sé explicar qué aporta PDO y qué he tenido que adaptar a MySQL.</li>
+</ul>
+<h2 id="15-cierre-de-la-practica">15. Cierre de la práctica<a class="headerlink" href="#15-cierre-de-la-practica" title="Permanent link">&para;</a></h2>
+<p>Antes de darla por finalizada, responde en tu README a estas dos preguntas:</p>
+<ol>
+<li>¿Qué diferencias hay entre conectar con el fichero SQLite y conectar con el servidor MySQL?</li>
+<li>¿Qué archivos has cambiado y por qué los formularios y las consultas CRUD se han podido reutilizar?</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.sections", "navigation.expand", "navigation.top", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

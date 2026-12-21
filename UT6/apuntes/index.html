@@ -1,0 +1,3178 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Apuntes y practicas del modulo Implantacion de Aplicaciones Web">
+      
+      
+      
+        <link rel="canonical" href="https://TU_USUARIO.github.io/iaw-alumnos/UT6/apuntes/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../guia-comandos/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Apuntes de teoria - IAW - ASIR</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ut6-modificar-una-funcion-y-gestionar-el-cambio" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="IAW - ASIR" class="md-header__button md-logo" aria-label="IAW - ASIR" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IAW - ASIR
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Apuntes de teoria
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/TU_USUARIO/iaw-alumnos" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TU_USUARIO/iaw-alumnos
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="IAW - ASIR" class="md-nav__button md-logo" aria-label="IAW - ASIR" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    IAW - ASIR
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/TU_USUARIO/iaw-alumnos" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TU_USUARIO/iaw-alumnos
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../git-github-entregas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git y GitHub para entregas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entregas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entregas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../planificacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planificacion del curso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT1. Entorno de implantacion web
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT1. Entorno de implantacion web
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia rapida de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/solucion-ejercicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solucion ejercicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/practica-2-sol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solucion practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT2. Programacion web en servidor
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT2. Programacion web en servidor
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia rapida de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/solucion-ejercicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solucion ejercicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT3. Programacion web con acceso a bases de datos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT3. Programacion web con acceso a bases de datos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT3/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT3/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT3/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT4. Implantacion de CMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT4. Implantacion de CMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT4/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT4/guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT4/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT4/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT5. Administracion de CMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT5. Administracion de CMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT5/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT5/guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT5/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT5/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT6. Modificacion de CMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT6. Modificacion de CMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-una-peticion-pequena-que-recorre-un-proceso-completo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Una petición pequeña que recorre un proceso completo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Una petición pequeña que recorre un proceso completo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-el-departamento-necesita-comunicar-una-situacion-nueva" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. El departamento necesita comunicar una situación nueva
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-configurar-y-modificar-codigo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Configurar y modificar código
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-que-debemos-conservar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. Qué debemos conservar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-localizar-el-lugar-adecuado-para-cambiar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Localizar el lugar adecuado para cambiar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Localizar el lugar adecuado para cambiar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-los-archivos-de-un-cms-tienen-funciones-distintas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Los archivos de un CMS tienen funciones distintas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-por-que-modificamos-una-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Por qué modificamos una extensión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-los-recursos-de-nuestra-modificacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Los recursos de nuestra modificación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-comprender-el-recorrido-del-shortcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Comprender el recorrido del shortcode
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Comprender el recorrido del shortcode">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-una-instruccion-dentro-del-contenido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Una instrucción dentro del contenido
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-registrar-una-funcion-no-es-ejecutarla-inmediatamente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Registrar una función no es ejecutarla inmediatamente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-atributo-omitido-y-valor-desconocido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Atributo omitido y valor desconocido
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-el-mapa-de-estados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. El mapa de estados
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-validar-entradas-y-escapar-salidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Validar entradas y escapar salidas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Validar entradas y escapar salidas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-dos-preguntas-diferentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Dos preguntas diferentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-como-se-construye-el-aviso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Cómo se construye el aviso
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-que-ocurre-con-una-entrada-que-contiene-etiquetas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Qué ocurre con una entrada que contiene etiquetas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-apariencia-del-aviso-y-versiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Apariencia del aviso y versiones
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Apariencia del aviso y versiones">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-dos-clases-dos-responsabilidades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Dos clases, dos responsabilidades
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-cargar-el-css-desde-wordpress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Cargar el CSS desde WordPress
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-dos-numeros-de-version-que-debemos-mantener-coherentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Dos números de versión que debemos mantener coherentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-fuentes-paquete-e-instalacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Fuentes, paquete e instalación
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Fuentes, paquete e instalación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-el-mismo-plugin-puede-tener-copias-diferentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. El mismo plugin puede tener copias diferentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-que-hace-el-empaquetador-proporcionado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Qué hace el empaquetador proporcionado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-pruebas-sobre-el-portal-correcto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. Pruebas sobre el portal correcto
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-registrar-y-revisar-el-cambio-en-forgejo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Registrar y revisar el cambio en Forgejo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Registrar y revisar el cambio en Forgejo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-un-punto-de-partida-y-una-rama-de-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Un punto de partida y una rama de trabajo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-que-aporta-una-pull-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Qué aporta una pull request
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-incorporacion-mediante-squash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. Incorporación mediante squash
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-probar-el-cambio-y-conservar-lo-anterior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Probar el cambio y conservar lo anterior
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Probar el cambio y conservar lo anterior">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-una-prueba-necesita-un-resultado-esperado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Una prueba necesita un resultado esperado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-texto-clase-y-apariencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. Texto, clase y apariencia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-que-demuestra-cada-comprobacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. Qué demuestra cada comprobación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-revertir-y-recuperar-sin-borrar-la-historia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Revertir y recuperar sin borrar la historia
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Revertir y recuperar sin borrar la historia">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-retirar-una-mejora-tambien-es-un-cambio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1. Retirar una mejora también es un cambio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-historia-y-comportamiento-son-dos-cosas-distintas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2. Historia y comportamiento son dos cosas distintas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-recuperar-la-mejora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3. Recuperar la mejora
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-que-no-recupera-git" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4. Qué no recupera Git
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-documentar-lo-necesario-para-continuar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Documentar lo necesario para continuar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias-para-ampliar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referencias para ampliar
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-una-peticion-pequena-que-recorre-un-proceso-completo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Una petición pequeña que recorre un proceso completo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Una petición pequeña que recorre un proceso completo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-el-departamento-necesita-comunicar-una-situacion-nueva" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. El departamento necesita comunicar una situación nueva
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-configurar-y-modificar-codigo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Configurar y modificar código
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-que-debemos-conservar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. Qué debemos conservar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-localizar-el-lugar-adecuado-para-cambiar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Localizar el lugar adecuado para cambiar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Localizar el lugar adecuado para cambiar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-los-archivos-de-un-cms-tienen-funciones-distintas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Los archivos de un CMS tienen funciones distintas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-por-que-modificamos-una-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Por qué modificamos una extensión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-los-recursos-de-nuestra-modificacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Los recursos de nuestra modificación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-comprender-el-recorrido-del-shortcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Comprender el recorrido del shortcode
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Comprender el recorrido del shortcode">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-una-instruccion-dentro-del-contenido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Una instrucción dentro del contenido
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-registrar-una-funcion-no-es-ejecutarla-inmediatamente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Registrar una función no es ejecutarla inmediatamente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-atributo-omitido-y-valor-desconocido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Atributo omitido y valor desconocido
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-el-mapa-de-estados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. El mapa de estados
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-validar-entradas-y-escapar-salidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Validar entradas y escapar salidas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Validar entradas y escapar salidas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-dos-preguntas-diferentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Dos preguntas diferentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-como-se-construye-el-aviso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Cómo se construye el aviso
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-que-ocurre-con-una-entrada-que-contiene-etiquetas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Qué ocurre con una entrada que contiene etiquetas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-apariencia-del-aviso-y-versiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Apariencia del aviso y versiones
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Apariencia del aviso y versiones">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-dos-clases-dos-responsabilidades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Dos clases, dos responsabilidades
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-cargar-el-css-desde-wordpress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Cargar el CSS desde WordPress
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-dos-numeros-de-version-que-debemos-mantener-coherentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Dos números de versión que debemos mantener coherentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-fuentes-paquete-e-instalacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Fuentes, paquete e instalación
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Fuentes, paquete e instalación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-el-mismo-plugin-puede-tener-copias-diferentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. El mismo plugin puede tener copias diferentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-que-hace-el-empaquetador-proporcionado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Qué hace el empaquetador proporcionado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-pruebas-sobre-el-portal-correcto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. Pruebas sobre el portal correcto
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-registrar-y-revisar-el-cambio-en-forgejo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Registrar y revisar el cambio en Forgejo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Registrar y revisar el cambio en Forgejo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-un-punto-de-partida-y-una-rama-de-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Un punto de partida y una rama de trabajo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-que-aporta-una-pull-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Qué aporta una pull request
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-incorporacion-mediante-squash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. Incorporación mediante squash
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-probar-el-cambio-y-conservar-lo-anterior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Probar el cambio y conservar lo anterior
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Probar el cambio y conservar lo anterior">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-una-prueba-necesita-un-resultado-esperado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Una prueba necesita un resultado esperado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-texto-clase-y-apariencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. Texto, clase y apariencia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-que-demuestra-cada-comprobacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. Qué demuestra cada comprobación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-revertir-y-recuperar-sin-borrar-la-historia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Revertir y recuperar sin borrar la historia
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Revertir y recuperar sin borrar la historia">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-retirar-una-mejora-tambien-es-un-cambio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1. Retirar una mejora también es un cambio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-historia-y-comportamiento-son-dos-cosas-distintas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2. Historia y comportamiento son dos cosas distintas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-recuperar-la-mejora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3. Recuperar la mejora
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-que-no-recupera-git" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4. Qué no recupera Git
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-documentar-lo-necesario-para-continuar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Documentar lo necesario para continuar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias-para-ampliar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referencias para ampliar
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="ut6-modificar-una-funcion-y-gestionar-el-cambio">UT6. Modificar una función y gestionar el cambio<a class="headerlink" href="#ut6-modificar-una-funcion-y-gestionar-el-cambio" title="Permanent link">&para;</a></h1>
+<h2 id="1-una-peticion-pequena-que-recorre-un-proceso-completo">1. Una petición pequeña que recorre un proceso completo<a class="headerlink" href="#1-una-peticion-pequena-que-recorre-un-proceso-completo" title="Permanent link">&para;</a></h2>
+<h3 id="11-el-departamento-necesita-comunicar-una-situacion-nueva">1.1. El departamento necesita comunicar una situación nueva<a class="headerlink" href="#11-el-departamento-necesita-comunicar-una-situacion-nueva" title="Permanent link">&para;</a></h3>
+<p>El portal del departamento tiene avisos, páginas informativas y un plugin que muestra el estado de un servicio. En UT5 aprendiste a instalarlo, activarlo y actualizarlo. Su versión 1.1.0 reconoce dos estados: <code>operativo</code> y <code>mantenimiento</code>.</p>
+<p>Imagina que se ha programado una intervención en el servidor de archivos para el viernes por la tarde. Durante ese periodo tiene sentido mostrar <strong>Servicio en mantenimiento</strong>. En cambio, si el servidor deja de responder inesperadamente un martes, ese mensaje puede dar una impresión equivocada: parece una intervención prevista.</p>
+<p>La petición consiste en distinguir esa segunda situación mediante <strong>Servicio con incidencia</strong>. El mensaje tendrá un estilo propio, pero seguirá formando parte del mismo aviso. No hace falta sustituir WordPress ni crear otro portal.</p>
+<p>El plugin no consulta el servidor ni averigua su estado. Quien edita la página escribe el valor del shortcode y la extensión lo representa. Estamos adaptando una herramienta de comunicación; la detección automática de averías tendría otros requisitos.</p>
+<h3 id="12-configurar-y-modificar-codigo">1.2. Configurar y modificar código<a class="headerlink" href="#12-configurar-y-modificar-codigo" title="Permanent link">&para;</a></h3>
+<p>En UT5 utilizamos funciones existentes: instalar una extensión, activar un tema o elegir un perfil de usuario. Ahora la lista de estados admitidos está escrita dentro del PHP del plugin. No hay un ajuste del panel que permita añadir una opción.</p>
+<table>
+<thead>
+<tr>
+<th>Necesidad</th>
+<th>Operación apropiada en este escenario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Usar el aviso que ya proporciona la extensión</td>
+<td>Instalar y activar el plugin</td>
+</tr>
+<tr>
+<td>Mostrar un mantenimiento en una página</td>
+<td>Escribir el shortcode con ese valor</td>
+</tr>
+<tr>
+<td>Incorporar un estado que el plugin todavía no reconoce</td>
+<td>Modificar su código y su CSS</td>
+</tr>
+<tr>
+<td>Hacer efectiva la versión modificada</td>
+<td>Empaquetarla, instalarla y probarla</td>
+</tr>
+</tbody>
+</table>
+<p>Antes de programar conviene buscar si la aplicación ya ofrece la función mediante configuración. Aquí la modificación está justificada y es pequeña: ampliar una decisión existente y su presentación.</p>
+<h3 id="13-que-debemos-conservar">1.3. Qué debemos conservar<a class="headerlink" href="#13-que-debemos-conservar" title="Permanent link">&para;</a></h3>
+<p>El requisito nuevo no elimina los anteriores. El estado operativo debe seguir funcionando; el mantenimiento debe conservar su mensaje; un valor desconocido debe tener una respuesta previsible. Tampoco queremos introducir código arbitrario en la página ni perder la posibilidad de volver atrás.</p>
+<p>Por eso el trabajo incluye leer, modificar, probar, registrar y documentar. La extensión se proporciona para centrar el tiempo en ese proceso. No se espera que desarrolles todo el plugin desde cero ni que prepares herramientas de automatización adicionales.</p>
+<h2 id="2-localizar-el-lugar-adecuado-para-cambiar">2. Localizar el lugar adecuado para cambiar<a class="headerlink" href="#2-localizar-el-lugar-adecuado-para-cambiar" title="Permanent link">&para;</a></h2>
+<h3 id="21-los-archivos-de-un-cms-tienen-funciones-distintas">2.1. Los archivos de un CMS tienen funciones distintas<a class="headerlink" href="#21-los-archivos-de-un-cms-tienen-funciones-distintas" title="Permanent link">&para;</a></h3>
+<p>WordPress utiliza código, configuración, recursos visuales y contenido almacenado en la base de datos. Aunque todo contribuye al mismo sitio, no se modifica ni se protege de la misma manera.</p>
+<table>
+<thead>
+<tr>
+<th>Ruta dentro de WordPress</th>
+<th>Naturaleza y función</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wp-admin/</code></td>
+<td>Código del núcleo para la administración</td>
+<td>Pantallas del panel</td>
+</tr>
+<tr>
+<td><code>wp-includes/</code></td>
+<td>Bibliotecas y funciones del núcleo</td>
+<td>Tratamiento interno del contenido</td>
+</tr>
+<tr>
+<td><code>wp-config.php</code></td>
+<td>Configuración de la instalación</td>
+<td>Datos de conexión a la base de datos</td>
+</tr>
+<tr>
+<td><code>wp-content/plugins/</code></td>
+<td>Código y recursos de extensiones</td>
+<td>Aviso del departamento</td>
+</tr>
+<tr>
+<td><code>wp-content/themes/</code></td>
+<td>Plantillas, funciones y estilos del tema</td>
+<td>Presentación general del portal</td>
+</tr>
+<tr>
+<td><code>wp-content/uploads/</code></td>
+<td>Archivos incorporados a la biblioteca multimedia</td>
+<td>Imagen de una noticia</td>
+</tr>
+<tr>
+<td><code>wp-content/mu-plugins/</code>, si existe</td>
+<td>Extensiones que WordPress carga automáticamente</td>
+<td>Ajuste del feed interno del laboratorio</td>
+</tr>
+</tbody>
+</table>
+<p>Las entradas, páginas, usuarios y muchos ajustes se guardan en la base de datos. Una página que contiene un shortcode no es, normalmente, un archivo PHP con el nombre de esa página. WordPress obtiene su contenido de la base de datos y genera la respuesta utilizando el código de la aplicación.</p>
+<p>En el contenedor del laboratorio, la raíz de WordPress es <code>/var/www/html</code>. Por tanto, el plugin instalado se encuentra bajo <code>/var/www/html/wp-content/plugins/aviso-departamento/</code>. Esa ruta pertenece al contenedor; no es la carpeta <code>proyecto</code> de tu equipo.</p>
+<h3 id="22-por-que-modificamos-una-extension">2.2. Por qué modificamos una extensión<a class="headerlink" href="#22-por-que-modificamos-una-extension" title="Permanent link">&para;</a></h3>
+<p>La nueva necesidad pertenece al aviso del departamento. Su código está concentrado en un plugin, de modo que podemos adaptar esa función sin modificar el núcleo de WordPress ni la presentación completa del tema.</p>
+<p>Cambiar directamente <code>wp-includes</code> dificultaría el mantenimiento: una actualización del CMS podría sustituir el archivo y la modificación quedaría mezclada con código que mantiene otro proyecto. Del mismo modo, cambiar el tema para decidir qué estados existen mezclaría la presentación general del sitio con una función específica del aviso.</p>
+<p>Si en UT5 añadiste el ajuste del feed RSS en <code>mu-plugins</code>, déjalo en su sitio. Resuelve la comunicación interna con la wiki y es independiente de <strong>Aviso del departamento</strong>. No forma parte de los fuentes que vas a modificar ni del ZIP de esta unidad.</p>
+<h3 id="23-los-recursos-de-nuestra-modificacion">2.3. Los recursos de nuestra modificación<a class="headerlink" href="#23-los-recursos-de-nuestra-modificacion" title="Permanent link">&para;</a></h3>
+<p>En <code>departamento-web/proyecto</code> trabajaremos con estos elementos:</p>
+<table>
+<thead>
+<tr>
+<th>Archivo o carpeta local</th>
+<th>Qué contiene</th>
+<th>Qué haremos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aviso-departamento/aviso-departamento.php</code></td>
+<td>Registro del plugin, decisiones y construcción del aviso</td>
+<td>Leerlo y ampliar el estado admitido</td>
+</tr>
+<tr>
+<td><code>aviso-departamento/assets/estilo.css</code></td>
+<td>Reglas visuales del aviso</td>
+<td>Incorporar el estilo de incidencia</td>
+</tr>
+<tr>
+<td><code>aviso-departamento/CAMBIOS.md</code></td>
+<td>Explicación del cambio</td>
+<td>Anotar necesidad, recursos, pruebas y reversión</td>
+</tr>
+<tr>
+<td><code>empaquetar.py</code></td>
+<td>Programa auxiliar proporcionado</td>
+<td>Ejecutarlo para obtener el paquete</td>
+</tr>
+<tr>
+<td><code>aviso-departamento.zip</code></td>
+<td>Copia empaquetada de los archivos del plugin</td>
+<td>Instalarla en WordPress</td>
+</tr>
+</tbody>
+</table>
+<p>Los tres primeros son fuentes y documentación que conservaremos en Git. El ZIP se puede volver a generar a partir de ellos: es un producto del trabajo, no el lugar donde editamos el código.</p>
+<p><strong>Mini ejercicio 1.</strong> Localiza la configuración de conexión, una imagen subida y el código del shortcode. Indica qué tipo de archivo es cada uno y cuál tocarías para añadir un estado.</p>
+<h2 id="3-comprender-el-recorrido-del-shortcode">3. Comprender el recorrido del shortcode<a class="headerlink" href="#3-comprender-el-recorrido-del-shortcode" title="Permanent link">&para;</a></h2>
+<h3 id="31-una-instruccion-dentro-del-contenido">3.1. Una instrucción dentro del contenido<a class="headerlink" href="#31-una-instruccion-dentro-del-contenido" title="Permanent link">&para;</a></h3>
+<p>Un shortcode es una marca que WordPress sustituye por el resultado de una función registrada. En una página escribimos, por ejemplo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>[estado_servicio estado="mantenimiento"]
+</code></pre></div>
+<p><code>estado_servicio</code> identifica el shortcode; <code>estado</code> es el nombre de un atributo y <code>mantenimiento</code> su valor. La persona que edita la página no necesita escribir el HTML del aviso. El plugin decide cómo producirlo a partir de ese dato.</p>
+<p>Cuando alguien visita la página, WordPress procesa su contenido en el servidor. El navegador recibe el HTML resultante y aplica los estilos. No ejecuta las funciones PHP del plugin.</p>
+<pre class="mermaid"><code>flowchart TD
+    P["Página con shortcode"] --&gt; W["WordPress llama a la función registrada"]
+    W --&gt; A["Atributos y valor por defecto"]
+    A --&gt; D{"¿Estado admitido?"}
+    D --&gt;|Sí| M["Mensaje y clase del estado"]
+    D --&gt;|No| N["Mensaje y clase neutros"]
+    M --&gt; H["HTML con salida escapada"]
+    N --&gt; H
+    H --&gt; V["Aviso visible en el navegador"]
+    C["Hoja CSS del plugin"] --&gt; V</code></pre>
+<h3 id="32-registrar-una-funcion-no-es-ejecutarla-inmediatamente">3.2. Registrar una función no es ejecutarla inmediatamente<a class="headerlink" href="#32-registrar-una-funcion-no-es-ejecutarla-inmediatamente" title="Permanent link">&para;</a></h3>
+<p>El plugin contiene esta instrucción:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="x">add_shortcode('estado_servicio', 'iaw_estado_shortcode');</span>
+</code></pre></div>
+<p>WordPress queda informado de qué función debe utilizar cuando encuentre ese shortcode. El segundo argumento es el nombre de una función que se llamará en ese momento; por eso aparece como texto y sin paréntesis de ejecución.</p>
+<p>La función devuelve una cadena con HTML mediante <code>return</code>. WordPress puede colocarla en el lugar del shortcode. Si utilizáramos <code>echo</code> directamente, imprimiríamos contenido durante el procesamiento y podríamos perder el control sobre su posición.</p>
+<p>También encontrarás una comprobación de <code>ABSPATH</code> al comienzo del archivo. Esa constante se define al cargar WordPress; la comprobación evita continuar si alguien intenta ejecutar directamente el archivo del plugin fuera de ese contexto. No necesitamos modificarla para incorporar el estado.</p>
+<h3 id="33-atributo-omitido-y-valor-desconocido">3.3. Atributo omitido y valor desconocido<a class="headerlink" href="#33-atributo-omitido-y-valor-desconocido" title="Permanent link">&para;</a></h3>
+<p>La línea siguiente combina los atributos recibidos con los valores por defecto que reconoce el plugin:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="x">$atributos = shortcode_atts(['estado' =&gt; 'operativo'], $atributos, 'estado_servicio');</span>
+</code></pre></div>
+<p>Si se escribe <code>[estado_servicio]</code>, falta el atributo <code>estado</code> y se utiliza <code>operativo</code>. Si se escribe <code>estado="otro"</code>, el atributo sí existe: su valor sigue siendo <code>otro</code>. La función no lo convierte automáticamente en una opción válida.</p>
+<p>Esta distinción es importante. <strong>Un valor por defecto resuelve una ausencia; una comprobación de valores admitidos resuelve una entrada no reconocida.</strong> También un atributo presente pero vacío necesita pasar por la decisión posterior: no equivale a haberlo omitido.</p>
+<h3 id="34-el-mapa-de-estados">3.4. El mapa de estados<a class="headerlink" href="#34-el-mapa-de-estados" title="Permanent link">&para;</a></h3>
+<p>La función <code>iaw_estado_datos</code> recibe el valor y consulta un array asociativo. En la versión inicial aparece este fragmento:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="x">$estados = [</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="x">    'operativo' =&gt; 'Servicio operativo',</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="x">    'mantenimiento' =&gt; 'Servicio en mantenimiento',</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="x">];</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="x">if (array_key_exists($estado, $estados)) {</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="x">    return ['clase' =&gt; $estado, 'texto' =&gt; $estados[$estado]];</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="x">}</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="x">return ['clase' =&gt; 'desconocido', 'texto' =&gt; 'Estado no reconocido'];</span>
+</code></pre></div>
+<p>Cada clave de <code>$estados</code> representa un valor admitido. Su valor asociado es el mensaje que se mostrará. Con <code>mantenimiento</code>, la búsqueda encuentra la clave y la función devuelve dos datos: la clase <code>mantenimiento</code> y el texto <code>Servicio en mantenimiento</code>.</p>
+<p>Con <code>otro</code>, la búsqueda no encuentra una clave y se utiliza la segunda respuesta: clase <code>desconocido</code> y texto <code>Estado no reconocido</code>. No se añade el contenido recibido a la página como mensaje libre.</p>
+<p>El array devuelto permite separar la decisión de su presentación. Una función decide qué texto y clase corresponden; otra construye el párrafo HTML. Para añadir un estado debemos ampliar el mapa y proporcionar el estilo correspondiente, conservando el comportamiento de las entradas desconocidas.</p>
+<p><strong>Mini ejercicio 2.</strong> Explica qué devuelve la función para <code>mantenimiento</code> y para <code>otro</code>. ¿Cuál es la diferencia entre «atributo omitido» y «valor no reconocido»?</p>
+<h2 id="4-validar-entradas-y-escapar-salidas">4. Validar entradas y escapar salidas<a class="headerlink" href="#4-validar-entradas-y-escapar-salidas" title="Permanent link">&para;</a></h2>
+<h3 id="41-dos-preguntas-diferentes">4.1. Dos preguntas diferentes<a class="headerlink" href="#41-dos-preguntas-diferentes" title="Permanent link">&para;</a></h3>
+<p>Validar significa comprobar si un dato cumple las condiciones que admite la aplicación. En este ejemplo preguntamos: «¿Este valor está en nuestra lista de estados?». El mapa proporciona una lista cerrada y una respuesta para cualquier valor no reconocido.</p>
+<p>Escapar significa preparar un dato para insertarlo de forma segura en un contexto de salida. Preguntamos: «¿Cómo debe representarse este dato dentro del HTML para que sus caracteres no se interpreten como código?». El contexto importa: texto entre etiquetas y valor de un atributo son posiciones distintas.</p>
+<table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>En el plugin</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comprobar el valor admitido</td>
+<td><code>array_key_exists</code> sobre el mapa</td>
+<td>Elegir un estado conocido o la respuesta neutra</td>
+</tr>
+<tr>
+<td>Escapar el texto</td>
+<td><code>esc_html</code></td>
+<td>Insertarlo como texto del párrafo</td>
+</tr>
+<tr>
+<td>Escapar un atributo</td>
+<td><code>esc_attr</code></td>
+<td>Insertar la parte correspondiente de la clase</td>
+</tr>
+</tbody>
+</table>
+<p>La validación no sustituye al escape, ni el escape decide qué estados tienen sentido para el departamento. Son responsabilidades complementarias.</p>
+<h3 id="42-como-se-construye-el-aviso">4.2. Cómo se construye el aviso<a class="headerlink" href="#42-como-se-construye-el-aviso" title="Permanent link">&para;</a></h3>
+<p>La función del shortcode utiliza los datos ya seleccionados:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="x">return '&lt;p class="estado-servicio estado-servicio--' . esc_attr($datos['clase']) . '"&gt;'</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="x">    . esc_html($datos['texto']) . '&lt;/p&gt;';</span>
+</code></pre></div>
+<p>El punto concatena fragmentos de texto en PHP. La primera parte abre un párrafo y su atributo <code>class</code>; la segunda incorpora el mensaje y la última cierra la etiqueta. Para mantenimiento, el resultado será equivalente a:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"estado-servicio estado-servicio--mantenimiento"</span><span class="p">&gt;</span>Servicio en mantenimiento<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>La clase común permite dar una forma compartida a todos los avisos. La clase que termina en <code>--mantenimiento</code> permite aplicar la variante visual. El navegador recibe ese HTML, no las llamadas a <code>esc_attr</code> o <code>esc_html</code>.</p>
+<h3 id="43-que-ocurre-con-una-entrada-que-contiene-etiquetas">4.3. Qué ocurre con una entrada que contiene etiquetas<a class="headerlink" href="#43-que-ocurre-con-una-entrada-que-contiene-etiquetas" title="Permanent link">&para;</a></h3>
+<p>Si el valor recibido es <code>&lt;b&gt;otro&lt;/b&gt;</code>, no coincide con ninguna clave admitida. El plugin debe producir el mensaje neutro, sin convertir esas etiquetas en parte del aviso.</p>
+<p>En este caso la lista cerrada ya sustituye la entrada por datos conocidos. Aun así conservamos el escape en el punto donde se produce la salida. Esta organización facilita mantener una protección adecuada si en el futuro los mensajes dejan de ser constantes.</p>
+<p>La prueba con etiquetas comprueba el comportamiento de este recorrido. No demuestra por sí sola que toda la aplicación sea segura. Además, el editor de WordPress puede filtrar ciertos contenidos según la cuenta utilizada; si cambia lo que has escrito, comprueba el contenido realmente guardado antes de interpretar el resultado.</p>
+<p>Nuestra adaptación no añade formularios administrativos ni operaciones sobre datos. Esas funciones necesitarían controles adicionales, como permisos y protección de las peticiones, que no se resuelven únicamente escapando texto.</p>
+<p><strong>Mini ejercicio 3.</strong> Un compañero propone devolver <code>'&lt;p&gt;' . $estado . '&lt;/p&gt;'</code> para simplificar. Explica qué pierde respecto a la lista de valores y a la salida escapada.</p>
+<h2 id="5-apariencia-del-aviso-y-versiones">5. Apariencia del aviso y versiones<a class="headerlink" href="#5-apariencia-del-aviso-y-versiones" title="Permanent link">&para;</a></h2>
+<h3 id="51-dos-clases-dos-responsabilidades">5.1. Dos clases, dos responsabilidades<a class="headerlink" href="#51-dos-clases-dos-responsabilidades" title="Permanent link">&para;</a></h3>
+<p>En el CSS proporcionado, <code>.estado-servicio</code> establece propiedades comunes: espacio interior, borde, esquinas y texto destacado. Las reglas específicas cambian la combinación de fondo y color según el estado.</p>
+<p>Por ejemplo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">.</span><span class="nc">estado-servicio--mantenimiento</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="mh">#fff3d0</span><span class="p">;</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#604500</span><span class="p">;</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">}</span>
+</code></pre></div>
+<p>El punto inicial indica que el selector se aplica a una clase. Ese punto aparece en el CSS, pero no se escribe dentro del atributo <code>class</code> del HTML. Los nombres deben coincidir exactamente: una diferencia entre <code>incidencia</code> e <code>incidencias</code> impediría aplicar la regla prevista.</p>
+<p>El nuevo aviso necesita un fondo rojizo suave y un texto oscuro legible. También debe decir <strong>Servicio con incidencia</strong>: el color ayuda a reconocerlo, pero no puede ser el único portador de la información. No todas las personas distinguen los colores de la misma manera y una captura puede perder parte de ese contraste.</p>
+<h3 id="52-cargar-el-css-desde-wordpress">5.2. Cargar el CSS desde WordPress<a class="headerlink" href="#52-cargar-el-css-desde-wordpress" title="Permanent link">&para;</a></h3>
+<p>La extensión utiliza <code>wp_enqueue_style</code> para solicitar la carga de su hoja de estilo. <code>plugins_url</code> construye la dirección del recurso respecto al archivo del plugin. Esta integración evita tener que escribir una dirección fija como <code>localhost:8080</code> dentro del código.</p>
+<p>La llamada se registra mediante <code>add_action('wp_enqueue_scripts', 'iaw_estado_estilos')</code>: WordPress ejecuta la función cuando prepara los recursos de la parte pública. No hay que llamar manualmente a esa función desde la página de estado.</p>
+<h3 id="53-dos-numeros-de-version-que-debemos-mantener-coherentes">5.3. Dos números de versión que debemos mantener coherentes<a class="headerlink" href="#53-dos-numeros-de-version-que-debemos-mantener-coherentes" title="Permanent link">&para;</a></h3>
+<p>El plugin inicial tiene <code>Version: 1.1.0</code> en su cabecera y utiliza <code>1.1.0</code> como versión de la hoja de estilo. Al preparar la mejora actualizaremos ambos a <strong>1.2.0</strong>.</p>
+<p>La cabecera identifica la versión de la extensión en el panel. El argumento de versión del CSS ayuda a que su URL cambie y el navegador solicite el recurso actualizado. No modifica el contenido de la hoja ni garantiza por sí solo que desaparezca cualquier caché intermedia.</p>
+<p>Si aparece el texto nuevo con el aspecto anterior, debemos comprobar, por este orden, que la regla existe, que la clase coincide, que el CSS está incluido en el paquete instalado y que el navegador ha recargado el recurso. Cambiar solo el número visible de versión no demuestra que la función esté bien implementada.</p>
+<h2 id="6-fuentes-paquete-e-instalacion">6. Fuentes, paquete e instalación<a class="headerlink" href="#6-fuentes-paquete-e-instalacion" title="Permanent link">&para;</a></h2>
+<h3 id="61-el-mismo-plugin-puede-tener-copias-diferentes">6.1. El mismo plugin puede tener copias diferentes<a class="headerlink" href="#61-el-mismo-plugin-puede-tener-copias-diferentes" title="Permanent link">&para;</a></h3>
+<p>Durante el trabajo habrá varios lugares relacionados con el código. Confundirlos explica muchos resultados aparentemente contradictorios.</p>
+<table>
+<thead>
+<tr>
+<th>Lugar</th>
+<th>Qué representa</th>
+<th>Cómo se actualiza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carpeta local <code>proyecto/aviso-departamento</code></td>
+<td>Archivos que estás editando</td>
+<td>Editor, cambio de rama o actualización con Git</td>
+</tr>
+<tr>
+<td>Repositorio de Forgejo</td>
+<td>Commits enviados y ramas compartidas</td>
+<td><code>push</code> y fusión de propuestas</td>
+</tr>
+<tr>
+<td><code>proyecto/aviso-departamento.zip</code></td>
+<td>Paquete generado en un momento concreto</td>
+<td><code>python3 empaquetar.py</code></td>
+</tr>
+<tr>
+<td>Plugin instalado en WordPress</td>
+<td>Código que ejecuta el portal</td>
+<td>Subir y reemplazar el paquete desde el panel</td>
+</tr>
+</tbody>
+</table>
+<p>Editar el PHP local no cambia automáticamente el ZIP que ya generaste. Crear un ZIP nuevo no sustituye el plugin instalado. Enviar una rama a Forgejo tampoco instala sus archivos en WordPress.</p>
+<h3 id="62-que-hace-el-empaquetador-proporcionado">6.2. Qué hace el empaquetador proporcionado<a class="headerlink" href="#62-que-hace-el-empaquetador-proporcionado" title="Permanent link">&para;</a></h3>
+<p><code>empaquetar.py</code> recorre la carpeta <code>aviso-departamento</code> y crea un ZIP con esa carpeta y sus archivos. La estructura permite que WordPress identifique dónde va la extensión. Cada ejecución sustituye el ZIP anterior del proyecto.</p>
+<p>El programa toma los archivos que existen en ese momento en la carpeta de trabajo, incluidos cambios todavía no confirmados en Git. No consulta Forgejo, no comprueba el PHP y no realiza la instalación. Por eso debemos saber en qué rama estamos y revisar qué vamos a empaquetar.</p>
+<p>Conservaremos los fuentes y el empaquetador en Git. Excluiremos el ZIP generado mediante <code>.gitignore</code>, puesto que podemos reconstruirlo y no facilita la revisión de líneas de código. La exclusión se registrará con el punto de partida para que siga presente durante la reversión.</p>
+<h3 id="63-pruebas-sobre-el-portal-correcto">6.3. Pruebas sobre el portal correcto<a class="headerlink" href="#63-pruebas-sobre-el-portal-correcto" title="Permanent link">&para;</a></h3>
+<p>La adaptación se instala en el <strong>WordPress original, <code>http://localhost:8080</code></strong>. La recuperación de UT5 en <code>8082</code> es otro entorno y no se actualiza por instalar un plugin en el original.</p>
+<p>Para abrir <strong>Estado del servicio</strong>, utiliza <strong>Páginas → Todas las páginas → Ver</strong>. El tema sencillo del laboratorio puede mostrar las últimas entradas en la portada sin incluir un menú de páginas. Esa ausencia no significa que la página se haya borrado ni impide probarla desde su enlace.</p>
+<p>En este laboratorio podemos instalar y probar nuestra rama de mejora antes de fusionarla: estamos comprobando un cambio en un entorno de aprendizaje. En un servicio real con usuarios se prepararía un entorno de pruebas y una autorización de publicación acorde con su funcionamiento.</p>
+<h2 id="7-registrar-y-revisar-el-cambio-en-forgejo">7. Registrar y revisar el cambio en Forgejo<a class="headerlink" href="#7-registrar-y-revisar-el-cambio-en-forgejo" title="Permanent link">&para;</a></h2>
+<h3 id="71-un-punto-de-partida-y-una-rama-de-trabajo">7.1. Un punto de partida y una rama de trabajo<a class="headerlink" href="#71-un-punto-de-partida-y-una-rama-de-trabajo" title="Permanent link">&para;</a></h3>
+<p>La rama <code>main</code> conserva la referencia estable del proyecto. Primero incorporaremos los fuentes proporcionados de la versión 1.1.0. Después crearemos <code>mejora/estado-incidencia</code> para realizar la adaptación.</p>
+<p>Una rama permite trabajar sobre una línea de cambios sin incorporar inmediatamente cada modificación a <code>main</code>. No crea otra instalación de WordPress. Al cambiar de rama, Git actualiza los archivos de trabajo correspondientes; el plugin instalado sigue igual hasta que lo sustituyamos.</p>
+<p>Un commit registra un conjunto de cambios y tiene un identificador o <strong>hash</strong>. <code>git status</code> permite saber qué archivos están pendientes; <code>git diff</code> muestra las diferencias todavía no preparadas; <code>git diff --cached</code> muestra las que se han seleccionado mediante <code>git add</code> para el siguiente commit.</p>
+<p>El mensaje debe permitir reconocer la intención, por ejemplo «Añade aviso de incidencia y sus pruebas documentadas». Es más útil que «cambios» porque orienta a quien consulte el historial.</p>
+<h3 id="72-que-aporta-una-pull-request">7.2. Qué aporta una pull request<a class="headerlink" href="#72-que-aporta-una-pull-request" title="Permanent link">&para;</a></h3>
+<p>Después de enviar la rama, abriremos una <strong>pull request</strong>, o propuesta de incorporación, hacia <code>main</code>. Forgejo reúne el cambio de código, una descripción y la posibilidad de revisarlo antes de integrarlo.</p>
+<p>La revisión relacionará tres preguntas: qué necesita el departamento, qué archivos cambian y qué pruebas respaldan el resultado. Mirar únicamente el número de líneas modificadas o una captura del aviso no basta para comprobar esa relación.</p>
+<p>La actividad puede hacerse individualmente. Revisar tu propia propuesta con una lista de comprobación permite practicar el proceso; no equivale a una revisión independiente, pero evita depender del horario de otra persona para terminar. No se exige configurar aprobaciones obligatorias ni automatizaciones.</p>
+<h3 id="73-incorporacion-mediante-squash">7.3. Incorporación mediante squash<a class="headerlink" href="#73-incorporacion-mediante-squash" title="Permanent link">&para;</a></h3>
+<p>Usaremos la opción de fusión <strong>squash</strong>. Forgejo reunirá el cambio de la propuesta en un único commit nuevo sobre <code>main</code>. Ese commit tendrá un hash distinto de los commits originales de la rama de trabajo.</p>
+<p>Esta elección facilita retirar después la mejora como una unidad. Debemos anotar el identificador del commit incorporado en <code>main</code>, porque es la referencia que utilizaremos en la reversión. No basta con copiar el último hash que recordemos de la rama de mejora.</p>
+<p>Después de fusionar en la web, la copia local de <code>main</code> todavía debe actualizarse con <code>pull</code>. El modificador <code>--ff-only</code> permite avanzar cuando el historial local puede actualizarse directamente y detiene la operación si han aparecido cambios divergentes que necesitan revisión.</p>
+<p><strong>Mini ejercicio 4.</strong> La pull request se ha fusionado y Forgejo muestra 1.2.0, pero WordPress muestra 1.1.0. ¿Qué falta hacer y cómo comprobarías que se ha aplicado?</p>
+<h2 id="8-probar-el-cambio-y-conservar-lo-anterior">8. Probar el cambio y conservar lo anterior<a class="headerlink" href="#8-probar-el-cambio-y-conservar-lo-anterior" title="Permanent link">&para;</a></h2>
+<h3 id="81-una-prueba-necesita-un-resultado-esperado">8.1. Una prueba necesita un resultado esperado<a class="headerlink" href="#81-una-prueba-necesita-un-resultado-esperado" title="Permanent link">&para;</a></h3>
+<p>«He abierto la página y funciona» es una observación demasiado general. Una comprobación útil indica la entrada, lo que debería ocurrir y lo que realmente se ha observado. Si el resultado no coincide, debemos anotarlo y corregir antes de dar el cambio por terminado.</p>
+<p>La tabla de la unidad contiene seis casos:</p>
+<table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Qué comprueba</th>
+<th>Resultado esperado en 1.2.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>operativo</code></td>
+<td>Función anterior</td>
+<td>Servicio operativo</td>
+</tr>
+<tr>
+<td><code>mantenimiento</code></td>
+<td>Función anterior</td>
+<td>Servicio en mantenimiento</td>
+</tr>
+<tr>
+<td><code>incidencia</code></td>
+<td>Función nueva</td>
+<td>Servicio con incidencia y estilo propio</td>
+</tr>
+<tr>
+<td><code>otro</code></td>
+<td>Valor desconocido</td>
+<td>Estado no reconocido</td>
+</tr>
+<tr>
+<td>Atributo omitido</td>
+<td>Valor por defecto</td>
+<td>Servicio operativo</td>
+</tr>
+<tr>
+<td>Valor con etiquetas</td>
+<td>Entrada no admitida</td>
+<td>Respuesta neutra sin interpretar las etiquetas</td>
+</tr>
+</tbody>
+</table>
+<p>Las dos primeras son pruebas de <strong>regresión</strong>: detectan si al añadir algo hemos estropeado un comportamiento que ya funcionaba. La tercera comprueba la mejora y las restantes exploran decisiones que no se ven en el caso habitual.</p>
+<h3 id="82-texto-clase-y-apariencia">8.2. Texto, clase y apariencia<a class="headerlink" href="#82-texto-clase-y-apariencia" title="Permanent link">&para;</a></h3>
+<p>Hay que comprobar el mensaje y su presentación. Un texto correcto puede llevar una clase mal escrita; una clase correcta puede no tener una regla CSS cargada. Con <strong>Inspeccionar</strong> en el navegador podemos identificar el párrafo y observar las reglas aplicadas.</p>
+<p>No se exige una investigación completa de las herramientas de desarrollo. Basta con relacionar la clase específica del aviso con la regla que hemos añadido. Esa relación ayuda a localizar un fallo sin cambiar a la vez PHP, CSS y configuración del CMS.</p>
+<p>La comprobación como visitante confirma que el resultado también aparece fuera de la sesión administradora. Abriremos la URL de la página en una ventana privada sin iniciar sesión; abrir únicamente la portada no sirve si allí se muestran las noticias en lugar de la página de pruebas.</p>
+<h3 id="83-que-demuestra-cada-comprobacion">8.3. Qué demuestra cada comprobación<a class="headerlink" href="#83-que-demuestra-cada-comprobacion" title="Permanent link">&para;</a></h3>
+<p>Una revisión de sintaxis puede detectar una llave o un punto y coma que faltan. No demuestra que el texto sea el pedido, que el estilo se cargue o que un valor desconocido se trate correctamente. El número de versión tampoco sustituye esas pruebas.</p>
+<p>Usaremos una sola tabla de evidencias. Los seis bloques pueden estar en la misma página, identificados mediante títulos breves, para comparar sus resultados sin producir seis capturas. Documentar de manera breve no significa omitir la comprobación: significa seleccionar información que permita entenderla.</p>
+<p><strong>Mini ejercicio 5.</strong> Solo se ha probado <code>incidencia</code>. Escribe dos casos más que puedan descubrir una regresión o una decisión incorrecta por defecto.</p>
+<h2 id="9-revertir-y-recuperar-sin-borrar-la-historia">9. Revertir y recuperar sin borrar la historia<a class="headerlink" href="#9-revertir-y-recuperar-sin-borrar-la-historia" title="Permanent link">&para;</a></h2>
+<h3 id="91-retirar-una-mejora-tambien-es-un-cambio">9.1. Retirar una mejora también es un cambio<a class="headerlink" href="#91-retirar-una-mejora-tambien-es-un-cambio" title="Permanent link">&para;</a></h3>
+<p>Puede ser necesario retirar una versión aunque se haya revisado: aparece un problema, cambia una decisión o necesitamos comprobar que la recuperación está preparada. En esta práctica simularemos una retirada controlada, no provocaremos una avería nueva.</p>
+<p><code>git revert</code> prepara un cambio inverso al introducido por el commit indicado y, en el uso que haremos, lo registra en un commit nuevo. El cambio original sigue en la historia, junto con la información de que se retiró. No se borra lo ocurrido ni se obliga a otras copias del repositorio a sustituir su historial.</p>
+<p>Trabajaremos desde <code>main</code> actualizado y sin modificaciones pendientes. Abriremos una rama de reversión, revertiremos el commit de incorporación de la mejora y enviaremos una nueva propuesta. También la fusionaremos mediante squash.</p>
+<h3 id="92-historia-y-comportamiento-son-dos-cosas-distintas">9.2. Historia y comportamiento son dos cosas distintas<a class="headerlink" href="#92-historia-y-comportamiento-son-dos-cosas-distintas" title="Permanent link">&para;</a></h3>
+<p>La secuencia puede representarse así. Las letras son etiquetas explicativas; Git mostrará hashes reales:</p>
+<table>
+<thead>
+<tr>
+<th>Momento en <code>main</code></th>
+<th>Cambio registrado</th>
+<th>Código resultante</th>
+<th>Portal después de instalar ese código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base</td>
+<td>Fuentes iniciales</td>
+<td>Versión 1.1.0</td>
+<td>Incidencia no reconocida</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Incorporación de la mejora</td>
+<td>Versión 1.2.0</td>
+<td>Incidencia reconocida</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Reversión de A</td>
+<td>Versión 1.1.0</td>
+<td>Incidencia no reconocida</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Reversión de B</td>
+<td>Versión 1.2.0</td>
+<td>Incidencia reconocida de nuevo</td>
+</tr>
+</tbody>
+</table>
+<p>Después de registrar B, el historial contiene más commits, pero el código ha recuperado el comportamiento anterior. El número de commits no indica que todas las funciones añadidas sigan activas.</p>
+<p>WordPress conservará la versión que tenía instalada mientras no la reemplacemos. Para comprobar B hay que actualizar los fuentes locales desde <code>main</code>, volver a empaquetar, instalar y observar que <code>incidencia</code> se trata como desconocido. Cambiar de rama en el equipo no sustituye ese despliegue.</p>
+<h3 id="93-recuperar-la-mejora">9.3. Recuperar la mejora<a class="headerlink" href="#93-recuperar-la-mejora" title="Permanent link">&para;</a></h3>
+<p>Para terminar con la versión 1.2.0, revertiremos el commit B ya incorporado a <code>main</code>. Deshacer el cambio que retiró la mejora permite recuperarla sin reescribirla a mano. Se hará de nuevo en una rama, con propuesta, incorporación e instalación.</p>
+<p>La secuencia está diseñada para evitar conflictos: no añadiremos otras modificaciones entre estas operaciones. Si aparecen, debemos revisar el estado y los archivos afectados; no resolverlos aceptando todo de forma automática. Una reversión depende de los cambios concretos y del estado del código, no solo del número de versión.</p>
+<h3 id="94-que-no-recupera-git">9.4. Qué no recupera Git<a class="headerlink" href="#94-que-no-recupera-git" title="Permanent link">&para;</a></h3>
+<p>El repositorio contiene nuestros fuentes, no las entradas, cuentas o ajustes completos de WordPress. En este plugin no hay migraciones de base de datos: volver al código anterior es suficiente para recuperar su comportamiento.</p>
+<p>Una extensión que cambiara tablas o transformara datos podría requerir medidas adicionales. Esa es una razón por la que la copia de UT5 y el historial de UT6 se complementan. Tampoco debemos incluir contraseñas o una copia completa del CMS en Git para intentar resolverlo.</p>
+<p><strong>Mini ejercicio 6.</strong> Has ejecutado <code>git revert</code> y el portal mantiene el estado nuevo. Explica por qué puede ser correcto y qué falta comprobar antes de concluir que Git ha fallado.</p>
+<h2 id="10-documentar-lo-necesario-para-continuar">10. Documentar lo necesario para continuar<a class="headerlink" href="#10-documentar-lo-necesario-para-continuar" title="Permanent link">&para;</a></h2>
+<p>La documentación debe permitir que otra persona entienda la necesidad y sepa comprobar o retirar el cambio. <code>CAMBIOS.md</code> ya proporciona los apartados: necesidad, archivos y funciones afectados, comportamiento, pruebas y procedimiento de vuelta atrás.</p>
+<p>Una anotación útil explica, por ejemplo, que el PHP decide el estado y el CSS le da su presentación, y señala dónde están los resultados de las pruebas. No es necesario copiar el código completo ni narrar cada clic realizado.</p>
+<p>La plantilla de evidencias contiene la tabla, dos explicaciones breves y las referencias de incorporación, reversión y estado final. Los hashes conectan la explicación con los commits concretos; las capturas apoyan resultados visibles, pero no sustituyen los fuentes ni la tabla.</p>
+<p>Si utilizas IA, comprueba las propuestas antes de aplicarlas. Un fragmento que muestra el mensaje nuevo puede eliminar la respuesta neutra o cambiar el nombre del shortcode sin que lo adviertas. Debes poder seguir la relación entre entrada, decisión, HTML, CSS y versión instalada.</p>
+<p>La entrega es breve y común a las dos prácticas. La prueba controlada comprobará esa comprensión con un caso parecido; no exige memorizar cada pantalla del panel. El objetivo es que puedas explicar qué estás modificando y cómo sabes que el servicio está ejecutando el cambio correcto.</p>
+<h2 id="referencias-para-ampliar">Referencias para ampliar<a class="headerlink" href="#referencias-para-ampliar" title="Permanent link">&para;</a></h2>
+<p>Estas referencias son de consulta; no añaden lecturas obligatorias al tiempo de la unidad.</p>
+<ul>
+<li><a href="https://developer.wordpress.org/plugins/shortcodes/basic-shortcodes/">Shortcodes de WordPress</a>.</li>
+<li><a href="https://developer.wordpress.org/apis/security/escaping/">Escape de salida en WordPress</a>.</li>
+<li><a href="https://developer.wordpress.org/reference/functions/wp_enqueue_style/">Carga de hojas de estilo: wp_enqueue_style</a>.</li>
+<li><a href="https://git-scm.com/docs/git-revert">Git: revert</a>.</li>
+<li><a href="https://forgejo.org/docs/latest/user/collaboration/pull-requests-and-git-flow/">Forgejo: pull requests y flujo de trabajo</a>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.sections", "navigation.expand", "navigation.top", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

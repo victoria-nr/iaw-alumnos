@@ -1,0 +1,8 @@
+/*
+Theme Name: Departamento
+Version: 1.0.0
+License: GPL-2.0-or-later
+*/
+body { max-width: 56rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.6 system-ui, sans-serif; color: #203044; }
+a { color: #165ba8; }
+article { border-top: 1px solid #ccc; padding: 1rem 0; }

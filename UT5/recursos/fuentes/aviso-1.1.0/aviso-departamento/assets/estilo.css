@@ -1,0 +1,4 @@
+.estado-servicio { padding: 1rem; border: 2px solid; border-radius: .4rem; font-weight: 600; }
+.estado-servicio--operativo { background: #e4f5e8; color: #174a25; }
+.estado-servicio--mantenimiento { background: #fff3d0; color: #604500; }
+.estado-servicio--desconocido { background: #ededed; color: #333; }

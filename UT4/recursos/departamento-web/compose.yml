@@ -1,0 +1,70 @@
+services:
+  db:
+    image: ${DB_IMAGE:-mariadb:11.4}
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Ejecuta python3 lab.py iniciar}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Falta clave local}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  wordpress:
+    image: ${WP_IMAGE:-wordpress:php8.3-apache}
+    environment: &wp_env
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - '127.0.0.1:${WP_PORT:-8080}:80'
+    volumes:
+      - wp_data:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+  cli:
+    image: ${CLI_IMAGE:-wordpress:cli-php8.3}
+    profiles: [herramientas]
+    user: '33:33'
+    environment: *wp_env
+    entrypoint: [wp, --path=/var/www/html]
+    volumes:
+      - wp_data:/var/www/html
+      - ./:/lab:ro
+    depends_on:
+      db:
+        condition: service_healthy
+  wiki:
+    image: ${WIKI_IMAGE:-dokuwiki/dokuwiki:stable}
+    profiles: [completo]
+    ports:
+      - '127.0.0.1:8081:8080'
+    volumes:
+      - wiki_data:/storage
+  forgejo:
+    image: ${FORGEJO_IMAGE:-codeberg.org/forgejo/forgejo:15.0.12}
+    profiles: [completo]
+    environment:
+      USER_UID: '1000'
+      USER_GID: '1000'
+      FORGEJO__database__DB_TYPE: sqlite3
+      FORGEJO__server__ROOT_URL: http://localhost:3000/
+      FORGEJO__server__DISABLE_SSH: 'true'
+      FORGEJO__service__DISABLE_REGISTRATION: 'true'
+      FORGEJO__service__ENABLE_REVERSE_PROXY_AUTHENTICATION: 'false'
+      FORGEJO__security__REVERSE_PROXY_TRUSTED_PROXIES: '127.0.0.0/8,::1/128'
+      FORGEJO__actions__ENABLED: 'false'
+    ports:
+      - '127.0.0.1:3000:3000'
+    volumes:
+      - forgejo_data:/data
+volumes:
+  db_data:
+  wp_data:
+  wiki_data:
+  forgejo_data:

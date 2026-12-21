@@ -1,0 +1,2806 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Apuntes y practicas del modulo Implantacion de Aplicaciones Web">
+      
+      
+      
+        <link rel="canonical" href="https://TU_USUARIO.github.io/iaw-alumnos/UT4/practica-2/">
+      
+      
+        <link rel="prev" href="../practica-1/">
+      
+      
+        <link rel="next" href="../../UT5/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Practica 2 - IAW - ASIR</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#practica-2-organizar-el-proyecto-y-comprobar-sus-permisos-en-forgejo" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="IAW - ASIR" class="md-header__button md-logo" aria-label="IAW - ASIR" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IAW - ASIR
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Practica 2
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/TU_USUARIO/iaw-alumnos" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TU_USUARIO/iaw-alumnos
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="IAW - ASIR" class="md-nav__button md-logo" aria-label="IAW - ASIR" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    IAW - ASIR
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/TU_USUARIO/iaw-alumnos" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TU_USUARIO/iaw-alumnos
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../git-github-entregas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git y GitHub para entregas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entregas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entregas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../planificacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planificacion del curso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT1. Entorno de implantacion web
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT1. Entorno de implantacion web
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia rapida de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/solucion-ejercicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solucion ejercicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/practica-2-sol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solucion practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT2. Programacion web en servidor
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT2. Programacion web en servidor
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia rapida de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/solucion-ejercicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solucion ejercicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT3. Programacion web con acceso a bases de datos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT3. Programacion web con acceso a bases de datos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT3/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT3/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT3/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT4. Implantacion de CMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT4. Implantacion de CMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objetivo-y-tiempo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objetivo y tiempo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#el-encargo-del-departamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El encargo del departamento
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#que-esta-preparado-y-que-vas-a-hacer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué está preparado y qué vas a hacer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-completar-forgejo-y-organizar-las-cuentas-30-minutos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Completar Forgejo y organizar las cuentas — 30 minutos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Completar Forgejo y organizar las cuentas — 30 minutos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-configuracion-inicial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. Configuración inicial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-crear-las-cuentas-que-usaremos-para-comprobar-permisos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Crear las cuentas que usaremos para comprobar permisos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-crear-organizacion-repositorio-y-equipos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. Crear organización, repositorio y equipos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3. Crear organización, repositorio y equipos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#paso-1-crear-la-organizacion-departamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paso 1. Crear la organización departamento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paso-2-crear-el-repositorio-privado-portal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paso 2. Crear el repositorio privado portal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paso-3-crear-el-equipo-mantenimiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paso 3. Crear el equipo mantenimiento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paso-4-anadir-el-miembro-y-asignar-el-repositorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paso 4. Añadir el miembro y asignar el repositorio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paso-5-crear-el-equipo-consulta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paso 5. Crear el equipo consulta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paso-6-revisar-la-configuracion-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paso 6. Revisar la configuración final
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-registrar-y-enviar-el-primer-cambio-35-minutos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Registrar y enviar el primer cambio — 35 minutos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Registrar y enviar el primer cambio — 35 minutos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-preparar-la-documentacion-que-se-va-a-compartir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Preparar la documentación que se va a compartir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-crear-el-historial-local" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Crear el historial local
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-conectar-con-el-repositorio-compartido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Conectar con el repositorio compartido
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-comprobar-que-el-lector-no-puede-escribir-35-minutos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Comprobar que el lector no puede escribir — 35 minutos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Comprobar que el lector no puede escribir — 35 minutos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-predecir-el-resultado-antes-de-probar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Predecir el resultado antes de probar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-crear-una-copia-identificada-como-lector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Crear una copia identificada como lector
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-intentar-una-operacion-que-debe-denegarse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Intentar una operación que debe denegarse
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-cerrar-la-implantacion-y-preparar-la-entrega-20-minutos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Cerrar la implantación y preparar la entrega — 20 minutos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Cerrar la implantación y preparar la entrega — 20 minutos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-revisar-el-resultado-del-conjunto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Revisar el resultado del conjunto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-completar-una-sola-evidencia-de-ut4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Completar una sola evidencia de UT4
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#criterios-de-exito" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Criterios de éxito
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#si-algo-falla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Si algo falla
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT5. Administracion de CMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT5. Administracion de CMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT5/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT5/guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT5/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT5/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT6. Modificacion de CMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT6. Modificacion de CMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT6/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT6/guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT6/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT6/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objetivo-y-tiempo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objetivo y tiempo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#el-encargo-del-departamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El encargo del departamento
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#que-esta-preparado-y-que-vas-a-hacer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué está preparado y qué vas a hacer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-completar-forgejo-y-organizar-las-cuentas-30-minutos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Completar Forgejo y organizar las cuentas — 30 minutos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Completar Forgejo y organizar las cuentas — 30 minutos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-configuracion-inicial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. Configuración inicial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-crear-las-cuentas-que-usaremos-para-comprobar-permisos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Crear las cuentas que usaremos para comprobar permisos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-crear-organizacion-repositorio-y-equipos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. Crear organización, repositorio y equipos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3. Crear organización, repositorio y equipos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#paso-1-crear-la-organizacion-departamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paso 1. Crear la organización departamento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paso-2-crear-el-repositorio-privado-portal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paso 2. Crear el repositorio privado portal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paso-3-crear-el-equipo-mantenimiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paso 3. Crear el equipo mantenimiento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paso-4-anadir-el-miembro-y-asignar-el-repositorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paso 4. Añadir el miembro y asignar el repositorio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paso-5-crear-el-equipo-consulta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paso 5. Crear el equipo consulta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paso-6-revisar-la-configuracion-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paso 6. Revisar la configuración final
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-registrar-y-enviar-el-primer-cambio-35-minutos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Registrar y enviar el primer cambio — 35 minutos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Registrar y enviar el primer cambio — 35 minutos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-preparar-la-documentacion-que-se-va-a-compartir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Preparar la documentación que se va a compartir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-crear-el-historial-local" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Crear el historial local
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-conectar-con-el-repositorio-compartido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Conectar con el repositorio compartido
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-comprobar-que-el-lector-no-puede-escribir-35-minutos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Comprobar que el lector no puede escribir — 35 minutos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Comprobar que el lector no puede escribir — 35 minutos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-predecir-el-resultado-antes-de-probar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Predecir el resultado antes de probar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-crear-una-copia-identificada-como-lector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Crear una copia identificada como lector
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-intentar-una-operacion-que-debe-denegarse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Intentar una operación que debe denegarse
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-cerrar-la-implantacion-y-preparar-la-entrega-20-minutos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Cerrar la implantación y preparar la entrega — 20 minutos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Cerrar la implantación y preparar la entrega — 20 minutos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-revisar-el-resultado-del-conjunto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Revisar el resultado del conjunto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-completar-una-sola-evidencia-de-ut4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Completar una sola evidencia de UT4
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#criterios-de-exito" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Criterios de éxito
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#si-algo-falla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Si algo falla
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="practica-2-organizar-el-proyecto-y-comprobar-sus-permisos-en-forgejo">Práctica 2. Organizar el proyecto y comprobar sus permisos en Forgejo<a class="headerlink" href="#practica-2-organizar-el-proyecto-y-comprobar-sus-permisos-en-forgejo" title="Permanent link">&para;</a></h1>
+<h2 id="objetivo-y-tiempo">Objetivo y tiempo<a class="headerlink" href="#objetivo-y-tiempo" title="Permanent link">&para;</a></h2>
+<p>El portal y la wiki ya tienen contenido. Ahora necesitamos un lugar donde conservar la documentación técnica del proyecto y, más adelante, el código de sus adaptaciones.</p>
+<p>En esta práctica prepararás ese espacio en <strong>Forgejo</strong>. Aprenderás a relacionar cuentas, organización, equipos y repositorio; enviarás un primer cambio con Git y comprobarás que una cuenta de lectura no puede modificar el repositorio compartido.</p>
+<p>Dispones de <strong>2 horas</strong>, incluida la lectura guiada y la evidencia. Continúa con el laboratorio de la práctica 1. Las dos prácticas forman una única entrega de UT4.</p>
+<h2 id="el-encargo-del-departamento">El encargo del departamento<a class="headerlink" href="#el-encargo-del-departamento" title="Permanent link">&para;</a></h2>
+<p>El departamento quiere que sus técnicos puedan actualizar el proyecto, mientras otras personas solo necesitan consultar sus archivos. Compartir la cuenta administradora no permitiría representar esa diferencia.</p>
+<p>Simularemos tres responsabilidades mediante cuentas ficticias:</p>
+<table>
+<thead>
+<tr>
+<th>Cuenta</th>
+<th>Función en el escenario</th>
+<th>Acceso previsto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>responsable</code></td>
+<td>Preparar la instancia y organizar el trabajo</td>
+<td>Administración y propiedad de la organización</td>
+</tr>
+<tr>
+<td><code>tecnico</code></td>
+<td>Mantener los archivos del proyecto</td>
+<td>Escritura en el repositorio asignado</td>
+</tr>
+<tr>
+<td><code>lector</code></td>
+<td>Consultar la documentación del proyecto</td>
+<td>Lectura, sin escritura en el repositorio compartido</td>
+</tr>
+</tbody>
+</table>
+<p>Un mismo alumno realizará las tres pruebas cambiando de cuenta. No necesitas coordinarte con otros compañeros para completar la práctica.</p>
+<p>El repositorio se llamará <code>portal</code>, pero <strong>no contendrá toda la instalación de WordPress</strong>. Comenzará con <code>README.md</code> y <code>.gitignore</code>. En UT6 guardaremos también el código de una adaptación. Las páginas, los usuarios y los archivos del CMS seguirán en sus volúmenes.</p>
+<h2 id="que-esta-preparado-y-que-vas-a-hacer">Qué está preparado y qué vas a hacer<a class="headerlink" href="#que-esta-preparado-y-que-vas-a-hacer" title="Permanent link">&para;</a></h2>
+<p>El servicio <code>forgejo</code> ya está definido en <code>compose.yml</code> y se inició con el laboratorio. Antes de abrirlo, localiza ese bloque y observa tres decisiones proporcionadas:</p>
+<ul>
+<li>el navegador accederá mediante el puerto 3000;</li>
+<li><code>DB_TYPE: sqlite3</code> selecciona una base de datos integrada, sin otro servidor de base de datos;</li>
+<li><code>forgejo_data:/data</code> conserva los datos y repositorios de la aplicación.</li>
+</ul>
+<p>También se ha desactivado el registro libre. El alta de las cuentas de prueba quedará bajo control de la cuenta administradora. No necesitas modificar el Compose.</p>
+<p>Tu trabajo será completar la configuración inicial, organizar los accesos y probarlos. Que el contenedor esté iniciado no crea automáticamente la organización, los equipos o el repositorio.</p>
+<p>Necesitas el laboratorio funcionando, Git y la carpeta <code>departamento-web/proyecto</code> de la práctica anterior. Las preguntas de reflexión se utilizan durante el trabajo; no se entregan por separado.</p>
+<h2 id="1-completar-forgejo-y-organizar-las-cuentas-30-minutos">1. Completar Forgejo y organizar las cuentas — 30 minutos<a class="headerlink" href="#1-completar-forgejo-y-organizar-las-cuentas-30-minutos" title="Permanent link">&para;</a></h2>
+<h3 id="11-configuracion-inicial">1.1. Configuración inicial<a class="headerlink" href="#11-configuracion-inicial" title="Permanent link">&para;</a></h3>
+<p>Abre <a href="http://localhost:3000">http://localhost:3000</a>. Aquí puedes observar todos los parámetros con sus valores por defecto. Léelos atentamente.  Conserva <strong>SQLite</strong> y la URL del servidor <code>http://localhost:3000/</code>. Esa URL debe coincidir con la que utilizas para acceder y con la que aparecerá en los enlaces del proyecto.</p>
+<p>En el apartado de configuración de la cuenta de administrador del instalador, crea <code>responsable</code> con un correo ficticio y una contraseña local. Guarda sus datos de acceso sin añadirlos al repositorio ni a la entrega.</p>
+<p>Si ya has completado el instalador, accederás directamente con la cuenta administradora que creaste.</p>
+<p>El laboratorio ya tiene deshabilitados el registro público y Actions mediante compose.yml. Localiza las dos opciones en el servicio forgejo y observa sus valores; no necesitas modificarlas ni buscarlas en el panel web.</p>
+<h3 id="12-crear-las-cuentas-que-usaremos-para-comprobar-permisos">1.2. Crear las cuentas que usaremos para comprobar permisos<a class="headerlink" href="#12-crear-las-cuentas-que-usaremos-para-comprobar-permisos" title="Permanent link">&para;</a></h3>
+<p>Desde <strong>Administración del sitio  → Identidad y acceso → Cuentas de usuario</strong>, crea <code>tecnico</code> y <code>lector</code> como cuentas normales, <strong>sin permisos de administración del sitio</strong>. Utiliza correos ficticios como <code>tecnico@example.test</code> y <code>lector@example.test</code>.</p>
+<p>Si aparece la opción de obligar a cambiar la contraseña en el primer acceso, puedes desmarcarla para estas identidades de prueba. En cualquier caso, inicia sesión una vez con cada cuenta y completa cualquier requisito inicial antes de utilizar Git.</p>
+<p>Cuando cambies de identidad, cierra la sesión anterior. Verifica qué cuenta aparece activa: una prueba realizada por error con <code>responsable</code> no demostraría los permisos del lector.</p>
+<h3 id="13-crear-organizacion-repositorio-y-equipos">1.3. Crear organización, repositorio y equipos<a class="headerlink" href="#13-crear-organizacion-repositorio-y-equipos" title="Permanent link">&para;</a></h3>
+<p>Vuelve a entrar en Forgejo como <code>responsable</code>. Vamos a preparar un espacio compartido para el departamento y a decidir quién puede consultar y modificar su proyecto.</p>
+<p>Conviene distinguir tres elementos:</p>
+<ul>
+<li><strong>Organización:</strong> agrupa los proyectos y los miembros del departamento.</li>
+<li><strong>Repositorio:</strong> contiene los archivos y el historial de un proyecto.</li>
+<li><strong>Equipo:</strong> agrupa usuarios y les concede permisos sobre determinados repositorios.</li>
+</ul>
+<p>En nuestro escenario tendremos una organización, un repositorio y dos equipos de trabajo.</p>
+<h4 id="paso-1-crear-la-organizacion-departamento">Paso 1. Crear la organización <code>departamento</code><a class="headerlink" href="#paso-1-crear-la-organizacion-departamento" title="Permanent link">&para;</a></h4>
+<p>Utiliza la opción de crear una organización e introduce <strong><code>departamento</code></strong> como nombre de usuario o identificador de la organización. Si aparece un campo separado para el nombre completo, puedes escribir <strong>Departamento de informática</strong>.</p>
+<p>Conserva el resto de parámetros por defecto y termina la creación.</p>
+<p>La organización será el espacio común donde alojaremos el proyecto. La cuenta <code>responsable</code>, que la ha creado, quedará como propietaria y podrá administrar sus miembros, equipos y repositorios.</p>
+<h4 id="paso-2-crear-el-repositorio-privado-portal">Paso 2. Crear el repositorio privado <code>portal</code><a class="headerlink" href="#paso-2-crear-el-repositorio-privado-portal" title="Permanent link">&para;</a></h4>
+<p>Desde la organización, utiliza la opción de crear un repositorio y revisa estos campos:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor que debes seleccionar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Propietario</td>
+<td><code>departamento</code></td>
+</tr>
+<tr>
+<td>Nombre del repositorio</td>
+<td><code>portal</code></td>
+</tr>
+<tr>
+<td>Visibilidad</td>
+<td>Privada</td>
+</tr>
+<tr>
+<td>Inicializar repositorio</td>
+<td>Desactivado</td>
+</tr>
+<tr>
+<td>README</td>
+<td>No añadir</td>
+</tr>
+<tr>
+<td>Plantilla <code>.gitignore</code></td>
+<td>Ninguna</td>
+</tr>
+<tr>
+<td>Licencia</td>
+<td>Ninguna</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comprueba especialmente el propietario:</strong> el repositorio debe pertenecer a la organización <code>departamento</code>, no a la cuenta personal <code>responsable</code>.</p>
+<p>Dejamos el repositorio vacío porque ya tenemos los archivos iniciales en nuestro equipo. En el siguiente apartado crearemos su primera versión con Git y la enviaremos a Forgejo.</p>
+<p>No seleccionar una licencia en este formulario significa que no generaremos ese archivo ahora; no concede automáticamente una licencia al proyecto.</p>
+<p>Al terminar, debes estar en el repositorio <strong><code>departamento/portal</code></strong>. Es normal que Forgejo muestre instrucciones para enviar un repositorio existente en lugar de una lista de archivos.</p>
+<h4 id="paso-3-crear-el-equipo-mantenimiento">Paso 3. Crear el equipo <code>mantenimiento</code><a class="headerlink" href="#paso-3-crear-el-equipo-mantenimiento" title="Permanent link">&para;</a></h4>
+<p>Regresa a la organización <strong><code>departamento</code></strong>, abre su apartado <strong>Equipos</strong> y utiliza la opción para crear un equipo.</p>
+<p>Configúralo de esta forma:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nombre del equipo</td>
+<td><code>mantenimiento</code></td>
+</tr>
+<tr>
+<td>Acceso al repositorio</td>
+<td>Repositorios específicos</td>
+</tr>
+<tr>
+<td>Permiso</td>
+<td>Acceso personalizado</td>
+</tr>
+</tbody>
+</table>
+<p>Seleccionamos <strong>Repositorios específicos</strong> porque queremos conceder acceso al proyecto <code>portal</code>, sin darlo automáticamente a todos los repositorios que pueda tener la organización.</p>
+<p>Seleccionamos <strong>Acceso personalizado</strong> porque este equipo necesita trabajar sobre el proyecto, pero no administrar el repositorio.</p>
+<p>En la lista de funcionalidades, ajusta los permisos:</p>
+<table>
+<thead>
+<tr>
+<th>Funcionalidad</th>
+<th>Permiso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Código</td>
+<td>Escribir</td>
+</tr>
+<tr>
+<td>Solicitudes de incorporación / Pull requests</td>
+<td>Escribir</td>
+</tr>
+<tr>
+<td>Resto de funcionalidades</td>
+<td>Leer</td>
+</tr>
+</tbody>
+</table>
+<p>El permiso de escritura sobre <strong>Código</strong> permite consultar el código y enviar cambios. El de <strong>Pull requests</strong> prepara el equipo para trabajar con propuestas de cambio en UT6.</p>
+<p>Guarda el equipo.</p>
+<h4 id="paso-4-anadir-el-miembro-y-asignar-el-repositorio">Paso 4. Añadir el miembro y asignar el repositorio<a class="headerlink" href="#paso-4-anadir-el-miembro-y-asignar-el-repositorio" title="Permanent link">&para;</a></h4>
+<p>Abre el equipo <code>mantenimiento</code> y completa estas dos asociaciones:</p>
+<ol>
+<li>En su apartado de <strong>Miembros</strong>, añade la cuenta <strong><code>tecnico</code></strong>.</li>
+<li>En su apartado de <strong>Repositorios</strong>, añade <strong><code>portal</code></strong>.</li>
+</ol>
+<p>Si el formulario de creación ya te permitió realizar alguna de estas asociaciones, comprueba que aparece guardada.</p>
+<p><strong>Crear un equipo no basta:</strong> necesita tener miembros y un repositorio asignado para que esos permisos sirvan a nuestro propósito.</p>
+<p>El resultado debe ser:</p>
+<blockquote>
+<p>La cuenta <code>tecnico</code> pertenece a <code>mantenimiento</code>, y ese equipo tiene permiso para escribir código y trabajar con propuestas de cambio en <code>departamento/portal</code>.</p>
+</blockquote>
+<h4 id="paso-5-crear-el-equipo-consulta">Paso 5. Crear el equipo <code>consulta</code><a class="headerlink" href="#paso-5-crear-el-equipo-consulta" title="Permanent link">&para;</a></h4>
+<p>Desde el apartado <strong>Equipos</strong> de la organización, crea otro equipo con esta configuración:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nombre del equipo</td>
+<td><code>consulta</code></td>
+</tr>
+<tr>
+<td>Acceso al repositorio</td>
+<td>Repositorios específicos</td>
+</tr>
+<tr>
+<td>Permiso</td>
+<td>Acceso personalizado</td>
+</tr>
+</tbody>
+</table>
+<p>Configura sus funcionalidades a ** Leer **.</p>
+<p>Guarda el equipo y, desde sus apartados correspondientes:</p>
+<ol>
+<li>Añade <strong><code>lector</code></strong> como miembro.</li>
+<li>Añade <strong><code>portal</code></strong> como repositorio asignado.</li>
+</ol>
+<p>El resultado debe ser:</p>
+<blockquote>
+<p>La cuenta <code>lector</code> pertenece a <code>consulta</code> y puede consultar y clonar <code>departamento/portal</code>, pero no enviar cambios a ese repositorio.</p>
+</blockquote>
+<p>El lector podrá modificar los archivos de su copia local. La restricción se aplicará cuando intente enviar esos cambios al repositorio compartido.</p>
+<h4 id="paso-6-revisar-la-configuracion-final">Paso 6. Revisar la configuración final<a class="headerlink" href="#paso-6-revisar-la-configuracion-final" title="Permanent link">&para;</a></h4>
+<p>Antes de continuar, comprueba que el resultado coincide con esta tabla:</p>
+<table>
+<thead>
+<tr>
+<th>Equipo</th>
+<th>Miembro</th>
+<th>Repositorio asignado</th>
+<th>Código</th>
+<th>Pull requests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mantenimiento</code></td>
+<td><code>tecnico</code></td>
+<td><code>portal</code></td>
+<td>Escribir</td>
+<td>Escribir</td>
+</tr>
+<tr>
+<td><code>consulta</code></td>
+<td><code>lector</code></td>
+<td><code>portal</code></td>
+<td>Leer</td>
+<td>Leer</td>
+</tr>
+</tbody>
+</table>
+<p>Comprueba también que:</p>
+<ul>
+<li><code>portal</code> pertenece a <code>departamento</code> y tiene visibilidad privada.</li>
+<li><code>responsable</code> continúa como propietario de la organización.</li>
+<li><code>tecnico</code> y <code>lector</code> no pertenecen al equipo de propietarios, que puede aparecer como <strong>Owners</strong>.</li>
+<li><code>lector</code> no pertenece también a <code>mantenimiento</code>, porque recibiría sus permisos de escritura.</li>
+<li>Las cuentas <code>tecnico</code> y <code>lector</code> siguen siendo usuarios normales, sin administración del sitio.</li>
+</ul>
+<p>En los siguientes apartados verificaremos estos permisos mediante operaciones reales: el técnico enviará un cambio y el lector intentará una operación que debe ser rechazada.</p>
+<p><strong>Comprueba que lo entiendes:</strong> ¿por qué necesitamos asignar el repositorio a cada equipo? ¿Qué diferencia hay entre tener acceso a un repositorio privado y tener permiso para modificarlo?</p>
+<h2 id="2-registrar-y-enviar-el-primer-cambio-35-minutos">2. Registrar y enviar el primer cambio — 35 minutos<a class="headerlink" href="#2-registrar-y-enviar-el-primer-cambio-35-minutos" title="Permanent link">&para;</a></h2>
+<h3 id="21-preparar-la-documentacion-que-se-va-a-compartir">2.1. Preparar la documentación que se va a compartir<a class="headerlink" href="#21-preparar-la-documentacion-que-se-va-a-compartir" title="Permanent link">&para;</a></h3>
+<p>En VS Code, abre <code>departamento-web/proyecto/README.md</code>. Completa la fila del inventario correspondiente a Forgejo: finalidad, tipo de herramienta, licencia y persistencia. Revisa también que las direcciones del portal, la wiki y Forgejo sean correctas.</p>
+<p>Ese README explica el proyecto a una persona que lo consulta por primera vez. Debe contener información de uso y organización, nunca contraseñas.</p>
+<p>Abre una terminal en <strong><code>departamento-web/proyecto</code></strong>. Si estás en <code>departamento-web</code>, entra con:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>proyecto
+</code></pre></div>
+<h3 id="22-crear-el-historial-local">2.2. Crear el historial local<a class="headerlink" href="#22-crear-el-historial-local" title="Permanent link">&para;</a></h3>
+<p>Estos comandos crean y preparan el repositorio Git que usarás con Forgejo. Para registrar el avance en GitHub al final de esta práctica, volverás a la raíz del repositorio de entregas.</p>
+<p>Dentro de la carpeta <code>proyecto</code> ejecuta:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>init<span class="w"> </span>-b<span class="w"> </span>main
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>git<span class="w"> </span>config<span class="w"> </span>user.name<span class="w"> </span><span class="s2">"Tecnico del departamento"</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>git<span class="w"> </span>config<span class="w"> </span>user.email<span class="w"> </span><span class="s2">"tecnico@example.test"</span>
+</code></pre></div>
+<p><code>git init</code> prepara el repositorio local y llama <code>main</code> a su rama inicial. El nombre y el correo identifican la autoría de los commits. <strong>No autentican la conexión a Forgejo ni conceden permisos.</strong></p>
+<p>Ahora revisa y prepara los archivos:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git<span class="w"> </span>status
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>git<span class="w"> </span>add<span class="w"> </span>README.md<span class="w"> </span>.gitignore
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Documenta los servicios del departamento"</span>
+</code></pre></div>
+<p><code>git add</code> selecciona los archivos que quieres registrar y <code>git commit</code> guarda su primera versión en el historial <strong>local</strong>. En este momento Forgejo todavía no tiene ese cambio.</p>
+<p>Se añaden archivos concretos para evitar incluir por accidente contenido ajeno al proyecto. <code>.gitignore</code> recoge exclusiones, pero siempre debemos revisar qué estamos confirmando.</p>
+<h3 id="23-conectar-con-el-repositorio-compartido">2.3. Conectar con el repositorio compartido<a class="headerlink" href="#23-conectar-con-el-repositorio-compartido" title="Permanent link">&para;</a></h3>
+<p>Ejecuta:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>origin<span class="w"> </span>http://localhost:3000/departamento/portal.git
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>git<span class="w"> </span>-c<span class="w"> </span>credential.helper<span class="o">=</span><span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>main
+</code></pre></div>
+<p>La primera orden registra el destino remoto con el nombre <code>origin</code>. La segunda envía la rama <code>main</code>; <code>-u</code> deja configurada su relación con la rama del servidor para los siguientes envíos.</p>
+<p>Cuando Git solicite credenciales, utiliza <strong><code>tecnico</code></strong> y su contraseña local. La opción <code>-c credential.helper=</code> evita reutilizar credenciales guardadas de otra cuenta durante esta prueba. No escribas la contraseña dentro de la URL.</p>
+<p>Accede después a Forgejo como <code>tecnico</code> y abre <code>departamento/portal</code>. Debes ver el README y el commit enviado. Así comprobamos una operación autorizada: un miembro del equipo con escritura puede actualizar el proyecto.</p>
+<p><strong>Comprueba que lo entiendes:</strong> si el commit aparece en tu terminal pero no en Forgejo, ¿qué diferencia debes revisar entre guardar localmente y enviar? ¿Por qué escribir «Tecnico del departamento» en <code>git config</code> no basta para tener permiso de escritura?</p>
+<h2 id="3-comprobar-que-el-lector-no-puede-escribir-35-minutos">3. Comprobar que el lector no puede escribir — 35 minutos<a class="headerlink" href="#3-comprobar-que-el-lector-no-puede-escribir-35-minutos" title="Permanent link">&para;</a></h2>
+<h3 id="31-predecir-el-resultado-antes-de-probar">3.1. Predecir el resultado antes de probar<a class="headerlink" href="#31-predecir-el-resultado-antes-de-probar" title="Permanent link">&para;</a></h3>
+<p>Una cuenta de lectura debe poder consultar el proyecto y obtener una copia. También puede editar archivos y crear commits en su propio equipo: esas son operaciones locales. Lo que debe rechazarse es el envío de sus cambios al repositorio compartido.</p>
+<table>
+<thead>
+<tr>
+<th>Operación del lector</th>
+<th>Dónde actúa</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clonar el repositorio privado</td>
+<td>Servidor y nueva copia local</td>
+<td>Permitido por su acceso de lectura</td>
+</tr>
+<tr>
+<td>Editar el README y hacer commit</td>
+<td>Su copia local</td>
+<td>Permitido</td>
+</tr>
+<tr>
+<td>Hacer push al repositorio compartido</td>
+<td>Forgejo</td>
+<td>Rechazado por falta de escritura</td>
+</tr>
+</tbody>
+</table>
+<p>El rechazo final será un resultado correcto de la prueba, no una incidencia que debamos resolver concediendo más permisos.</p>
+<h3 id="32-crear-una-copia-identificada-como-lector">3.2. Crear una copia identificada como lector<a class="headerlink" href="#32-crear-una-copia-identificada-como-lector" title="Permanent link">&para;</a></h3>
+<p>Desde <code>departamento-web/proyecto</code>, vuelve a la carpeta del laboratorio:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">cd</span><span class="w"> </span>..
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>git<span class="w"> </span>-c<span class="w"> </span>credential.helper<span class="o">=</span><span class="w"> </span>clone<span class="w"> </span>http://lector@localhost:3000/departamento/portal.git<span class="w"> </span>prueba-lectura
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nb">cd</span><span class="w"> </span>prueba-lectura
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>git<span class="w"> </span>config<span class="w"> </span>user.name<span class="w"> </span><span class="s2">"Lector de prueba"</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>git<span class="w"> </span>config<span class="w"> </span>user.email<span class="w"> </span><span class="s2">"lector@example.test"</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>comprobacion/lector
+</code></pre></div>
+<p>Utiliza la contraseña de <code>lector</code> cuando se solicite. La URL incluye su nombre para identificar con qué cuenta se está haciendo la prueba; no incluye su contraseña.</p>
+<p>El clon crea la carpeta <code>prueba-lectura</code> con una copia del proyecto. La rama <code>comprobacion/lector</code> separa esta modificación de prueba de <code>main</code>. No necesitamos todavía trabajar un proceso completo de revisión de ramas.</p>
+<p>Si el clon falla por contraseña incorrecta o falta de lectura, resuelve primero ese acceso. Un fallo de autenticación no demuestra que los permisos de escritura estén bien configurados.</p>
+<h3 id="33-intentar-una-operacion-que-debe-denegarse">3.3. Intentar una operación que debe denegarse<a class="headerlink" href="#33-intentar-una-operacion-que-debe-denegarse" title="Permanent link">&para;</a></h3>
+<p>Abre <strong>el README de <code>prueba-lectura</code></strong>, no el de <code>proyecto</code>, y añade una frase como «Cambio local para comprobar permisos». Guarda y ejecuta:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>git<span class="w"> </span>add<span class="w"> </span>README.md
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Prueba de escritura de cuenta lectora"</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>git<span class="w"> </span>-c<span class="w"> </span>credential.helper<span class="o">=</span><span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>comprobacion/lector
+</code></pre></div>
+<p>Introduce la clave de <code>lector</code> si se solicita. El commit local debe haberse creado, pero el push debe ser rechazado por falta de escritura.</p>
+<p><strong>Lee el mensaje</strong>: debe corresponder a una denegación de acceso al envío, no a que el servidor esté apagado, la contraseña sea incorrecta o la rama no exista. Si el push se acepta, revisa los equipos, la cuenta usada y los permisos efectivos del lector. No lo registres como prueba superada.</p>
+<p>Conserva el resultado y vuelve a la carpeta de trabajo habitual:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">cd</span><span class="w"> </span>../proyecto
+</code></pre></div>
+<p>No necesitas enviar ni entregar <code>prueba-lectura</code>. La hemos utilizado para aislar la comprobación sin modificar los archivos de trabajo originales.</p>
+<p><strong>Comprueba que lo entiendes:</strong> ¿por qué el lector ha podido editar y hacer commit, pero no debería poder hacer push? ¿Qué hemos aprendido que no podríamos comprobar utilizando solo la cuenta administradora?</p>
+<h2 id="4-cerrar-la-implantacion-y-preparar-la-entrega-20-minutos">4. Cerrar la implantación y preparar la entrega — 20 minutos<a class="headerlink" href="#4-cerrar-la-implantacion-y-preparar-la-entrega-20-minutos" title="Permanent link">&para;</a></h2>
+<h3 id="41-revisar-el-resultado-del-conjunto">4.1. Revisar el resultado del conjunto<a class="headerlink" href="#41-revisar-el-resultado-del-conjunto" title="Permanent link">&para;</a></h3>
+<p>En este momento debes tener:</p>
+<ul>
+<li>portal y wiki con el contenido y las restricciones comprobados en la práctica 1;</li>
+<li>organización y repositorio privado en Forgejo;</li>
+<li>documentación inicial enviada por una cuenta con escritura;</li>
+<li>una prueba de lectura permitida y escritura denegada con <code>lector</code>.</li>
+</ul>
+<p>El departamento dispone ya de información publicada, procedimientos y un lugar donde mantener el proyecto. Las aplicaciones conservan sus propios usuarios y datos; este escenario no configura una cuenta única para entrar en todas ellas.</p>
+<h3 id="42-completar-una-sola-evidencia-de-ut4">4.2. Completar una sola evidencia de UT4<a class="headerlink" href="#42-completar-una-sola-evidencia-de-ut4" title="Permanent link">&para;</a></h3>
+<p>Termina el mismo <code>evidencias-UT4.md</code> que empezaste en la práctica 1, situado junto a <code>compose.yml</code> en <code>unidades/UT4/practicas/departamento-web/</code>. Completa la tabla y las dos explicaciones breves. Puedes apoyarte en las reflexiones realizadas; no tienes que adjuntarlas todas.</p>
+<p>Añade una captura de Forgejo donde se vea el commit y, si hace falta, otra que muestre el rechazo del lector. El máximo para <strong>toda la UT4 es de cuatro capturas</strong>, incluidas las dos de la práctica 1.</p>
+<p>Prepara un único ZIP con:</p>
+<ul>
+<li><code>compose.yml</code>, el proporcionado, que ahora puedes interpretar;</li>
+<li><code>proyecto/README.md</code> y <code>proyecto/.gitignore</code>;</li>
+<li><code>evidencias-UT4.md</code>;</li>
+<li>las capturas elegidas.</li>
+</ul>
+<p>No incluyas <code>.env</code>, contraseñas, volúmenes, copias completas del CMS, la carpeta <code>.git</code> ni <code>prueba-lectura</code>. El objetivo de la entrega es mostrar y explicar las comprobaciones, no trasladar todo el entorno a la profesora.</p>
+<p>Una dirección <code>localhost</code> solo funciona desde el equipo correspondiente. Por eso las evidencias deben entenderse sin suponer que la profesora podrá abrir tu instalación desde su ordenador.</p>
+<p>Vuelve a la raíz del repositorio de entregas y haz commit y push del <code>evidencias-UT4.md</code> completado en la rama <code>ut4-ut6-departamento-web</code>. Incluye esa versión del Markdown en el ZIP y sube el ZIP a la <strong>tarea de UT4 en AULES</strong>.</p>
+<h2 id="criterios-de-exito">Criterios de éxito<a class="headerlink" href="#criterios-de-exito" title="Permanent link">&para;</a></h2>
+<p>La práctica está completada cuando puedes demostrar y explicar que:</p>
+<ul>
+<li>la organización tiene un repositorio privado y equipos con accesos diferenciados;</li>
+<li>el técnico puede enviar cambios y el lector puede consultar, pero no enviarlos;</li>
+<li>el README y su historial aparecen en Forgejo;</li>
+<li>distingues autoría del commit, autenticación en el servidor y autorización para escribir;</li>
+<li>sabes qué archivos pertenecen al proyecto y qué datos siguen almacenados en los CMS.</li>
+</ul>
+<p>Has preparado una forma de mantener el proyecto y controlar quién puede cambiarlo. En UT6 aprovecharemos esta base para revisar una modificación real del código.</p>
+<h2 id="si-algo-falla">Si algo falla<a class="headerlink" href="#si-algo-falla" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Qué revisar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forgejo no responde en 3000</td>
+<td>Comprueba el estado del laboratorio y que utilizas la URL prevista</td>
+</tr>
+<tr>
+<td>El primer push dice que el remoto contiene trabajo</td>
+<td>Es posible que hayas inicializado archivos desde Forgejo; no fuerces el envío. Clona ese repositorio en una carpeta nueva y copia allí tus archivos antes de confirmar y enviar</td>
+</tr>
+<tr>
+<td>Git indica que falta nombre o correo</td>
+<td>Revisa <code>git config</code> en el repositorio local; es un problema de autoría del commit</td>
+</tr>
+<tr>
+<td>Forgejo rechaza las credenciales</td>
+<td>Revisa usuario y contraseña; no cambies el rol para resolver un fallo de autenticación</td>
+</tr>
+<tr>
+<td>El lector puede escribir</td>
+<td>Comprueba la cuenta utilizada, sus equipos y que no tenga permisos de propietario o administrador</td>
+</tr>
+<tr>
+<td>No sabes qué README has modificado</td>
+<td>Comprueba si estás en <code>proyecto</code> o <code>prueba-lectura</code>; son copias distintas</td>
+</tr>
+</tbody>
+</table>
+<p>Si ya tienes commits o un remoto configurado al repetir la actividad, revisa primero <code>git status</code> y <code>git remote -v</code>. No borres la historia ni uses un push forzado para empezar otra vez.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.sections", "navigation.expand", "navigation.top", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

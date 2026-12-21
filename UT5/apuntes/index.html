@@ -1,0 +1,3415 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Apuntes y practicas del modulo Implantacion de Aplicaciones Web">
+      
+      
+      
+        <link rel="canonical" href="https://TU_USUARIO.github.io/iaw-alumnos/UT5/apuntes/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../guia-comandos/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Apuntes de teoria - IAW - ASIR</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ut5-administracion-de-cms-mantener-el-portal-y-conservar-su-informacion" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="IAW - ASIR" class="md-header__button md-logo" aria-label="IAW - ASIR" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IAW - ASIR
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Apuntes de teoria
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/TU_USUARIO/iaw-alumnos" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TU_USUARIO/iaw-alumnos
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="IAW - ASIR" class="md-nav__button md-logo" aria-label="IAW - ASIR" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    IAW - ASIR
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/TU_USUARIO/iaw-alumnos" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TU_USUARIO/iaw-alumnos
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../git-github-entregas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git y GitHub para entregas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entregas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entregas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../planificacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planificacion del curso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT1. Entorno de implantacion web
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT1. Entorno de implantacion web
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia rapida de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/solucion-ejercicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solucion ejercicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/practica-2-sol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solucion practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT2. Programacion web en servidor
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT2. Programacion web en servidor
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia rapida de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/solucion-ejercicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solucion ejercicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT3. Programacion web con acceso a bases de datos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT3. Programacion web con acceso a bases de datos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT3/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT3/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT3/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT4. Implantacion de CMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT4. Implantacion de CMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT4/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT4/guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT4/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT4/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT5. Administracion de CMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT5. Administracion de CMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-de-una-aplicacion-instalada-a-un-servicio-que-se-mantiene" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. De una aplicación instalada a un servicio que se mantiene
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. De una aplicación instalada a un servicio que se mantiene">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-que-cambia-respecto-a-ut4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. Qué cambia respecto a UT4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-las-nuevas-necesidades-del-departamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Las nuevas necesidades del departamento
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-organizar-usuarios-y-comprobar-sus-permisos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Organizar usuarios y comprobar sus permisos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Organizar usuarios y comprobar sus permisos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-una-cuenta-identifica-un-rol-reune-capacidades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Una cuenta identifica; un rol reúne capacidades
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-elegir-segun-la-tarea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Elegir según la tarea
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-la-prueba-positiva-y-la-negativa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. La prueba positiva y la negativa
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-incorporar-funciones-y-cambiar-la-presentacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Incorporar funciones y cambiar la presentación
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Incorporar funciones y cambiar la presentación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-por-que-necesitamos-distinguir-los-componentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Por qué necesitamos distinguir los componentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-instalar-activar-y-configurar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Instalar, activar y configurar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-el-shortcode-del-aviso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. El shortcode del aviso
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-el-tema-y-su-plantilla-principal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. El tema y su plantilla principal
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-administrar-desde-el-panel-y-desde-la-terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Administrar desde el panel y desde la terminal
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Administrar desde el panel y desde la terminal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-que-es-wp-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Qué es WP-CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-dos-rutas-para-los-mismos-recursos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Dos rutas para los mismos recursos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-donde-se-guarda-una-exportacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Dónde se guarda una exportación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-mover-contenido-csv-y-wxr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Mover contenido: CSV y WXR
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Mover contenido: CSV y WXR">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-exportar-e-importar-con-un-proposito" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Exportar e importar con un propósito
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-csv-datos-organizados-en-filas-y-columnas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. CSV: datos organizados en filas y columnas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-que-alcance-tienen-nuestros-scripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Qué alcance tienen nuestros scripts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-wxr-contenido-de-wordpress-descrito-en-xml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. WXR: contenido de WordPress descrito en XML
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-tres-operaciones-diferentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5. Tres operaciones diferentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-compartir-novedades-mediante-sindicacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Compartir novedades mediante sindicación
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Compartir novedades mediante sindicación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-publicar-un-feed-y-consumirlo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Publicar un feed y consumirlo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-que-direccion-utiliza-cada-participante" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Qué dirección utiliza cada participante
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-conservar-datos-mediante-una-copia-coherente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Conservar datos mediante una copia coherente
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Conservar datos mediante una copia coherente">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-la-persistencia-no-basta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. La persistencia no basta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-por-que-hacemos-una-breve-parada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Por qué hacemos una breve parada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-que-contiene-la-copia-del-laboratorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. Qué contiene la copia del laboratorio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-integridad-y-utilidad-no-son-lo-mismo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4. Integridad y utilidad no son lo mismo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-recuperar-sin-confundir-la-copia-con-el-original" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Recuperar sin confundir la copia con el original
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Recuperar sin confundir la copia con el original">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-que-significa-restaurar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Qué significa restaurar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-el-recorrido-del-ayudante" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. El recorrido del ayudante
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-que-debemos-comprobar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. Qué debemos comprobar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-actualizar-con-un-cambio-observable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Actualizar con un cambio observable
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Actualizar con un cambio observable">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-que-estamos-sustituyendo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1. Qué estamos sustituyendo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-probar-lo-nuevo-y-lo-que-ya-funcionaba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2. Probar lo nuevo y lo que ya funcionaba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-conservar-una-forma-de-volver-atras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3. Conservar una forma de volver atrás
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-imagen-aplicacion-y-extension-tienen-versiones-distintas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4. Imagen, aplicación y extensión tienen versiones distintas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-obtener-e-interpretar-un-informe-de-acceso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Obtener e interpretar un informe de acceso
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Obtener e interpretar un informe de acceso">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-que-registra-el-servidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1. Qué registra el servidor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-que-hace-el-informe-del-laboratorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2. Qué hace el informe del laboratorio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-lo-que-podemos-concluir-y-lo-que-falta-investigar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3. Lo que podemos concluir y lo que falta investigar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-trabajar-con-comprobaciones-breves-y-utiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Trabajar con comprobaciones breves y útiles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias-para-consultar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referencias para consultar
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT6. Modificacion de CMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT6. Modificacion de CMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT6/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT6/guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT6/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT6/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-de-una-aplicacion-instalada-a-un-servicio-que-se-mantiene" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. De una aplicación instalada a un servicio que se mantiene
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. De una aplicación instalada a un servicio que se mantiene">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-que-cambia-respecto-a-ut4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. Qué cambia respecto a UT4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-las-nuevas-necesidades-del-departamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Las nuevas necesidades del departamento
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-organizar-usuarios-y-comprobar-sus-permisos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Organizar usuarios y comprobar sus permisos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Organizar usuarios y comprobar sus permisos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-una-cuenta-identifica-un-rol-reune-capacidades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Una cuenta identifica; un rol reúne capacidades
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-elegir-segun-la-tarea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Elegir según la tarea
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-la-prueba-positiva-y-la-negativa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. La prueba positiva y la negativa
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-incorporar-funciones-y-cambiar-la-presentacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Incorporar funciones y cambiar la presentación
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Incorporar funciones y cambiar la presentación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-por-que-necesitamos-distinguir-los-componentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Por qué necesitamos distinguir los componentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-instalar-activar-y-configurar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Instalar, activar y configurar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-el-shortcode-del-aviso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. El shortcode del aviso
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-el-tema-y-su-plantilla-principal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. El tema y su plantilla principal
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-administrar-desde-el-panel-y-desde-la-terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Administrar desde el panel y desde la terminal
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Administrar desde el panel y desde la terminal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-que-es-wp-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Qué es WP-CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-dos-rutas-para-los-mismos-recursos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Dos rutas para los mismos recursos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-donde-se-guarda-una-exportacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Dónde se guarda una exportación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-mover-contenido-csv-y-wxr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Mover contenido: CSV y WXR
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Mover contenido: CSV y WXR">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-exportar-e-importar-con-un-proposito" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Exportar e importar con un propósito
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-csv-datos-organizados-en-filas-y-columnas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. CSV: datos organizados en filas y columnas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-que-alcance-tienen-nuestros-scripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Qué alcance tienen nuestros scripts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-wxr-contenido-de-wordpress-descrito-en-xml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. WXR: contenido de WordPress descrito en XML
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-tres-operaciones-diferentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5. Tres operaciones diferentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-compartir-novedades-mediante-sindicacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Compartir novedades mediante sindicación
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Compartir novedades mediante sindicación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-publicar-un-feed-y-consumirlo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Publicar un feed y consumirlo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-que-direccion-utiliza-cada-participante" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Qué dirección utiliza cada participante
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-conservar-datos-mediante-una-copia-coherente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Conservar datos mediante una copia coherente
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Conservar datos mediante una copia coherente">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-la-persistencia-no-basta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. La persistencia no basta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-por-que-hacemos-una-breve-parada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Por qué hacemos una breve parada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-que-contiene-la-copia-del-laboratorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. Qué contiene la copia del laboratorio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-integridad-y-utilidad-no-son-lo-mismo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4. Integridad y utilidad no son lo mismo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-recuperar-sin-confundir-la-copia-con-el-original" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Recuperar sin confundir la copia con el original
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Recuperar sin confundir la copia con el original">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-que-significa-restaurar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Qué significa restaurar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-el-recorrido-del-ayudante" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. El recorrido del ayudante
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-que-debemos-comprobar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. Qué debemos comprobar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-actualizar-con-un-cambio-observable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Actualizar con un cambio observable
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Actualizar con un cambio observable">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-que-estamos-sustituyendo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1. Qué estamos sustituyendo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-probar-lo-nuevo-y-lo-que-ya-funcionaba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2. Probar lo nuevo y lo que ya funcionaba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-conservar-una-forma-de-volver-atras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3. Conservar una forma de volver atrás
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-imagen-aplicacion-y-extension-tienen-versiones-distintas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4. Imagen, aplicación y extensión tienen versiones distintas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-obtener-e-interpretar-un-informe-de-acceso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Obtener e interpretar un informe de acceso
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Obtener e interpretar un informe de acceso">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-que-registra-el-servidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1. Qué registra el servidor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-que-hace-el-informe-del-laboratorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2. Qué hace el informe del laboratorio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-lo-que-podemos-concluir-y-lo-que-falta-investigar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3. Lo que podemos concluir y lo que falta investigar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-trabajar-con-comprobaciones-breves-y-utiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Trabajar con comprobaciones breves y útiles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias-para-consultar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referencias para consultar
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="ut5-administracion-de-cms-mantener-el-portal-y-conservar-su-informacion">UT5. Administración de CMS: mantener el portal y conservar su información<a class="headerlink" href="#ut5-administracion-de-cms-mantener-el-portal-y-conservar-su-informacion" title="Permanent link">&para;</a></h1>
+<h2 id="1-de-una-aplicacion-instalada-a-un-servicio-que-se-mantiene">1. De una aplicación instalada a un servicio que se mantiene<a class="headerlink" href="#1-de-una-aplicacion-instalada-a-un-servicio-que-se-mantiene" title="Permanent link">&para;</a></h2>
+<h3 id="11-que-cambia-respecto-a-ut4">1.1. Qué cambia respecto a UT4<a class="headerlink" href="#11-que-cambia-respecto-a-ut4" title="Permanent link">&para;</a></h3>
+<p>En UT4 dejamos las aplicaciones preparadas para utilizarse: completamos sus asistentes, publicamos contenido y comprobamos accesos. Una vez que el departamento empieza a trabajar, el portal deja de ser una instalación vacía. Acumula publicaciones, usuarios, configuración y archivos que necesitamos conservar.</p>
+<p><strong>Administrar un CMS</strong> significa organizar su uso y mantener su funcionamiento a lo largo del tiempo. Incluye decidir quién puede publicar, incorporar una función, mover contenido, actualizar componentes, realizar copias e interpretar lo que ocurre cuando llegan peticiones.</p>
+<p>Imagina que la persona que publicaba noticias deja de hacerlo y otra asume esa tarea. Compartir la contraseña administradora resolvería el acceso inmediato, pero también daría a esa persona capacidad para instalar código y cambiar la configuración. Administrar con criterio exige separar la necesidad de publicar de la necesidad de controlar la instalación.</p>
+<p>Lo mismo ocurre con los cambios: si una extensión se actualiza, queremos saber qué mejora y qué debemos probar. Si se pierde contenido, necesitamos distinguir si basta con importarlo o si hay que recuperar toda la aplicación.</p>
+<h3 id="12-las-nuevas-necesidades-del-departamento">1.2. Las nuevas necesidades del departamento<a class="headerlink" href="#12-las-nuevas-necesidades-del-departamento" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Petición</th>
+<th>Trabajo de administración</th>
+<th>Comprobación que aporta valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«Otra persona publicará avisos»</td>
+<td>Crear una cuenta editora</td>
+<td>Publica y no puede instalar extensiones</td>
+</tr>
+<tr>
+<td>«Queremos indicar si el servicio está en mantenimiento»</td>
+<td>Instalar y configurar un plugin</td>
+<td>La página muestra el estado solicitado</td>
+</tr>
+<tr>
+<td>«Tenemos avisos preparados en un archivo»</td>
+<td>Importar y exportar contenido</td>
+<td>Los títulos y textos se conservan sin duplicados</td>
+</tr>
+<tr>
+<td>«Queremos ver las novedades desde la wiki»</td>
+<td>Consumir el feed del portal</td>
+<td>La wiki muestra las publicaciones recientes</td>
+</tr>
+<tr>
+<td>«Antes de actualizar, aseguremos los datos»</td>
+<td>Copiar y restaurar</td>
+<td>La recuperación funciona y es independiente</td>
+</tr>
+<tr>
+<td>«Queremos saber si hay respuestas inesperadas»</td>
+<td>Consultar un informe de accesos</td>
+<td>Interpretamos códigos HTTP dentro de su contexto</td>
+</tr>
+</tbody>
+</table>
+<p>Trabajaremos con un resultado pequeño: una cuenta editora, una página de estado, tres avisos, una integración RSS y una recuperación. El propósito es comprender el proceso, no crear un portal con muchas secciones.</p>
+<p>WordPress seguirá siendo el portal; DokuWiki, la documentación; Forgejo, el lugar donde se conserva el proyecto y su historial. En esta unidad nos centraremos en WordPress y utilizaremos la wiki para mostrar sus novedades. Las aplicaciones siguen teniendo usuarios y almacenamiento propios.</p>
+<h2 id="2-organizar-usuarios-y-comprobar-sus-permisos">2. Organizar usuarios y comprobar sus permisos<a class="headerlink" href="#2-organizar-usuarios-y-comprobar-sus-permisos" title="Permanent link">&para;</a></h2>
+<h3 id="21-una-cuenta-identifica-un-rol-reune-capacidades">2.1. Una cuenta identifica; un rol reúne capacidades<a class="headerlink" href="#21-una-cuenta-identifica-un-rol-reune-capacidades" title="Permanent link">&para;</a></h3>
+<p>Una <strong>cuenta</strong> representa una identidad que puede iniciar sesión. Un <strong>rol</strong> reúne permisos o capacidades para realizar tareas. Dos cuentas pueden tener el mismo rol y conservar identidades diferentes.</p>
+<p>En la instalación habitual de WordPress de nuestro laboratorio encontramos estos perfiles:</p>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Uso principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Administrador</td>
+<td>Gestionar el sitio, sus usuarios, temas y plugins</td>
+</tr>
+<tr>
+<td>Editor</td>
+<td>Publicar y gestionar contenido, incluido el de otros autores</td>
+</tr>
+<tr>
+<td>Autor</td>
+<td>Publicar y gestionar principalmente sus propias entradas</td>
+</tr>
+<tr>
+<td>Colaborador</td>
+<td>Preparar entradas propias para que alguien autorizado las publique</td>
+</tr>
+<tr>
+<td>Suscriptor</td>
+<td>Mantener su perfil, sin capacidades editoriales ordinarias</td>
+</tr>
+</tbody>
+</table>
+<p>Un visitante sin sesión puede leer los contenidos publicados que sean públicos. No necesita una cuenta de suscriptor para hacerlo. Tampoco una cuenta editora de WordPress recibe por ello acceso al repositorio de Forgejo.</p>
+<p>Estos son los roles de partida; una extensión puede modificar capacidades. Por eso comprobar el comportamiento de nuestra instalación es más útil que darlo por supuesto únicamente por el nombre del rol.</p>
+<h3 id="22-elegir-segun-la-tarea">2.2. Elegir según la tarea<a class="headerlink" href="#22-elegir-segun-la-tarea" title="Permanent link">&para;</a></h3>
+<p>El departamento necesita una persona que publique avisos y pueda corregir los de otros autores. El rol Editor encaja con ese trabajo. No necesita instalar extensiones, cambiar el tema ni gestionar todas las cuentas.</p>
+<p>Aplicamos <strong>mínimo privilegio</strong>: conceder los permisos necesarios para la tarea. No significa impedir todo lo posible, sino ajustar el acceso a la responsabilidad. Un administrador tiene capacidad para introducir código mediante plugins; es un alcance distinto al de corregir una noticia.</p>
+<p>En el laboratorio utilizaremos identidades ficticias. En un servicio real, las cuentas individuales también permiten retirar el acceso de una persona sin cambiar una contraseña compartida por todo el equipo.</p>
+<h3 id="23-la-prueba-positiva-y-la-negativa">2.3. La prueba positiva y la negativa<a class="headerlink" href="#23-la-prueba-positiva-y-la-negativa" title="Permanent link">&para;</a></h3>
+<p>Ver «Editor» junto a una cuenta confirma una configuración, pero no demuestra por sí solo el resultado. Debemos iniciar sesión con ella y probar:</p>
+<ul>
+<li><strong>Una operación permitida:</strong> publicar una entrada.</li>
+<li><strong>Una operación denegada:</strong> acceder a la instalación de plugins.</li>
+</ul>
+<p>La segunda prueba no consiste en provocar un fallo de contraseña. El usuario debe estar correctamente identificado y recibir una denegación para una tarea que no le corresponde.</p>
+<p>Podemos conservar la sesión administradora en una ventana normal y utilizar una ventana privada para el editor. Antes de probar, comprobamos qué cuenta está activa. Varias ventanas privadas pueden compartir sesión; no basta con abrir otra para garantizar una identidad distinta.</p>
+<p><strong>Mini ejercicio 1.</strong> Una persona necesita publicar y corregir noticias de otros autores, pero no modificar extensiones. Selecciona un rol y propón una prueba positiva y otra negativa.</p>
+<h2 id="3-incorporar-funciones-y-cambiar-la-presentacion">3. Incorporar funciones y cambiar la presentación<a class="headerlink" href="#3-incorporar-funciones-y-cambiar-la-presentacion" title="Permanent link">&para;</a></h2>
+<h3 id="31-por-que-necesitamos-distinguir-los-componentes">3.1. Por qué necesitamos distinguir los componentes<a class="headerlink" href="#31-por-que-necesitamos-distinguir-los-componentes" title="Permanent link">&para;</a></h3>
+<p>El departamento pide mostrar un aviso como «Servicio en mantenimiento». Podríamos escribir ese texto directamente en una página, pero una función reutilizable permite elegir un estado y obtener siempre su mensaje y estilo correspondientes.</p>
+<p>WordPress permite incorporar esa función mediante un <strong>plugin o extensión</strong>. El <strong>tema</strong> organiza la presentación general del sitio. Dentro de un tema, las <strong>plantillas</strong> determinan cómo se compone la salida para mostrar el contenido. CSS define aspectos visuales como los colores o los márgenes.</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Qué aporta en nuestro caso</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contenido</td>
+<td>Información guardada en el CMS</td>
+<td>Página «Estado del servicio»</td>
+</tr>
+<tr>
+<td>Plugin</td>
+<td>Una función que procesa un estado</td>
+<td>Elegir el mensaje correspondiente a mantenimiento</td>
+</tr>
+<tr>
+<td>Plantilla del tema</td>
+<td>Estructura con la que se presenta el contenido</td>
+<td>Cabecera, artículos y pie</td>
+</tr>
+<tr>
+<td>CSS</td>
+<td>Apariencia de los elementos</td>
+<td>Color y borde del aviso</td>
+</tr>
+</tbody>
+</table>
+<p>Un plugin también puede incluir su propio CSS, como ocurre con el aviso del departamento. Por tanto, no todo el aspecto visual depende exclusivamente del tema.</p>
+<h3 id="32-instalar-activar-y-configurar">3.2. Instalar, activar y configurar<a class="headerlink" href="#32-instalar-activar-y-configurar" title="Permanent link">&para;</a></h3>
+<p>Son tres acciones diferentes:</p>
+<ol>
+<li><strong>Instalar:</strong> incorporar los archivos de la extensión al sitio.</li>
+<li><strong>Activar:</strong> permitir que WordPress cargue la extensión.</li>
+<li><strong>Configurar o utilizar su función:</strong> indicar el comportamiento que necesitamos y comprobarlo.</li>
+</ol>
+<p>Un ZIP descargado todavía no está instalado. Un plugin instalado puede estar inactivo. Y uno activo puede no mostrar nada hasta que lo utilicemos en una página.</p>
+<p>Antes de instalar una extensión debemos conocer su finalidad, procedencia y compatibilidad. Añadir muchas «por si acaso» aumenta los componentes que habrá que mantener. En esta unidad utilizamos ZIP proporcionados, con código pequeño y una finalidad concreta.</p>
+<h3 id="33-el-shortcode-del-aviso">3.3. El shortcode del aviso<a class="headerlink" href="#33-el-shortcode-del-aviso" title="Permanent link">&para;</a></h3>
+<p>El plugin <strong>Aviso del departamento</strong> reconoce esta marca:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>[estado_servicio estado="mantenimiento"]
+</code></pre></div>
+<p>Un <strong>shortcode</strong> es una instrucción breve dentro del contenido que WordPress puede procesar mediante una función registrada. Aquí <code>estado_servicio</code> identifica la función y el atributo <code>estado</code> proporciona el valor que debe interpretar.</p>
+<p>Cuando se muestra la página, el plugin convierte ese valor en un mensaje y devuelve HTML. El visitante ve «Servicio en mantenimiento» con su estilo, no los corchetes. El valor se configura manualmente: <strong>este plugin no consulta el estado real de un servidor ni realiza monitorización automática</strong>.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    actor V as Visitante
+    participant W as WordPress
+    participant P as Plugin del aviso
+    V-&gt;&gt;W: Solicita la página de estado
+    W-&gt;&gt;W: Obtiene el contenido guardado
+    W-&gt;&gt;P: Procesa estado_servicio con mantenimiento
+    P--&gt;&gt;W: Devuelve el mensaje como HTML
+    W--&gt;&gt;V: Envía la página con el aviso</code></pre>
+<p>Para introducir la marca en el editor de WordPress utilizaremos un bloque <strong>Shortcode</strong> o <strong>Código corto</strong>. Un bloque <strong>Código</strong> sirve para mostrar código como texto y no es el que necesitamos aquí. Si aparecen los corchetes literalmente, revisaremos el bloque y la activación del plugin.</p>
+<h3 id="34-el-tema-y-su-plantilla-principal">3.4. El tema y su plantilla principal<a class="headerlink" href="#34-el-tema-y-su-plantilla-principal" title="Permanent link">&para;</a></h3>
+<p>El tema <strong>Departamento</strong> se proporciona para observar la presentación sin aprender un constructor visual. Su archivo <code>index.php</code> actúa como plantilla general: muestra cabecera, contenido y pie. Utiliza funciones de WordPress para obtener los textos guardados; no contiene una copia escrita a mano de cada noticia.</p>
+<p>Cambiar de tema puede modificar la portada, la navegación y la disposición de los elementos. Las entradas y páginas siguen almacenadas en la base de datos. Por eso una portada diferente no demuestra que se haya perdido contenido: debemos mirar el listado del panel y abrir la URL de una publicación conocida.</p>
+<p>En la práctica activaremos temporalmente otro tema instalado y después volveremos a Departamento. No editaremos PHP ni CSS todavía. La modificación del código pertenece a UT6.</p>
+<p><strong>Mini ejercicio 2.</strong> Al activar otro tema cambia la portada, pero las noticias siguen en el panel. ¿Qué componente ha cambiado? ¿Qué tendría que comprobarse antes de concluir que el contenido se ha perdido?</p>
+<h2 id="4-administrar-desde-el-panel-y-desde-la-terminal">4. Administrar desde el panel y desde la terminal<a class="headerlink" href="#4-administrar-desde-el-panel-y-desde-la-terminal" title="Permanent link">&para;</a></h2>
+<h3 id="41-que-es-wp-cli">4.1. Qué es WP-CLI<a class="headerlink" href="#41-que-es-wp-cli" title="Permanent link">&para;</a></h3>
+<p>El panel web permite realizar tareas mediante formularios y botones. <strong>WP-CLI</strong> ofrece comandos para administrar WordPress desde una terminal. Por ejemplo, puede listar entradas, exportar contenido o instalar una extensión.</p>
+<p>En el laboratorio no necesitas instalar WP-CLI en tu equipo: el servicio <code>cli</code> de Compose contiene la herramienta. El ayudante <code>lab.py</code> crea un contenedor temporal para ejecutar cada orden y lo elimina al terminar. Ese contenedor utiliza los archivos y la base de datos del portal original; <strong>no es otra instalación de WordPress</strong>.</p>
+<p>Esta orden pide el listado de entradas publicadas:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python3<span class="w"> </span>lab.py<span class="w"> </span>wp<span class="w"> </span>post<span class="w"> </span>list<span class="w"> </span>--post_type<span class="o">=</span>post<span class="w"> </span>--post_status<span class="o">=</span>publish<span class="w"> </span>--fields<span class="o">=</span>ID,post_title,post_name
+</code></pre></div>
+<p>El comienzo <code>python3 lab.py wp</code> solicita al ayudante ejecutar WP-CLI. El resto indica la tarea y sus filtros. <code>post_type=post</code> selecciona entradas, no páginas; <code>post_status=publish</code>, las publicadas; <code>fields</code> elige las columnas que veremos.</p>
+<p>No se espera que memorices todos los parámetros. Sí debes identificar sobre qué datos actúa cada orden y comprobar su salida. Los comandos no utilizan la sesión del navegador: no sirven para demostrar los permisos de la cuenta editora.</p>
+<h3 id="42-dos-rutas-para-los-mismos-recursos">4.2. Dos rutas para los mismos recursos<a class="headerlink" href="#42-dos-rutas-para-los-mismos-recursos" title="Permanent link">&para;</a></h3>
+<p>En UT4 dejamos preparadas las carpetas <code>datos</code> y <code>scripts</code>. Ahora las usaremos. Compose presenta la carpeta del laboratorio dentro de <code>cli</code> mediante el montaje <code>./:/lab:ro</code>.</p>
+<table>
+<thead>
+<tr>
+<th>En tu equipo, dentro de <code>departamento-web</code></th>
+<th>Dentro del contenedor <code>cli</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>datos/avisos.csv</code></td>
+<td><code>/lab/datos/avisos.csv</code></td>
+</tr>
+<tr>
+<td><code>scripts/importar-csv.php</code></td>
+<td><code>/lab/scripts/importar-csv.php</code></td>
+</tr>
+<tr>
+<td><code>salidas/avisos.xml</code></td>
+<td><code>/lab/salidas/avisos.xml</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>ro</code> significa solo lectura desde ese montaje. Protege los recursos del equipo frente a escrituras realizadas por el contenedor a través de <code>/lab</code>. El contenedor sí puede modificar el CMS mediante sus otros accesos: el volumen de WordPress y MariaDB.</p>
+<p>Cuando ejecutamos <code>wp eval-file /lab/scripts/importar-csv.php</code>, WP-CLI carga WordPress y ejecuta el script PHP indicado. Así, el script puede usar funciones del CMS para crear publicaciones. No se trata de abrir ese PHP en el navegador.</p>
+<h3 id="43-donde-se-guarda-una-exportacion">4.3. Dónde se guarda una exportación<a class="headerlink" href="#43-donde-se-guarda-una-exportacion" title="Permanent link">&para;</a></h3>
+<p>La redirección <code>&gt;</code> la interpreta la terminal de tu equipo. En una orden como esta:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python3<span class="w"> </span>lab.py<span class="w"> </span>wp<span class="w"> </span>eval-file<span class="w"> </span>/lab/scripts/exportar-csv.php<span class="w"> </span>&gt;<span class="w"> </span>salidas/avisos.csv
+</code></pre></div>
+<p>el script escribe el CSV en la salida estándar y tu terminal guarda esa salida en <code>salidas/avisos.csv</code>. Esto explica por qué podemos guardar el archivo aunque <code>/lab</code> sea de solo lectura dentro del contenedor.</p>
+<p>La carpeta <code>salidas</code> debe existir y la terminal debe estar en <code>departamento-web</code>. Además, <code>&gt;</code> sustituye el contenido de un archivo con el mismo nombre: debemos comprobar el resultado antes de darlo por válido o de borrar los datos que queremos recuperar.</p>
+<h2 id="5-mover-contenido-csv-y-wxr">5. Mover contenido: CSV y WXR<a class="headerlink" href="#5-mover-contenido-csv-y-wxr" title="Permanent link">&para;</a></h2>
+<h3 id="51-exportar-e-importar-con-un-proposito">5.1. Exportar e importar con un propósito<a class="headerlink" href="#51-exportar-e-importar-con-un-proposito" title="Permanent link">&para;</a></h3>
+<p><strong>Exportar</strong> consiste en sacar determinados datos de una aplicación en un formato que podamos guardar o utilizar en otra. <strong>Importar</strong> consiste en interpretar ese archivo e incorporar los datos al destino.</p>
+<p>El formato y la herramienta determinan qué se conserva. Un archivo que contiene títulos y textos no conserva automáticamente usuarios, contraseñas, extensiones y configuración. Antes de elegirlo debemos preguntarnos qué queremos trasladar.</p>
+<p>En nuestra práctica exportaremos e importaremos en el mismo sitio para comprobar el recorrido de ida y vuelta. Retiraremos únicamente los tres avisos ficticios preparados para esa prueba, después de comprobar la exportación. No borraremos el portal ni el resto de sus publicaciones.</p>
+<h3 id="52-csv-datos-organizados-en-filas-y-columnas">5.2. CSV: datos organizados en filas y columnas<a class="headerlink" href="#52-csv-datos-organizados-en-filas-y-columnas" title="Permanent link">&para;</a></h3>
+<p><strong>CSV</strong> significa <em>Comma-Separated Values</em>: valores separados por comas. Es texto tabular. Una fila representa un registro y la cabecera identifica sus campos. Otras herramientas pueden utilizar separadores distintos, por lo que debemos acordar el formato con el importador.</p>
+<p>Nuestro archivo empieza así:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>slug,titulo,contenido
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>bienvenida,Bienvenida al departamento,Este portal reúne los avisos del equipo de sistemas.
+</code></pre></div>
+<p>El importador suministrado espera exactamente esos tres nombres, en ese orden, separados por comas. Si una hoja de cálculo cambia el separador a punto y coma o modifica la cabecera, puede dejar de reconocerlo. Para inspeccionarlo utilizaremos un editor de texto y conservaremos la codificación UTF-8.</p>
+<p>El <strong>slug</strong> es un identificador legible, como <code>mantenimiento</code>. No es el título completo ni el ID numérico que asigna WordPress. El script busca una entrada con ese slug: si existe, la actualiza; si no existe, la crea.</p>
+<p>Por eso repetir la importación de nuestros tres avisos no debe crear otros tres. <strong>La prevención de duplicados la realiza el script; no es una propiedad automática del formato CSV.</strong></p>
+<p>El script utiliza funciones de WordPress para guardar el contenido. No construye instrucciones SQL contra las tablas de MariaDB. Esto permite trabajar con las reglas de la aplicación sin depender directamente del nombre de cada tabla.</p>
+<h3 id="53-que-alcance-tienen-nuestros-scripts">5.3. Qué alcance tienen nuestros scripts<a class="headerlink" href="#53-que-alcance-tienen-nuestros-scripts" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Comportamiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>importar-csv.php</code></td>
+<td>Lee <code>datos/avisos.csv</code> y crea o actualiza entradas por slug</td>
+</tr>
+<tr>
+<td><code>exportar-csv.php</code></td>
+<td>Exporta las entradas publicadas con las columnas acordadas</td>
+</tr>
+<tr>
+<td><code>limpiar-avisos.php</code></td>
+<td>Borra definitivamente solo las entradas con slugs <code>bienvenida</code>, <code>mantenimiento</code> y <code>contacto</code></td>
+</tr>
+</tbody>
+</table>
+<p>Si quedan otras entradas publicadas, como una de bienvenida de la instalación, también pueden aparecer en la exportación. Nuestra comprobación se centra en que los tres avisos estén y no se dupliquen. No necesitamos eliminar contenido ajeno para obtener un total de tres entradas en todo el sitio.</p>
+<p>La limpieza es deliberadamente limitada, pero es un borrado real: no envía esos avisos a la papelera. Se realiza solo después de disponer de una exportación comprobada. El mensaje de que un script ha terminado no sustituye a revisar el listado y el contenido resultantes.</p>
+<h3 id="54-wxr-contenido-de-wordpress-descrito-en-xml">5.4. WXR: contenido de WordPress descrito en XML<a class="headerlink" href="#54-wxr-contenido-de-wordpress-descrito-en-xml" title="Permanent link">&para;</a></h3>
+<p><strong>WXR</strong> significa <em>WordPress eXtended RSS</em>. Es el formato XML de exportación de contenido de WordPress. XML representa datos mediante etiquetas y estructuras anidadas; permite describir más información y relaciones que nuestras tres columnas CSV.</p>
+<p>Un WXR puede recoger publicaciones y datos asociados, como categorías, comentarios o referencias a adjuntos, según el alcance elegido. En la práctica exportamos entradas publicadas. Una etiqueta de título dentro del XML describe contenido; no significa que el archivo sea una página web que debamos publicar.</p>
+<p>El archivo <strong>no incorpora los archivos binarios de las imágenes ni constituye una copia de la configuración completa del sitio</strong>. Una referencia a una imagen no es la imagen misma. Tampoco contiene el código instalado de los plugins y temas.</p>
+<p>WP-CLI utiliza WordPress Importer para importar el WXR. Con <code>--authors=skip</code> evitamos crear cuentas de autores a partir de esa importación. Los identificadores internos de las entradas recuperadas pueden cambiar: debemos comparar títulos, texto y presencia del contenido, no exigir que cada ID sea idéntico.</p>
+<h3 id="55-tres-operaciones-diferentes">5.5. Tres operaciones diferentes<a class="headerlink" href="#55-tres-operaciones-diferentes" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Finalidad</th>
+<th>Ejemplo del laboratorio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exportación e importación</td>
+<td>Trasladar contenido seleccionado</td>
+<td>Recuperar avisos desde CSV o WXR</td>
+</tr>
+<tr>
+<td>Sindicación</td>
+<td>Mostrar novedades que publica otro servicio</td>
+<td>Ver avisos del portal desde la wiki</td>
+</tr>
+<tr>
+<td>Copia y restauración</td>
+<td>Recuperar el estado de la aplicación dentro del alcance previsto</td>
+<td>Recuperar datos y archivos de WordPress</td>
+</tr>
+</tbody>
+</table>
+<p>Un CSV correcto debe tener su cabecera y datos; un WXR debe ser XML válido. Un archivo vacío o con mensajes de error no es una exportación útil aunque termine en <code>.csv</code> o <code>.xml</code>.</p>
+<p><strong>Mini ejercicio 3.</strong> Te entregan solo un WXR y afirman que puedes recuperar íntegramente un servidor averiado. Nombra dos elementos que debes comprobar que se conservan por otra vía.</p>
+<h2 id="6-compartir-novedades-mediante-sindicacion">6. Compartir novedades mediante sindicación<a class="headerlink" href="#6-compartir-novedades-mediante-sindicacion" title="Permanent link">&para;</a></h2>
+<h3 id="61-publicar-un-feed-y-consumirlo">6.1. Publicar un feed y consumirlo<a class="headerlink" href="#61-publicar-un-feed-y-consumirlo" title="Permanent link">&para;</a></h3>
+<p>La <strong>sindicación</strong> permite que una aplicación publique novedades en un formato que otras puedan consultar. Un <strong>feed RSS</strong> es un documento estructurado con elementos como títulos, enlaces y fechas de publicaciones.</p>
+<p>En el departamento interesa que quien consulta los procedimientos en la wiki pueda ver los avisos recientes del portal. En lugar de escribir los mismos títulos en las dos aplicaciones, DokuWiki consulta el feed de WordPress y los muestra.</p>
+<p>WordPress actúa como <strong>productor</strong> del feed; DokuWiki, como <strong>consumidor</strong>. Eso no crea una sincronización completa entre aplicaciones: no copia todos los usuarios, permisos, archivos y opciones. La wiki sigue siendo una aplicación independiente.</p>
+<h3 id="62-que-direccion-utiliza-cada-participante">6.2. Qué dirección utiliza cada participante<a class="headerlink" href="#62-que-direccion-utiliza-cada-participante" title="Permanent link">&para;</a></h3>
+<p>Desde el navegador del equipo abrimos:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>http://localhost:8080/?feed=rss2
+</code></pre></div>
+<p>Sin embargo, la consulta del feed integrado la realiza el servidor de DokuWiki. Dentro de su contenedor, <code>localhost</code> señala a la propia wiki. Para llegar a WordPress utiliza el nombre del servicio en la red de Compose:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>http://wordpress/?feed=rss2
+</code></pre></div>
+<pre class="mermaid"><code>sequenceDiagram
+    actor N as Navegador del equipo
+    participant K as DokuWiki
+    participant W as WordPress
+    N-&gt;&gt;K: Solicita la portada por localhost:8081
+    K-&gt;&gt;W: Consulta el feed por el nombre wordpress
+    W--&gt;&gt;K: Devuelve las novedades RSS
+    K--&gt;&gt;N: Muestra la página con los títulos
+    N-&gt;&gt;W: Sigue un enlace por localhost:8080</code></pre>
+<p>En el editor de DokuWiki escribiremos:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>{{rss&gt;http://wordpress/?feed=rss2 3}}
+</code></pre></div>
+<p>El número <code>3</code> limita los elementos mostrados; no filtra por los tres slugs de la práctica. Si existen otras entradas más recientes, pueden ocupar alguno de esos lugares. Los enlaces a las noticias utilizan la URL del portal configurada para el navegador.</p>
+<p>La wiki puede conservar en caché el resultado durante un tiempo. No ver una modificación inmediatamente no demuestra que se haya roto la conexión. Conviene distinguir un retraso de actualización de un error al alcanzar el servicio.</p>
+<h2 id="7-conservar-datos-mediante-una-copia-coherente">7. Conservar datos mediante una copia coherente<a class="headerlink" href="#7-conservar-datos-mediante-una-copia-coherente" title="Permanent link">&para;</a></h2>
+<h3 id="71-la-persistencia-no-basta">7.1. La persistencia no basta<a class="headerlink" href="#71-la-persistencia-no-basta" title="Permanent link">&para;</a></h3>
+<p>Los volúmenes mantienen información entre paradas del contenedor. Pero si borramos un dato por error o se daña el almacenamiento, el volumen conserva ese problema. Una <strong>copia de seguridad</strong> guarda información que podemos utilizar para recuperar un estado anterior.</p>
+<p>WordPress distribuye su información entre dos componentes:</p>
+<table>
+<thead>
+<tr>
+<th>Lugar</th>
+<th>Qué encontramos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base de datos</td>
+<td>Entradas, páginas, usuarios, opciones y relaciones entre datos</td>
+</tr>
+<tr>
+<td>Archivos</td>
+<td>Programa, temas, plugins, configuración en archivos y contenidos subidos</td>
+</tr>
+</tbody>
+</table>
+<p>Por ejemplo, la base de datos puede conservar el texto de una noticia y la referencia a su imagen. El archivo de esa imagen estará entre los contenidos subidos. Recuperar solo SQL puede hacer que vuelva el texto, pero que la imagen falte.</p>
+<p>En nuestro laboratorio <code>db_data</code> conserva MariaDB y <code>wp_data</code> los archivos de WordPress. Una copia de esos datos no incluye por ello los volúmenes de DokuWiki y Forgejo. Siempre hay que indicar el <strong>alcance</strong> de una copia.</p>
+<h3 id="72-por-que-hacemos-una-breve-parada">7.2. Por qué hacemos una breve parada<a class="headerlink" href="#72-por-que-hacemos-una-breve-parada" title="Permanent link">&para;</a></h3>
+<p>Una copia debe reunir datos compatibles entre sí. Si alguien publica mientras copiamos, podríamos obtener la base de datos de un momento y los archivos de otro: por ejemplo, una referencia a una imagen que aún no se había incluido en el archivo comprimido.</p>
+<p>En un laboratorio pequeño podemos aceptar una breve interrupción. El ayudante realiza este recorrido:</p>
+<ol>
+<li>Detiene el servicio web de WordPress para evitar la edición ordinaria.</li>
+<li>Exporta la base de datos mientras MariaDB sigue funcionando.</li>
+<li>Comprime el árbol de archivos de WordPress.</li>
+<li>Vuelve a iniciar WordPress y, si la copia termina correctamente, registra los metadatos.</li>
+</ol>
+<p>Durante el proceso tampoco debemos ejecutar otros comandos que modifiquen el CMS. La parada del servicio web no impediría por sí sola una escritura hecha desde otra herramienta administrativa.</p>
+<p>No copiamos sin más los archivos internos de MariaDB mientras el servidor escribe: el ayudante le solicita una exportación SQL. Así obtenemos instrucciones con las que reconstruir la base de datos.</p>
+<h3 id="73-que-contiene-la-copia-del-laboratorio">7.3. Qué contiene la copia del laboratorio<a class="headerlink" href="#73-que-contiene-la-copia-del-laboratorio" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wordpress.sql</code></td>
+<td>Exportación de la base de datos</td>
+</tr>
+<tr>
+<td><code>wordpress.tar.gz</code></td>
+<td>Archivo comprimido con los archivos de WordPress</td>
+</tr>
+<tr>
+<td><code>copia.json</code></td>
+<td>Fecha, proyecto, alcance y sumas de comprobación</td>
+</tr>
+</tbody>
+</table>
+<p>El ayudante deja cada copia en una carpeta de <code>copias</code> y guarda la ruta de la última en <code>salidas/ultima-copia.txt</code>. Para recuperar también necesitamos conservar por separado la configuración del laboratorio, <code>.env</code> y las referencias de las imágenes utilizadas.</p>
+<p>Los archivos de copia pueden contener datos de cuentas y configuración. No se adjuntan a la entrega ni se suben al repositorio. Para la evidencia bastan los metadatos y las pruebas solicitadas.</p>
+<p>En esta actividad guardamos la copia localmente para aprender el procedimiento. Eso no la protege frente a perder todo el equipo. En un servicio real se necesitaría otra ubicación y una política de conservación; aquí no añadiremos esa infraestructura.</p>
+<h3 id="74-integridad-y-utilidad-no-son-lo-mismo">7.4. Integridad y utilidad no son lo mismo<a class="headerlink" href="#74-integridad-y-utilidad-no-son-lo-mismo" title="Permanent link">&para;</a></h3>
+<p>Una suma <strong>SHA-256</strong> es una huella calculada a partir de los bytes de un archivo. Si el archivo cambia, su huella normalmente cambia. El ayudante registra las huellas del SQL y del comprimido y las compara antes de restaurar.</p>
+<p>Esto ayuda a detectar una alteración respecto a la copia registrada. No demuestra que estuvieran todos los datos necesarios ni que la aplicación pueda arrancar. Tampoco equivale a una firma que proteja frente a alguien que modifique los archivos y sus huellas.</p>
+<p>La prueba decisiva consiste en <strong>restaurar y utilizar la aplicación recuperada</strong>.</p>
+<h2 id="8-recuperar-sin-confundir-la-copia-con-el-original">8. Recuperar sin confundir la copia con el original<a class="headerlink" href="#8-recuperar-sin-confundir-la-copia-con-el-original" title="Permanent link">&para;</a></h2>
+<h3 id="81-que-significa-restaurar">8.1. Qué significa restaurar<a class="headerlink" href="#81-que-significa-restaurar" title="Permanent link">&para;</a></h3>
+<p>Restaurar es utilizar una copia para reconstruir los datos y archivos en un destino. En lugar de borrar el portal para simular una avería, crearemos un entorno distinto. Nos permite comparar ambos resultados sin destruir el trabajo anterior.</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Portal original</th>
+<th>Recuperación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proyecto Compose</td>
+<td><code>iaw_departamento</code></td>
+<td><code>iaw_recuperacion</code></td>
+</tr>
+<tr>
+<td>Dirección del navegador</td>
+<td><code>http://localhost:8080</code></td>
+<td><code>http://localhost:8082</code></td>
+</tr>
+<tr>
+<td>Datos</td>
+<td>Volúmenes del original</td>
+<td>Volúmenes separados</td>
+</tr>
+<tr>
+<td>Punto de partida</td>
+<td>Estado actual del portal</td>
+<td>Estado guardado en la copia elegida</td>
+</tr>
+</tbody>
+</table>
+<p>El nombre de proyecto permite que Compose cree recursos separados en esta configuración. El puerto distinto permite acceder a los dos servicios desde el mismo equipo. <strong>Cambiar solo el puerto manteniendo el mismo almacenamiento no crearía una recuperación independiente.</strong></p>
+<h3 id="82-el-recorrido-del-ayudante">8.2. El recorrido del ayudante<a class="headerlink" href="#82-el-recorrido-del-ayudante" title="Permanent link">&para;</a></h3>
+<p><code>lab.py restaurar</code> utiliza por defecto la última copia registrada. Comprueba sus huellas y se niega a sobrescribir una recuperación existente. Después prepara MariaDB en el nuevo proyecto, importa el SQL, recupera los archivos y ajusta las direcciones del sitio a 8082.</p>
+<p>Este último paso importa porque WordPress también guarda su URL. Si el sitio recuperado conserva una dirección incorrecta, puede redirigirnos al original. Ver nuestra noticia después de esa redirección no demostraría que la restauración funciona.</p>
+<pre class="mermaid"><code>flowchart TD
+    O["Original: base de datos y archivos"] --&gt; C["Copia SQL y archivos comprimidos"]
+    C --&gt; I["Comprobar integridad"]
+    I --&gt; R["Restaurar en volúmenes separados"]
+    R --&gt; U["Ajustar URL a localhost:8082"]
+    U --&gt; P["Probar contenido, plugin e inicio de sesión"]
+    P --&gt; A["Cambiar un título solo en la recuperación"]
+    A --&gt; V["Verificar que el original no cambia"]</code></pre>
+<h3 id="83-que-debemos-comprobar">8.3. Qué debemos comprobar<a class="headerlink" href="#83-que-debemos-comprobar" title="Permanent link">&para;</a></h3>
+<p>No basta con ver una portada. Abriremos una entrada conocida, comprobaremos el aviso del plugin y su estilo e iniciaremos sesión con la cuenta editora recuperada. Utilizaremos la contraseña que tenía cuando se creó la copia.</p>
+<p>Después cambiaremos un título <strong>solo en 8082</strong> y comprobaremos que en 8080 sigue igual. Esto prueba el aislamiento del almacenamiento. Hay que vigilar la barra de direcciones: los dos sitios pueden tener el mismo aspecto y mostrar el mismo contenido inicial.</p>
+<p>La recuperación representa el momento de la copia. Si después actualizamos el original, es normal que la recuperación conserve la versión anterior hasta que hagamos otra copia y otro proceso de recuperación.</p>
+<p><strong>Mini ejercicio 4.</strong> La copia contiene SQL, pero falta <code>wp-content/uploads</code>. ¿Qué puede fallar? ¿Qué prueba demostraría mejor la recuperación que mirar el tamaño del SQL?</p>
+<h2 id="9-actualizar-con-un-cambio-observable">9. Actualizar con un cambio observable<a class="headerlink" href="#9-actualizar-con-un-cambio-observable" title="Permanent link">&para;</a></h2>
+<h3 id="91-que-estamos-sustituyendo">9.1. Qué estamos sustituyendo<a class="headerlink" href="#91-que-estamos-sustituyendo" title="Permanent link">&para;</a></h3>
+<p>Actualizar una extensión significa instalar una versión distinta de su código. Puede corregir fallos, incorporar funciones o cambiar datos que utiliza. Antes necesitamos conocer el motivo, conservar una forma de recuperación y decidir las pruebas.</p>
+<p>Usaremos dos versiones del plugin didáctico. La versión 1.0.0 reconoce los estados <code>operativo</code> y <code>mantenimiento</code>. Su defecto es que un valor desconocido también devuelve «Servicio operativo», como si hubiéramos indicado un estado válido.</p>
+<p>La versión 1.1.0 corrige ese caso y muestra «Estado no reconocido». Los ZIP se proporcionan para comparar un cambio real sin depender de que aparezca una actualización externa durante la clase.</p>
+<table>
+<thead>
+<tr>
+<th>Valor de <code>estado</code></th>
+<th>Versión 1.0.0</th>
+<th>Versión 1.1.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>operativo</code></td>
+<td>Servicio operativo</td>
+<td>Servicio operativo</td>
+</tr>
+<tr>
+<td><code>mantenimiento</code></td>
+<td>Servicio en mantenimiento</td>
+<td>Servicio en mantenimiento</td>
+</tr>
+<tr>
+<td><code>otro</code></td>
+<td>Servicio operativo: respuesta incorrecta</td>
+<td>Estado no reconocido</td>
+</tr>
+</tbody>
+</table>
+<h3 id="92-probar-lo-nuevo-y-lo-que-ya-funcionaba">9.2. Probar lo nuevo y lo que ya funcionaba<a class="headerlink" href="#92-probar-lo-nuevo-y-lo-que-ya-funcionaba" title="Permanent link">&para;</a></h3>
+<p>Primero comprobaremos el defecto con 1.0.0. Después instalaremos 1.1.0 y repetiremos el mismo caso. Es una comparación controlada: misma página y mismo valor, distinta versión del plugin.</p>
+<p>También comprobaremos que <code>mantenimiento</code> sigue funcionando. Una <strong>prueba de regresión</strong> revisa una función que ya era correcta para detectar si el cambio la ha estropeado. La prueba del defecto y la de regresión responden a preguntas diferentes y ambas son necesarias.</p>
+<p>Ver 1.1.0 en la lista de plugins confirma la versión declarada. No sustituye a comprobar la página desde el navegador.</p>
+<h3 id="93-conservar-una-forma-de-volver-atras">9.3. Conservar una forma de volver atrás<a class="headerlink" href="#93-conservar-una-forma-de-volver-atras" title="Permanent link">&para;</a></h3>
+<p>El plugin de este laboratorio no crea tablas ni migra datos entre versiones. En este caso, reinstalar el ZIP 1.0.0 permitiría recuperar el comportamiento anterior del código, incluido su defecto. También conservamos la copia previa del portal.</p>
+<p>No debemos generalizar este procedimiento a cualquier aplicación. Si una actualización transforma la base de datos, sustituir solo los archivos puede dejar código y datos incompatibles. La recuperación debe corresponder al alcance del cambio.</p>
+<p>Una restauración de una copia antigua tampoco conserva automáticamente las publicaciones hechas después de ella. Esa es otra razón para conocer cuándo se creó la copia y controlar el momento de mantenimiento.</p>
+<h3 id="94-imagen-aplicacion-y-extension-tienen-versiones-distintas">9.4. Imagen, aplicación y extensión tienen versiones distintas<a class="headerlink" href="#94-imagen-aplicacion-y-extension-tienen-versiones-distintas" title="Permanent link">&para;</a></h3>
+<p>La imagen Docker aporta el software inicial del contenedor. WordPress y sus plugins tienen sus propias versiones y parte de sus archivos se conserva en un volumen. Cambiar una etiqueta de imagen no equivale por sí solo a comprobar qué versión de cada componente está instalada.</p>
+<p>En la práctica registraremos las versiones efectivas. El script proporcionado <code>fijar-version.php</code>, pese a su nombre, <strong>solo muestra las versiones de WordPress y PHP</strong>; no fija, actualiza ni bloquea nada. La versión del plugin se consulta en su ficha del panel.</p>
+<p>El archivo opcional <code>images.lock.env</code> identifica las imágenes elegidas para el laboratorio. No tendrás que generarlo ni cambiar imágenes durante estas actividades.</p>
+<p><strong>Mini ejercicio 5.</strong> El plugin muestra 1.1.0 en el panel, pero nadie ha probado un valor desconocido. ¿Qué parte de la actualización falta validar? Escribe entrada y salida esperada.</p>
+<h2 id="10-obtener-e-interpretar-un-informe-de-acceso">10. Obtener e interpretar un informe de acceso<a class="headerlink" href="#10-obtener-e-interpretar-un-informe-de-acceso" title="Permanent link">&para;</a></h2>
+<h3 id="101-que-registra-el-servidor">10.1. Qué registra el servidor<a class="headerlink" href="#101-que-registra-el-servidor" title="Permanent link">&para;</a></h3>
+<p>Un <strong>log de acceso</strong> registra peticiones que recibe el servidor web. Puede contener fecha, recurso solicitado, método HTTP, código de respuesta y otros datos. No es lo mismo que un registro de errores de la aplicación, aunque ambos pueden ayudar a investigar una incidencia.</p>
+<p>Los códigos HTTP describen el resultado de cada petición. En esta unidad nos interesan especialmente:</p>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Interpretación básica</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>Respuesta correcta</td>
+<td>Solicitar una página que existe</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Recurso no encontrado</td>
+<td>Solicitar el archivo inexistente de nuestra prueba</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Error del servidor</td>
+<td>Un fallo al procesar una petición que habría que investigar</td>
+</tr>
+</tbody>
+</table>
+<p>No todos los códigos distintos de 200 significan una avería. Por ejemplo, una redirección puede formar parte del funcionamiento normal. Hay que conocer la petición y su contexto.</p>
+<h3 id="102-que-hace-el-informe-del-laboratorio">10.2. Qué hace el informe del laboratorio<a class="headerlink" href="#102-que-hace-el-informe-del-laboratorio" title="Permanent link">&para;</a></h3>
+<p><code>lab.py informe</code> lee los logs conservados del contenedor WordPress original, reconoce líneas de acceso y cuenta sus códigos. Guarda una tabla en <code>salidas/accesos.md</code>.</p>
+<p>Un ejemplo <strong>ilustrativo</strong>, no un resultado obligatorio, sería:</p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th style="text-align: right;">Peticiones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td>404</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+<p>Eso significa que se han contado esas respuestas en los registros analizados. No significa que hayan entrado 35 personas: una visita puede pedir HTML, CSS e imágenes; una persona puede recargar varias veces y un programa también puede hacer peticiones.</p>
+<p>El periodo corresponde a los <strong>logs conservados del contenedor actual</strong>. No es necesariamente «hoy», «desde que instalamos el portal» ni todo el historial del servicio. Si se recrea el contenedor o se limita la conservación de logs, cambia la información disponible.</p>
+<h3 id="103-lo-que-podemos-concluir-y-lo-que-falta-investigar">10.3. Lo que podemos concluir y lo que falta investigar<a class="headerlink" href="#103-lo-que-podemos-concluir-y-lo-que-falta-investigar" title="Permanent link">&para;</a></h3>
+<p>En la práctica generaremos un acceso correcto y otro a una ruta inexistente. Después veremos si aparecen los códigos esperados en el agregado. El informe no muestra qué línea exacta corresponde a cada acción ni permite atribuir todos los 404 a una causa.</p>
+<p>Para investigar un problema real revisaríamos las rutas y los momentos de las peticiones en los registros. Un 404 puede deberse a un enlace incorrecto, a un recurso retirado o a la prueba que acabamos de realizar. Su presencia aislada no demuestra un ataque.</p>
+<p>No necesitamos direcciones personales ni historiales individuales para este ejercicio. La tarea es interpretar la información disponible y reconocer sus límites.</p>
+<p><strong>Mini ejercicio 6.</strong> Hay 30 respuestas 200 y 5 respuestas 404. ¿Puedes concluir que han visitado la web 35 personas? ¿Qué investigarías antes de atribuir los 404 a un fallo?</p>
+<h2 id="11-trabajar-con-comprobaciones-breves-y-utiles">11. Trabajar con comprobaciones breves y útiles<a class="headerlink" href="#11-trabajar-con-comprobaciones-breves-y-utiles" title="Permanent link">&para;</a></h2>
+<p>Cada tarea termina con una evidencia concreta. «Se ejecutó el comando» describe una acción; «los tres títulos reaparecen sin duplicados» describe un resultado. «La copia pesa varios megabytes» no demuestra lo mismo que «he iniciado sesión y editado una entrada en una recuperación independiente».</p>
+<p>En las prácticas registraremos esas observaciones en una única plantilla, junto con dos explicaciones breves y un máximo de cuatro capturas. No hace falta una captura por cada clic ni entregar por separado las reflexiones o los mini ejercicios.</p>
+<p>El procedimiento que estamos aprendiendo puede aplicarse a otros CMS: identificar el componente, preparar el cambio, conservar lo necesario, actuar y comprobar. Las herramientas concretas pueden variar, pero estas preguntas siguen siendo útiles para administrar un servicio.</p>
+<h2 id="referencias-para-consultar">Referencias para consultar<a class="headerlink" href="#referencias-para-consultar" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://wordpress.org/documentation/article/roles-and-capabilities/">WordPress: roles y capacidades</a>.</li>
+<li><a href="https://developer.wordpress.org/cli/commands/export/">WP-CLI: exportación WXR</a> e <a href="https://developer.wordpress.org/cli/commands/import/">importación WXR</a>.</li>
+<li><a href="https://www.dokuwiki.org/wiki:syntax#rssatom_feed_aggregation">DokuWiki: sintaxis de agregación RSS</a>.</li>
+</ul>
+<p>El funcionamiento de los ayudantes, los scripts CSV, el tema y el plugin se explica a partir de los recursos proporcionados con el laboratorio. Estas referencias son de consulta; no añaden lecturas obligatorias a las ocho horas de la unidad.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.sections", "navigation.expand", "navigation.top", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

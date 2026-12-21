@@ -1,0 +1,2566 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Apuntes y practicas del modulo Implantacion de Aplicaciones Web">
+      
+      
+      
+        <link rel="canonical" href="https://TU_USUARIO.github.io/iaw-alumnos/UT5/">
+      
+      
+        <link rel="prev" href="../UT4/practica-2/">
+      
+      
+        <link rel="next" href="apuntes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Vision general - IAW - ASIR</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ut5-administracion-de-cms" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="IAW - ASIR" class="md-header__button md-logo" aria-label="IAW - ASIR" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IAW - ASIR
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Vision general
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/TU_USUARIO/iaw-alumnos" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TU_USUARIO/iaw-alumnos
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="IAW - ASIR" class="md-nav__button md-logo" aria-label="IAW - ASIR" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    IAW - ASIR
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/TU_USUARIO/iaw-alumnos" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TU_USUARIO/iaw-alumnos
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../git-github-entregas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git y GitHub para entregas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entregas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entregas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../planificacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planificacion del curso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT1. Entorno de implantacion web
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT1. Entorno de implantacion web
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT1/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT1/guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia rapida de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT1/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT1/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT1/solucion-ejercicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solucion ejercicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT1/practica-2-sol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solucion practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT2. Programacion web en servidor
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT2. Programacion web en servidor
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT2/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT2/guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia rapida de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT2/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT2/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT2/solucion-ejercicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solucion ejercicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT3. Programacion web con acceso a bases de datos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT3. Programacion web con acceso a bases de datos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT3/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT3/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT3/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT4. Implantacion de CMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT4. Implantacion de CMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT4/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT4/guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT4/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT4/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT5. Administracion de CMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT5. Administracion de CMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#presentacion-de-la-unidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Presentación de la unidad
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pregunta-guia-de-la-unidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pregunta guía de la unidad
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resultado-de-aprendizaje-trabajado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultado de aprendizaje trabajado
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Resultado de aprendizaje trabajado">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ra3-administra-gestores-de-contenidos-adaptandolos-a-los-requerimientos-y-garantizando-la-integridad-de-la-informacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RA3. Administra gestores de contenidos adaptándolos a los requerimientos y garantizando la integridad de la información.
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#criterios-de-evaluacion-del-ra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Criterios de evaluación del RA
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#que-vas-a-aprender" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué vas a aprender
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relacion-con-el-modulo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relación con el módulo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Relación con el módulo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vienes-de-la-ut4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vienes de la UT4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ahora-en-la-ut5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ahora, en la UT5
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#despues-en-la-ut6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Después, en la UT6
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#duracion-y-organizacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Duración y organización
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contenidos-de-la-unidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contenidos de la unidad
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#idea-clave-un-cambio-termina-cuando-se-ha-comprobado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Idea clave: un cambio termina cuando se ha comprobado
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Idea clave: un cambio termina cuando se ha comprobado">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#conclusion-importante" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conclusión importante
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#herramientas-que-usaremos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Herramientas que usaremos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#que-no-vamos-a-hacer-todavia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué no vamos a hacer todavía
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#que-seras-capaz-de-construir-al-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué serás capaz de construir al final
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#productos-de-trabajo-de-la-unidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Productos de trabajo de la unidad
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Productos de trabajo de la unidad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#practica-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Práctica 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#practica-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Práctica 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errores-tipicos-que-vamos-a-combatir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Errores típicos que vamos a combatir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#como-se-evaluara" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cómo se evaluará
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consejo-de-trabajo-para-esta-ut" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consejo de trabajo para esta UT
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resultado-esperado-al-finalizar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultado esperado al finalizar
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT6. Modificacion de CMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT6. Modificacion de CMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT6/apuntes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntes de teoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT6/guia-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT6/practica-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UT6/practica-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#presentacion-de-la-unidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Presentación de la unidad
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pregunta-guia-de-la-unidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pregunta guía de la unidad
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resultado-de-aprendizaje-trabajado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultado de aprendizaje trabajado
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Resultado de aprendizaje trabajado">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ra3-administra-gestores-de-contenidos-adaptandolos-a-los-requerimientos-y-garantizando-la-integridad-de-la-informacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RA3. Administra gestores de contenidos adaptándolos a los requerimientos y garantizando la integridad de la información.
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#criterios-de-evaluacion-del-ra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Criterios de evaluación del RA
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#que-vas-a-aprender" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué vas a aprender
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relacion-con-el-modulo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relación con el módulo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Relación con el módulo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vienes-de-la-ut4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vienes de la UT4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ahora-en-la-ut5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ahora, en la UT5
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#despues-en-la-ut6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Después, en la UT6
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#duracion-y-organizacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Duración y organización
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contenidos-de-la-unidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contenidos de la unidad
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#idea-clave-un-cambio-termina-cuando-se-ha-comprobado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Idea clave: un cambio termina cuando se ha comprobado
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Idea clave: un cambio termina cuando se ha comprobado">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#conclusion-importante" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conclusión importante
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#herramientas-que-usaremos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Herramientas que usaremos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#que-no-vamos-a-hacer-todavia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué no vamos a hacer todavía
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#que-seras-capaz-de-construir-al-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué serás capaz de construir al final
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#productos-de-trabajo-de-la-unidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Productos de trabajo de la unidad
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Productos de trabajo de la unidad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#practica-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Práctica 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#practica-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Práctica 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errores-tipicos-que-vamos-a-combatir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Errores típicos que vamos a combatir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#como-se-evaluara" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cómo se evaluará
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consejo-de-trabajo-para-esta-ut" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consejo de trabajo para esta UT
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resultado-esperado-al-finalizar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultado esperado al finalizar
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="ut5-administracion-de-cms">UT5. Administración de CMS<a class="headerlink" href="#ut5-administracion-de-cms" title="Permanent link">&para;</a></h1>
+<h2 id="presentacion-de-la-unidad">Presentación de la unidad<a class="headerlink" href="#presentacion-de-la-unidad" title="Permanent link">&para;</a></h2>
+<p>En UT4 implantaste los servicios del departamento: un portal en WordPress, una wiki en DokuWiki y un repositorio en Forgejo. Comprobaste que respondían y que sus usuarios tenían los permisos previstos. Ahora el departamento empieza a utilizarlos y aparecen nuevas necesidades.</p>
+<p>Una persona debe publicar noticias sin administrar toda la instalación. El portal necesita mostrar el estado de un servicio. Hay avisos preparados que queremos incorporar sin escribirlos uno a uno. Además, debemos conservar los datos antes de cambiar una extensión y demostrar que podemos recuperarlos.</p>
+<p>Estas tareas forman parte de la <strong>administración de una aplicación web</strong>. El objetivo es mantener el servicio útil, controlar los cambios y proteger la información que se va acumulando.</p>
+<p>Continuaremos con el mismo laboratorio. WordPress será la aplicación principal; DokuWiki mostrará sus novedades mediante un feed. Conservaremos Forgejo para gestionar la adaptación del código en UT6. No hace falta comenzar otra instalación.</p>
+<hr />
+<h2 id="pregunta-guia-de-la-unidad">Pregunta guía de la unidad<a class="headerlink" href="#pregunta-guia-de-la-unidad" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>¿Cómo podemos adaptar y mantener el portal del departamento sin perder sus contenidos ni dar permisos innecesarios?</strong></p>
+</blockquote>
+<p>Para responder, no basta con conseguir que una actualización termine. También debemos saber qué cambiamos, qué datos conservamos y qué pruebas demuestran que el resultado es correcto.</p>
+<hr />
+<h2 id="resultado-de-aprendizaje-trabajado">Resultado de aprendizaje trabajado<a class="headerlink" href="#resultado-de-aprendizaje-trabajado" title="Permanent link">&para;</a></h2>
+<h3 id="ra3-administra-gestores-de-contenidos-adaptandolos-a-los-requerimientos-y-garantizando-la-integridad-de-la-informacion">RA3. Administra gestores de contenidos adaptándolos a los requerimientos y garantizando la integridad de la información.<a class="headerlink" href="#ra3-administra-gestores-de-contenidos-adaptandolos-a-los-requerimientos-y-garantizando-la-integridad-de-la-informacion" title="Permanent link">&para;</a></h3>
+<h3 id="criterios-de-evaluacion-del-ra">Criterios de evaluación del RA<a class="headerlink" href="#criterios-de-evaluacion-del-ra" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Se han adaptado y configurado los módulos del gestor de contenidos.</li>
+<li>Se han creado y gestionado usuarios con perfiles diferentes.</li>
+<li>Se han integrado módulos atendiendo a requerimientos de funcionalidad.</li>
+<li>Se han realizado copias de seguridad de los contenidos.</li>
+<li>Se han importado y exportado contenidos en diferentes formatos.</li>
+<li>Se han gestionado plantillas.</li>
+<li>Se han integrado funcionalidades de sindicación.</li>
+<li>Se han realizado actualizaciones.</li>
+<li>Se han obtenido informes de acceso.</li>
+</ol>
+<p>Trabajaremos estos criterios con cambios pequeños y comprobables sobre el portal que ya tenemos. Los programas auxiliares se proporcionan para dedicar el tiempo a comprender la administración y validar sus resultados.</p>
+<hr />
+<h2 id="que-vas-a-aprender">Qué vas a aprender<a class="headerlink" href="#que-vas-a-aprender" title="Permanent link">&para;</a></h2>
+<p>Al terminar esta unidad deberías ser capaz de:</p>
+<ul>
+<li>elegir un rol que permita publicar contenido sin administrar extensiones;</li>
+<li>comprobar una operación permitida y otra denegada con la cuenta adecuada;</li>
+<li>distinguir instalar, activar y configurar un plugin;</li>
+<li>relacionar una función del portal con la extensión que la proporciona;</li>
+<li>diferenciar tema, plantilla y contenido;</li>
+<li>importar y exportar avisos mediante CSV y WXR, comprobando lo que se conserva;</li>
+<li>explicar por qué una exportación de contenido no sustituye una copia completa;</li>
+<li>mostrar las novedades del portal en la wiki mediante RSS;</li>
+<li>identificar qué datos de WordPress están en la base de datos y cuáles en archivos;</li>
+<li>restaurar una copia en un entorno independiente y probar su funcionamiento;</li>
+<li>verificar una actualización comparando el comportamiento anterior y el nuevo;</li>
+<li>interpretar un informe de peticiones HTTP sin confundirlas con personas.</li>
+</ul>
+<hr />
+<h2 id="relacion-con-el-modulo">Relación con el módulo<a class="headerlink" href="#relacion-con-el-modulo" title="Permanent link">&para;</a></h2>
+<h3 id="vienes-de-la-ut4">Vienes de la UT4<a class="headerlink" href="#vienes-de-la-ut4" title="Permanent link">&para;</a></h3>
+<p>Ya tienes un entorno con servicios, persistencia, contenido inicial y cuentas. Esa base permite comprender que cambiar un tema, crear una entrada o hacer una copia afecta a componentes diferentes.</p>
+<h3 id="ahora-en-la-ut5">Ahora, en la UT5<a class="headerlink" href="#ahora-en-la-ut5" title="Permanent link">&para;</a></h3>
+<p>Asumes las tareas de mantenimiento del portal. Utilizas el panel y herramientas de administración para organizar usuarios, incorporar funciones, mover contenido y comprobar una recuperación.</p>
+<h3 id="despues-en-la-ut6">Después, en la UT6<a class="headerlink" href="#despues-en-la-ut6" title="Permanent link">&para;</a></h3>
+<p>Adaptarás el código de la pequeña extensión que aquí aprenderás a instalar y actualizar. Forgejo servirá para registrar y revisar esa modificación. Conserva el laboratorio, los archivos de trabajo y la versión 1.1.0 del plugin instalada al terminar esta unidad.</p>
+<hr />
+<h2 id="duracion-y-organizacion">Duración y organización<a class="headerlink" href="#duracion-y-organizacion" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>8 horas en centro</strong>.</li>
+<li><strong>4 sesiones de 2 horas</strong>.</li>
+</ul>
+<p>La distribución incluye lectura, explicaciones, prácticas, comprobaciones y evidencias:</p>
+<table>
+<thead>
+<tr>
+<th>Trabajo</th>
+<th style="text-align: right;">Tiempo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fundamentos y seis mini ejercicios</td>
+<td style="text-align: right;">90 minutos</td>
+</tr>
+<tr>
+<td>Práctica 1: usuarios, módulos y formatos de contenido</td>
+<td style="text-align: right;">180 minutos</td>
+</tr>
+<tr>
+<td>Práctica 2: recuperación, actualización e informe</td>
+<td style="text-align: right;">150 minutos</td>
+</tr>
+<tr>
+<td>Autoevaluación, dudas, incidencias y cierre</td>
+<td style="text-align: right;">60 minutos</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>480 minutos</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Secuencia orientativa de trabajo:</p>
+<ol>
+<li>Comprender las necesidades de administración y empezar las pruebas de roles y extensiones.</li>
+<li>Continuar con el tema y el recorrido de importación y exportación de contenido.</li>
+<li>Completar la integración RSS y crear y restaurar la copia del portal.</li>
+<li>Comprobar la actualización, interpretar el informe y cerrar la entrega y la autoevaluación.</li>
+</ol>
+<p>En semipresencial, este mismo recorrido organiza la dedicación individual. La lectura de los enunciados y las reflexiones están incluidas en los tiempos; no se añade una memoria extensa ni trabajo obligatorio fuera de esas ocho horas. Los apuntes también sirven como consulta durante las prácticas.</p>
+<hr />
+<h2 id="contenidos-de-la-unidad">Contenidos de la unidad<a class="headerlink" href="#contenidos-de-la-unidad" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Administración de un CMS y necesidades del departamento.</li>
+<li>Usuarios, roles y pruebas de permisos.</li>
+<li>Plugins, shortcodes, temas y plantillas.</li>
+<li>Herramientas de administración: panel, WP-CLI y ayudante del laboratorio.</li>
+<li>Importación y exportación de contenidos: CSV y WXR.</li>
+<li>Sindicación RSS entre WordPress y DokuWiki.</li>
+<li>Copias de seguridad: base de datos, archivos e integridad.</li>
+<li>Restauración en un entorno independiente.</li>
+<li>Actualización controlada y comprobación de funciones anteriores.</li>
+<li>Informes de acceso y límites de su interpretación.</li>
+</ol>
+<hr />
+<h2 id="idea-clave-un-cambio-termina-cuando-se-ha-comprobado">Idea clave: un cambio termina cuando se ha comprobado<a class="headerlink" href="#idea-clave-un-cambio-termina-cuando-se-ha-comprobado" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart TD
+    N["Necesidad del departamento"] --&gt; P["Preparar el cambio y su recuperación"]
+    P --&gt; C["Aplicar la configuración o actualización"]
+    C --&gt; V{"¿Funcionan el cambio y las funciones previas?"}
+    V --&gt;|Sí| D["Registrar el resultado"]
+    V --&gt;|No| R["Revisar o recuperar el estado anterior"]
+    R --&gt; P</code></pre>
+<h3 id="conclusion-importante">Conclusión importante<a class="headerlink" href="#conclusion-importante" title="Permanent link">&para;</a></h3>
+<p>Que un comando finalice o aparezca un número de versión nuevo solo demuestra una parte del proceso. Hay que comprobar el resultado desde la aplicación y con los datos y usuarios pertinentes.</p>
+<p>Del mismo modo, tener un archivo de copia no demuestra que podamos recuperar el portal. La restauración y sus pruebas aportan esa evidencia.</p>
+<hr />
+<h2 id="herramientas-que-usaremos">Herramientas que usaremos<a class="headerlink" href="#herramientas-que-usaremos" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>WordPress</strong>, para administrar usuarios, contenido, temas y extensiones.</li>
+<li><strong>Plugin Aviso del departamento</strong>, en versiones 1.0.0 y 1.1.0, proporcionadas para comparar un cambio de comportamiento.</li>
+<li><strong>Tema Departamento</strong>, una presentación sencilla que permite observar la separación entre contenido y plantillas.</li>
+<li><strong>DokuWiki</strong>, para mostrar las novedades del portal mediante RSS.</li>
+<li><strong>WP-CLI</strong>, para ejecutar tareas de WordPress desde la terminal.</li>
+<li><strong>Docker Compose y MariaDB</strong>, como infraestructura que ya utiliza el laboratorio.</li>
+<li><strong><code>lab.py</code></strong>, para ejecutar WP-CLI, realizar la copia, preparar la recuperación y resumir los accesos.</li>
+<li><strong>VS Code, terminal y navegador</strong>, para leer archivos y comprobar resultados.</li>
+</ul>
+<p>Forgejo permanece en el escenario, pero esta unidad no exige nuevas tareas de administración en la forja.</p>
+<hr />
+<h2 id="que-no-vamos-a-hacer-todavia">Qué no vamos a hacer todavía<a class="headerlink" href="#que-no-vamos-a-hacer-todavia" title="Permanent link">&para;</a></h2>
+<p>En esta unidad no vamos a desarrollar una extensión desde cero, diseñar una web completa ni configurar una plataforma avanzada de monitorización. Tampoco vamos a actualizar todas las aplicaciones del laboratorio ni a automatizar copias con tareas programadas.</p>
+<p>La actualización obligatoria se limita al plugin suministrado. Así podemos observar un cambio concreto dentro del tiempo disponible y comparar resultados sin depender de las actualizaciones publicadas el día de clase.</p>
+<p>La ampliación es voluntaria, queda fuera de las ocho horas y no es necesaria para alcanzar la máxima calificación.</p>
+<hr />
+<h2 id="que-seras-capaz-de-construir-al-final">Qué serás capaz de construir al final<a class="headerlink" href="#que-seras-capaz-de-construir-al-final" title="Permanent link">&para;</a></h2>
+<p>Al terminar tendrás un portal con:</p>
+<ul>
+<li>una cuenta editora con permisos comprobados;</li>
+<li>una página que muestra el estado de un servicio mediante un plugin;</li>
+<li>un tema aplicado y comparado con otro;</li>
+<li>tres avisos que has exportado e importado en dos formatos;</li>
+<li>novedades visibles también desde la wiki;</li>
+<li>una copia de WordPress y una recuperación independiente probada;</li>
+<li>una extensión actualizada con su comportamiento verificado;</li>
+<li>un informe sencillo de peticiones HTTP interpretado.</li>
+</ul>
+<p>Por ejemplo, podrás explicar por qué una noticia ha vuelto a aparecer tras importarla y por qué ese resultado no demuestra que hayas recuperado también los usuarios y los plugins del sitio.</p>
+<hr />
+<h2 id="productos-de-trabajo-de-la-unidad">Productos de trabajo de la unidad<a class="headerlink" href="#productos-de-trabajo-de-la-unidad" title="Permanent link">&para;</a></h2>
+<h3 id="practica-1">Práctica 1<a class="headerlink" href="#practica-1" title="Permanent link">&para;</a></h3>
+<p>Administración y circulación de contenido:</p>
+<ul>
+<li>pruebas del rol Editor;</li>
+<li>instalación y configuración del plugin y del tema;</li>
+<li>exportación e importación de tres avisos en CSV y WXR;</li>
+<li>integración de las novedades mediante RSS.</li>
+</ul>
+<p><a href="practica-1/">Acceder a la práctica 1</a>.</p>
+<h3 id="practica-2">Práctica 2<a class="headerlink" href="#practica-2" title="Permanent link">&para;</a></h3>
+<p>Mantenimiento con comprobaciones:</p>
+<ul>
+<li>copia de la base de datos y los archivos de WordPress;</li>
+<li>restauración en otro proyecto y verificación de su independencia;</li>
+<li>actualización del plugin y pruebas del cambio;</li>
+<li>informe de accesos y preparación de evidencias.</li>
+</ul>
+<p><a href="practica-2/">Acceder a la práctica 2</a>.</p>
+<p>Las dos prácticas forman <strong>una única entrega de UT5</strong>. Utiliza la <a href="recursos/plantilla-entrega-UT5.zip">plantilla de evidencias</a>. El ZIP final debe contener la plantilla completada, CSV, WXR, informe, metadatos de copia y <strong>un máximo de cuatro capturas en total</strong>. La copia completa se conserva en tu equipo.</p>
+<hr />
+<h2 id="errores-tipicos-que-vamos-a-combatir">Errores típicos que vamos a combatir<a class="headerlink" href="#errores-tipicos-que-vamos-a-combatir" title="Permanent link">&para;</a></h2>
+<ul>
+<li>dar permisos de administración a quien solo necesita editar noticias;</li>
+<li>probar restricciones utilizando por error la sesión administradora;</li>
+<li>confundir un plugin instalado con uno activo y comprobado;</li>
+<li>pensar que cambiar la portada ha borrado el contenido;</li>
+<li>ejecutar comandos sin distinguir las rutas del equipo y del contenedor;</li>
+<li>atribuir al formato CSV la prevención de duplicados que realiza el importador;</li>
+<li>confundir exportación, sindicación y copia de seguridad;</li>
+<li>copiar solo SQL y olvidar los archivos del CMS;</li>
+<li>probar una recuperación que en realidad redirige al portal original;</li>
+<li>dar una actualización por válida sin probar su función;</li>
+<li>interpretar un total de peticiones como un número de visitantes.</li>
+</ul>
+<hr />
+<h2 id="como-se-evaluara">Cómo se evaluará<a class="headerlink" href="#como-se-evaluara" title="Permanent link">&para;</a></h2>
+<p>La evaluación combinará:</p>
+<ul>
+<li>mini ejercicios y autoevaluación para detectar dudas, sin una nota adicional;</li>
+<li>una entrega práctica que reúne las dos prácticas de UT4;</li>
+<li>prueba aplicada (examen).</li>
+</ul>
+<p>Se valorará especialmente que el alumnado:</p>
+<ul>
+<li><strong>configure</strong> usuarios y funciones de acuerdo con una necesidad;</li>
+<li><strong>distinga</strong> los componentes y los formatos con los que trabaja;</li>
+<li><strong>compruebe</strong> contenido, permisos, recuperación y cambios;</li>
+<li><strong>interprete</strong> los resultados sin atribuirles más de lo que demuestran;</li>
+<li><strong>explique</strong> brevemente las decisiones y las incidencias.</li>
+</ul>
+<hr />
+<h2 id="consejo-de-trabajo-para-esta-ut">Consejo de trabajo para esta UT<a class="headerlink" href="#consejo-de-trabajo-para-esta-ut" title="Permanent link">&para;</a></h2>
+<p>Antes de ejecutar una tarea, piensa en este orden:</p>
+<ol>
+<li>¿Qué necesidad del departamento estoy resolviendo?</li>
+<li>¿Estoy cambiando contenido, permisos, código o presentación?</li>
+<li>¿Trabajo en el original de 8080 o en la recuperación de 8082?</li>
+<li>¿Qué se conservará si tengo que volver atrás?</li>
+<li>¿Qué resultado espero y cómo voy a comprobarlo?</li>
+</ol>
+<p>Consulta los <a href="apuntes/">apuntes</a> para entender el proceso y la <a href="guia-comandos/">guía de comandos</a> para recordar una orden. Anota resultados cuando los observes, en lugar de reconstruirlos al final a partir de capturas.</p>
+<hr />
+<h2 id="resultado-esperado-al-finalizar">Resultado esperado al finalizar<a class="headerlink" href="#resultado-esperado-al-finalizar" title="Permanent link">&para;</a></h2>
+<p>Deberías poder mostrar el portal a otra persona y explicar quién puede administrarlo, cómo se incorporan sus funciones, qué contienen sus exportaciones y cómo has comprobado su recuperación. Esa base te permitirá modificar una función en UT6 sabiendo qué debes conservar y qué necesitas probar después.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.sections", "navigation.expand", "navigation.top", "content.code.copy", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
